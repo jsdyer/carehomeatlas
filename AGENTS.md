@@ -29,6 +29,11 @@
   `911357+jsdyer@users.noreply.github.com`. Verify both fields before pushing.
   Use a publishing route that preserves these identities. Automated refreshes can
   continue using the GitHub Actions bot's noreply identity.
+- Push completed code changes yourself to the authorized GitHub repository, with
+  setup, refresh and publication instructions committed alongside the code. Never
+  deliver a ZIP or Git bundle as a substitute for pushing. If native Git needs
+  authentication, request that sign-in and retain responsibility for the push;
+  do not ask to waive the noreply identity requirement.
 - State which inputs leave the browser. Do not retain pasted text or uploads by
   default. Namespace preferences as `coolcode:<tool-id>:<key>`; paths share storage.
 - Run `node --test tests/*.test.mjs`, `python3 -m unittest discover -s tests -v`,

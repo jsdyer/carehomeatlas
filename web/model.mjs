@@ -1,7 +1,15 @@
-// Keep transformations separate from the DOM so they can be tested directly.
-export function cleanLines(text) {
-  if (typeof text !== 'string') throw new TypeError('Expected text');
-  const lines = text.split(/\r\n|\r|\n/).map(line => line.trim()).filter(Boolean);
-  const unique = [...new Set(lines)];
-  return { text: unique.join('\n'), count: unique.length, removed: lines.length - unique.length };
+export const fold = value => String(value ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase();
+export function filterRows(rows, {query='',community='',province='',kind='',tag='',saved=null}={}) {
+  const terms=fold(query).trim().split(/\s+/).filter(Boolean);
+  const numeric=/^[\d\s-]+$/.test(query) ? query.replace(/\D/g,'') : '';
+  return rows.filter(r=>(!community||fold(r.community)===fold(community))&&(!province||r.province===province)&&(!kind||r.kind===kind)&&(!tag||(r.programs||[]).includes(tag))&&(!saved||saved.has(r.id))&&(!terms.length||(numeric ? r.id.replace(/\D/g,'').includes(numeric) : terms.every(t=>fold([r.name,r.community,r.postal,r.id,r.aliases,r.operator,...(r.programs||[])].join(' ')).includes(t)))));
 }
+export function csvCell(value) {
+  let s=String(value??'');if (/^[\s]*[=+@-]/.test(s)||/^[\t\r\n]/.test(s))s="'"+s;
+  return '"'+s.replaceAll('"','""')+'"';
+}
+export function exportCsv(rows,sources) {
+  const headers=['Name','Province','Community','Type','Address','Postal code','Operator / board','Telephone','Programs / categories','Record ID','Details','Official lookup','Source','Source edition','Retrieved at','Licence'];
+  return '\uFEFF'+[headers,...rows.map(r=>{const s=sources.find(s=>s.id===r.source_id)||{};return [r.name,r.province,r.community,r.kind,r.address,r.postal,r.operator,r.phone,(r.programs||[]).join('; '),r.id,Object.entries(r.details||{}).map(([k,v])=>k+': '+v).join('; '),r.record_url,s.page,s.edition,s.retrieved_at,s.licence]})].map(row=>row.map(csvCell).join(',')).join('\r\n');
+}
+export function safeLink(url) { try {const u=new URL(url);return ['https:','http:'].includes(u.protocol)&&!u.username?u.href:'';} catch{return ''} }

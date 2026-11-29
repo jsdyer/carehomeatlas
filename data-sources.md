@@ -1,0 +1,8 @@
+# Data sources and limitations
+
+- **Assisted Living Residences** — https://catalogue.data.gov.bc.ca/dataset/assisted-living-residences — Open Government Licence - British Columbia. August 2022 CSV — historical. This downloadable CSV has not changed since 2022-08-05. It is an older reference directory, not proof of current registration. Use the current BC register before relying on a record.
+- **Nova Scotia long-term care and residential care facilities** — https://data.novascotia.ca/Health-and-Wellness/Long-term-Care-and-Residential-Care-Facilities/x76a-axw2 — Nova Scotia Open Government Licence. Publisher-maintained directory. Beds and respite beds are reported separately; they do not describe current vacancies or waiting times.
+- **Ontario Ministry of Health service provider locations** — https://geohub.lio.gov.on.ca/datasets/e1e5983c59ff497baddf75f1d2bb4add_26/explore — Open Government Licence – Ontario. Planning directory; individual source effective dates retained. Long-term care homes and licensed retirement homes only. Locations are for planning, not navigation. The source does not include inspection findings, beds, vacancies or operator names. Follow the official directories for current reports.
+
+The source files are normalized with their provenance. Original raw binaries are not redistributed. The JSON/CSV downloads are derivative public-data products under each source's licence; the MIT licence applies to application code. This service is independent of the publishers and is not endorsed by them. No inspection findings, enrolment availability, waiting times, rankings or expiry dates are inferred from absent fields.
+

@@ -1,0 +1,145 @@
+{
+  "noun": "care locations",
+  "accent": "#854532",
+  "eyebrow": "A practical starting point for families",
+  "task": "Find care homes by community.",
+  "kind_label": "Care type",
+  "tag_label": "Published service",
+  "default_query": "Halifax",
+  "default_province": "NS",
+  "presets": [
+    [
+      "Halifax care homes",
+      "Halifax",
+      "NS"
+    ],
+    [
+      "Toronto care homes",
+      "Toronto",
+      "ON"
+    ],
+    [
+      "Ottawa care homes",
+      "Ottawa",
+      "ON"
+    ],
+    [
+      "Victoria assisted living",
+      "Victoria",
+      "BC"
+    ]
+  ],
+  "caution": "Assisted living, retirement residences and long-term care provide different services. Published beds or units are capacity, not vacancies. These directories do not measure care quality or establish eligibility. BC entries come from an older 2022 download; verify every BC record in the current registry.",
+  "questions": [
+    "What level of care is offered, and who determines eligibility?",
+    "What are the current fees, wait-list process and services included?",
+    "Where can the latest dated inspection reports and responses be reviewed?"
+  ],
+  "sources": [
+    {
+      "id": "bc-care",
+      "kind": "bc_care",
+      "title": "Assisted Living Residences",
+      "page": "https://catalogue.data.gov.bc.ca/dataset/assisted-living-residences",
+      "api": "https://catalogue.data.gov.bc.ca/api/3/action/package_show?id=assisted-living-residences",
+      "resource_id": "4d948346-1c99-4d7a-84d4-b14454673e3c",
+      "licence": "Open Government Licence - British Columbia",
+      "edition": "August 2022 CSV — historical",
+      "note": "This downloadable CSV has not changed since 2022-08-05. It is an older reference directory, not proof of current registration. Use the current BC register before relying on a record.",
+      "minimum": 200
+    },
+    {
+      "id": "ns-care",
+      "kind": "ns_care",
+      "title": "Nova Scotia long-term care and residential care facilities",
+      "page": "https://data.novascotia.ca/Health-and-Wellness/Long-term-Care-and-Residential-Care-Facilities/x76a-axw2",
+      "url": "https://data.novascotia.ca/resource/x76a-axw2.json?$limit=5000",
+      "metadata_url": "https://data.novascotia.ca/api/views/x76a-axw2.json",
+      "licence": "Nova Scotia Open Government Licence",
+      "edition": "Publisher-maintained directory",
+      "note": "Beds and respite beds are reported separately; they do not describe current vacancies or waiting times.",
+      "minimum": 80
+    },
+    {
+      "id": "on-care",
+      "kind": "on_care",
+      "title": "Ontario Ministry of Health service provider locations",
+      "page": "https://geohub.lio.gov.on.ca/datasets/e1e5983c59ff497baddf75f1d2bb4add_26/explore",
+      "url": "https://ws.lioservices.lrc.gov.on.ca/arcgis2/rest/services/LIO_OPEN_DATA/LIO_Open09/MapServer/26",
+      "licence": "Open Government Licence – Ontario",
+      "edition": "Planning directory; individual source effective dates retained",
+      "note": "Long-term care homes and licensed retirement homes only. Locations are for planning, not navigation. The source does not include inspection findings, beds, vacancies or operator names. Follow the official directories for current reports.",
+      "minimum": 900
+    }
+  ],
+  "page_size": 24,
+  "chunk_size": 400,
+  "max_shortlist": 6,
+  "minimum_retained_fraction": 0.8,
+  "related": [
+    {
+      "title": "CareCompass",
+      "url": "https://coolcode.ca/carecompass/"
+    },
+    {
+      "title": "SchoolCompass",
+      "url": "https://coolcode.ca/schoolcompass/"
+    },
+    {
+      "title": "TradeLicence",
+      "url": "https://coolcode.ca/tradelicence/"
+    }
+  ],
+  "official_links": [
+    {
+      "title": "Ontario long-term care home finder and inspection reports",
+      "url": "https://www.ontario.ca/page/long-term-care-ontario"
+    },
+    {
+      "title": "BC current assisted-living registry",
+      "url": "https://connect.health.gov.bc.ca/assisted-living"
+    },
+    {
+      "title": "Ontario retirement-home public register",
+      "url": "https://www.rhra.ca/en/retirement-home-database/"
+    }
+  ],
+  "guide_places": [
+    [
+      "NS",
+      "Halifax"
+    ],
+    [
+      "NS",
+      "Dartmouth"
+    ],
+    [
+      "NS",
+      "Sydney"
+    ],
+    [
+      "NS",
+      "Truro"
+    ],
+    [
+      "ON",
+      "Toronto"
+    ],
+    [
+      "ON",
+      "Ottawa"
+    ],
+    [
+      "ON",
+      "London"
+    ],
+    [
+      "BC",
+      "Victoria"
+    ],
+    [
+      "BC",
+      "Vancouver"
+    ]
+  ]
+}

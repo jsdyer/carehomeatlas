@@ -1,16 +1,41 @@
 {
-  "id": "coolcode-tool-template",
-  "title": "CoolCode Tool Starter",
-  "description": "A browser-only example that trims lines and removes exact duplicates.",
-  "category": "security",
-  "tags": ["text", "lines", "duplicates"],
-  "icon": "scan-search",
-  "url": "/coolcode-tool-template/",
-  "source": "https://github.com/jsdyer/coolcode-tool-template",
+  "id": "carehomeatlas",
+  "title": "CareHomeAtlas",
+  "description": "Find care homes in Ontario and Nova Scotia and explore a clearly dated BC assisted-living directory.",
+  "category": "places",
+  "tags": [
+    "care homes",
+    "long-term care",
+    "retirement homes",
+    "assisted living",
+    "Ontario",
+    "Nova Scotia",
+    "British Columbia"
+  ],
+  "icon": "landmark",
+  "url": "/carehomeatlas/",
+  "source": "https://github.com/jsdyer/carehomeatlas",
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "local",
-    "detail": "The browser reads the text you paste and compares its lines."
+    "mode": "snapshot",
+    "detail": "Official care locations downloads with source dates, coverage notes and regulator links.",
+    "cadence": "Daily",
+    "probes": [
+      {
+        "label": "Data retrieved",
+        "url": "https://coolcode.ca/carehomeatlas/data/status.json",
+        "path": [
+          "checked_at"
+        ],
+        "precision": "minute",
+        "count_at": {
+          "path": [
+            "records"
+          ],
+          "unit": "care locations"
+        }
+      }
+    ]
   }
 }

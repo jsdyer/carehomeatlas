@@ -35,7 +35,7 @@ def report_item(report, province):
     return f'<li><a href="{h(report["url"],quote=True)}">{label}</a><p>{" · ".join(facts)}</p></li>'
 
 
-def publish(out, tool, homes, snapshot):
+def publish(out, tool, homes, snapshot, directories, records):
     base = tool['url']+'inspections/'
     related = ('<p><a href="https://coolcode.ca/carecompass/">Care Compass</a> · '
                '<a href="https://coolcode.ca/field-notes/schools-care-homes-and-trade-licences/">Reading care home directories</a></p>')
@@ -70,8 +70,35 @@ def publish(out, tool, homes, snapshot):
         lists[province].append(f'<li><a href="./{code}/">{h(name)}</a> · {h(community)}</li>')
     sections = ''.join(f'<section><h2>{label} ({len(lists[code])})</h2><ul>{"".join(lists[code])}</ul></section>'
                        for code,label in [('NS','Nova Scotia'),('ON','Ontario')])
+    directory_only = [r for r in records if r['id'] in directories and not r.get('inspection_path')]
+    if directory_only:
+        links = ''.join(f'<li><a href="{h(directories[r["id"]]["url"], quote=True)}">{h(r["name"])}</a> · {h(r["community"])}</li>' for r in directory_only)
+        sections += (f'<section><h2>More Ontario homes with verified regulator directories ({len(directory_only)})</h2>'
+                     '<p>These links open the facility’s provincial report list. Each matched the current name, street address and postal code. '
+                     'Individual documents and dates for these additional homes are available on the provincial site.</p>'
+                     f'<ul>{links}</ul></section>')
     write('','Care home inspection reports in Nova Scotia and Ontario',
           'Find the regulator’s inspection documents for a matched care home, with published dates and direct report links.',
           f'<p>Nova Scotia matches require the facility name, town and civic number. The Ontario selection uses confirmed public home identifiers and checks the name, street address and postal code. '
           f'Other facilities may have reports in the <a href="{NS_INDEX}">Nova Scotia index</a> or <a href="{ON_PORTAL}">Ontario portal</a>.</p>{sections}')
     return urls
+
+
+def attach_directories(records, directories):
+    for r in records:
+        bridge = directories.get(r['id'])
+        if bridge:
+            r['inspection_directory'] = bridge['url']
+            r['details']['Official inspection directory checked'] = bridge['date']
+            r['details']['Official inspection directory'] = bridge['url']
+
+
+def status(snapshot, homes, directories, bridge):
+    ns = [home for _,(r,home) in homes.items() if r['province']=='NS']
+    on = [home for _,(r,home) in homes.items() if r['province']=='ON']
+    document_ids={r['id'] for r,_ in homes.values() if r['province']=='ON'}
+    return dict(checked_at=snapshot['checked_at'], ns_feed_updated=snapshot['ns_feed_updated'],
+                matched_homes=len(homes), on_document_homes=len(on), ns_document_homes=len(ns),
+                on_documents=sum(len(h['reports']) for h in on), ns_documents=sum(len(h['reports']) for h in ns),
+                on_directory_homes=len(directories), on_directory_only_homes=len(set(directories)-document_ids),
+                on_all_linked_homes=len(set(directories)|document_ids), directory_checked_at=bridge.get('checked_at'))

@@ -6,6 +6,7 @@ from urllib.parse import urlencode
 from collections import Counter
 import base_build
 import inspection_pages
+from ontario_directories import valid_matches
 from search_metadata import add_search_metadata
 ROOT=Path(__file__).resolve().parents[1]
 def slug(s):return re.sub('[^a-z0-9]+','-',unicodedata.normalize('NFKD',s).encode('ascii','ignore').decode().lower()).strip('-')
@@ -15,6 +16,7 @@ def sources_html(sources):
  return ''.join('<article class="source"><h3>'+h(s['title'])+'</h3><p>'+h(s['edition'])+'</p><p>'+h(s['note'])+'</p><p>Retrieved '+h(s['retrieved_at'])+' · Publisher resource date: '+h(date(s))+'</p><p>'+h(s['licence'])+' · '+str(s['records'])+' records</p><a href="'+h(s['page'],quote=True)+'">Publisher and licence</a> · <a href="'+h(s['download_url'],quote=True)+'">Original source</a></article>' for s in sources)
 def record_html(r,s,prefix=''):
  reports=(f'<p><a href="{prefix}{h(r["inspection_path"])}">Inspection reports for this home</a></p>' if r.get('inspection_path') else '')
+ if not reports and r.get('inspection_directory'):reports=f'<p><a href="{h(r["inspection_directory"],quote=True)}">Official inspection directory for this home</a></p>'
  facts=''.join('<dt>'+h(k)+'</dt><dd>'+h(v)+'</dd>' for k,v in r['details'].items())
  return '<article class="record"><p class="eyebrow">'+h(r['province']+' · '+r['community'])+'</p><h3>'+h(r['name'])+'</h3><p>'+h(r['kind'])+'</p><p>'+h(r['address'])+'</p><p>'+h(r['operator'])+'</p><dl>'+facts+'</dl><p class="source-date">'+h(s['edition'])+' · Retrieved '+h(s['retrieved_at'][:10])+'</p><a href="'+h(r['record_url'] or s['page'],quote=True)+'">Official lookup</a>'+reports+'</article>'
 def write_csv(path,rows,sources):
@@ -27,6 +29,9 @@ def build(root=ROOT):
  tool=base_build.metadata(root);config=json.loads((root/'config.json').read_text());capture=json.loads((root/'web/data/latest.json').read_text());records=sorted(capture['records'],key=lambda r:(r['name'].casefold(),r['id']));sources=capture['sources'];source_map={s['id']:s for s in sources}
  if not records or len({r['id'] for r in records})!=len(records):raise ValueError('Missing or duplicate snapshot records')
  inspection_snapshot=json.loads((root/'web/data/inspections.json').read_text());matched=inspection_pages.attach(records,inspection_snapshot)
+ bridge=json.loads((root/'web/data/ontario-report-directories.json').read_text())
+ directories=valid_matches(bridge,{r['id']:r for r in records})
+ inspection_pages.attach_directories(records,directories)
  base_build.build(root);out=root/'dist';chunks=out/'data/chunks';chunks.mkdir();index=[]
  for i in range(0,len(records),config['chunk_size']):
   group=records[i:i+config['chunk_size']];payload=js(group);name=hashlib.sha256(payload.encode()).hexdigest()[:20];(chunks/(name+'.json')).write_text(payload)
@@ -47,7 +52,7 @@ def build(root=ROOT):
   if name in seen:continue
   seen.add(name);rows=[r for r in records if r['province']==p and slug(r['community'])==slug(q)]
   if rows:guides.append((name,q+', '+p,rows,{'province':p,'community':rows[0]['community'],'query':''}))
- urls=['https://coolcode.ca'+tool['url']]+inspection_pages.publish(out,tool,matched,inspection_snapshot);directory=[]
+ urls=['https://coolcode.ca'+tool['url']]+inspection_pages.publish(out,tool,matched,inspection_snapshot,directories,records);directory=[]
  for name,label,rows,params in guides:
   route=tool['url']+'communities/'+name+'/';directory.append((name,label,len(rows)));folder=out/'communities'/name;folder.mkdir(parents=True)
   title=config['noun'].capitalize()+' in '+label;url='https://coolcode.ca'+route
@@ -63,6 +68,7 @@ def build(root=ROOT):
  examples=[r for r in records if r['province']==config['default_province'] and slug(config['default_query']) in slug(r['community'])][:4]
  main=main.replace('<!-- initial-results -->',''.join(record_html(r,source_map[r['source_id']]) for r in examples));(out/'index.html').write_text(main)
  (out/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+h(u)+'</loc></url>' for u in urls)+'</urlset>')
+ (out/'data/inspection-status.json').write_text(json.dumps(inspection_pages.status(inspection_snapshot,matched,directories,bridge),indent=2)+'\n')
  (out/'data/build.json').write_text(json.dumps({'records':len(records),'community_guides':len(guides),'source_checked_at':capture['checked_at']}))
  print('Built',len(records),'records and',len(guides),'source-backed community guides')
 if __name__=='__main__':build()

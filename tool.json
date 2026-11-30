@@ -38,7 +38,7 @@
       },
       {
         "label": "Inspection links checked",
-        "url": "https://coolcode.ca/carehomeatlas/data/inspections.json",
+        "url": "https://coolcode.ca/carehomeatlas/data/inspection-status.json",
         "path": [
           "checked_at"
         ],

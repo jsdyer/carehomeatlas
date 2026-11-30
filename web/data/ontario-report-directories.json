@@ -1,0 +1,656 @@
+{
+ "checked_at": "2026-11-30T14:54:47+00:00",
+ "source": "https://data.ontario.ca/dataset/42df36df-04a0-43a9-8ad4-fac5e0e22244/resource/f8c54e4a-62b6-4efa-9ce6-a0de42a3867b/download/ltc_immunization_data.csv",
+ "candidate_codes": 628,
+ "checks": {
+  "0891": {
+   "checked": "2026-11-30",
+   "id": "on-care-321789994",
+   "identity": {
+    "name": "Hallowell House",
+    "address": "13628 Loyalist Parkway",
+    "community": "Picton",
+    "postal": "K0K2T0"
+   }
+  },
+  "0893": {
+   "checked": "2026-11-30",
+   "id": "on-care-321790006",
+   "identity": {
+    "name": "Kentwood Park",
+    "address": "2 Ontario Street",
+    "community": "Picton",
+    "postal": "K0K2T0"
+   }
+  },
+  "0901": {
+   "checked": "2026-11-30",
+   "id": "on-care-321790177",
+   "identity": {
+    "name": "King Nursing Home",
+    "address": "49 Sterne Street",
+    "community": "Bolton",
+    "postal": "L7E1B9"
+   }
+  },
+  "0907": {
+   "checked": "2026-11-30",
+   "id": "on-care-321789753",
+   "identity": {
+    "name": "Country Terrace",
+    "address": "10072 Oxbow Drive",
+    "community": "Komoka",
+    "postal": "N0L1R0"
+   }
+  },
+  "0920": {
+   "checked": "2026-11-30",
+   "id": "on-care-321790101",
+   "identity": {
+    "name": "Nipissing Manor Nursing Care Center",
+    "address": "1202 Highway 94",
+    "community": "Corbeil",
+    "postal": "P0H1K0"
+   }
+  },
+  "0922": {
+   "checked": "2026-11-30",
+   "id": "on-care-321790247",
+   "identity": {
+    "name": "Cheltenham Community",
+    "address": "5935 Bathurst Street",
+    "community": "North York",
+    "postal": "M2R1Y8"
+   }
+  },
+  "0934": {
+   "checked": "2026-11-30",
+   "id": "on-care-321789982",
+   "identity": {
+    "name": "Friendly Manor Nursing Home",
+    "address": "9756 County Road 2",
+    "community": "Deseronto",
+    "postal": "K0K1X0"
+   }
+  },
+  "0943": {
+   "checked": "2026-11-30",
+   "id": "on-care-321790041",
+   "identity": {
+    "name": "Sarsfield Colonial Home",
+    "address": "2861 Colonial Road",
+    "community": "Sarsfield",
+    "postal": "K0A3E0"
+   }
+  },
+  "0956": {
+   "checked": "2026-11-30",
+   "id": "on-care-321790238",
+   "identity": {
+    "name": "Glen Rouge Community",
+    "address": "92 Island Road",
+    "community": "Scarborough",
+    "postal": "M1C2P5"
+   }
+  },
+  "0958": {
+   "checked": "2026-11-30",
+   "id": "on-care-321789950",
+   "identity": {
+    "name": "Case Manor Community",
+    "address": "28 Boyd Street",
+    "community": "Bobcaygeon",
+    "postal": "K0M1A0"
+   }
+  },
+  "0962": {
+   "checked": "2026-11-30",
+   "id": "on-care-321790024",
+   "identity": {
+    "name": "Perth Community Care Centre",
+    "address": "101 Christie Lake Road",
+    "community": "Perth",
+    "postal": "K7H3C6"
+   }
+  },
+  "0963": {
+   "checked": "2026-11-30",
+   "id": "on-care-321790219",
+   "identity": {
+    "name": "Tullamore Community",
+    "address": "133 Kennedy Road South",
+    "community": "Brampton",
+    "postal": "L6W3G3"
+   }
+  },
+  "0995": {
+   "checked": "2026-11-30",
+   "id": "on-care-321789895",
+   "identity": {
+    "name": "The Fordwich Village Nursing Home",
+    "address": "3063 Adelaide Street",
+    "community": "Fordwich",
+    "postal": "N0G1V0"
+   }
+  },
+  "0997": {
+   "checked": "2026-11-30",
+   "id": "on-care-321790069",
+   "identity": {
+    "name": "West Lake Terrace",
+    "address": "1673 County Road 12",
+    "community": "Picton",
+    "postal": "K0K2T0"
+   }
+  },
+  "1021": {
+   "checked": "2026-11-30",
+   "id": "on-care-321790199",
+   "identity": {
+    "name": "River Glen Haven Nursing Home",
+    "address": "160 High Street",
+    "community": "Sutton West",
+    "postal": "L0E1R0"
+   }
+  },
+  "1023": {
+   "checked": "2026-11-30",
+   "id": "on-care-321789924",
+   "identity": {
+    "name": "Wellington Park Care Centre",
+    "address": "802 Hager Avenue",
+    "community": "Burlington",
+    "postal": "L7S1X2"
+   }
+  },
+  "1030": {
+   "checked": "2026-11-30",
+   "id": "on-care-321789830",
+   "identity": {
+    "name": "Middlesex Terrace",
+    "address": "2094 Gideon Drive",
+    "community": "Delaware",
+    "postal": "N0L1E0"
+   }
+  },
+  "1033": {
+   "checked": "2026-11-30",
+   "id": "on-care-321789790",
+   "identity": {
+    "name": "Golden Years Nursing Home",
+    "address": "704 Eagle Street North",
+    "community": "Cambridge",
+    "postal": "N3H4T3"
+   }
+  },
+  "1041": {
+   "checked": "2026-11-30",
+   "id": "on-care-321790254",
+   "identity": {
+    "name": "Downsview Long Term Care Centre",
+    "address": "3595 Keele Street",
+    "community": "North York",
+    "postal": "M3J1M7"
+   }
+  },
+  "1049": {
+   "checked": "2026-11-30",
+   "id": "on-care-321789821",
+   "identity": {
+    "name": "Maple Manor Nursing Home",
+    "address": "73 Bidwell Street",
+    "community": "Tillsonburg",
+    "postal": "N4G3T8"
+   }
+  },
+  "1056": {
+   "checked": "2026-11-30",
+   "id": "on-care-321789763",
+   "identity": {
+    "name": "Dover Cliffs",
+    "address": "501 St. George Street",
+    "community": "Port Dover",
+    "postal": "N0A1N0"
+   }
+  },
+  "1078": {
+   "checked": "2026-11-30",
+   "id": "on-care-321790188",
+   "identity": {
+    "name": "Mississauga Long Term Care Facility",
+    "address": "26 Peter Street North",
+    "community": "Mississauga",
+    "postal": "L5H2G7"
+   }
+  },
+  "1115": {
+   "checked": "2026-11-30",
+   "id": "on-care-321789751",
+   "identity": {
+    "name": "Copper Terrace",
+    "address": "91 Tecumseh Road",
+    "community": "Chatham",
+    "postal": "N7M1B3"
+   }
+  },
+  "1149": {
+   "checked": "2026-11-30",
+   "id": "on-care-321789860",
+   "identity": {
+    "name": "Richmond Terrace",
+    "address": "89 Rankin Avenue",
+    "community": "Amherstburg",
+    "postal": "N9V1E7"
+   }
+  },
+  "1159": {
+   "checked": "2026-11-30",
+   "id": "on-care-321790134",
+   "identity": {
+    "name": "Southbridge Lakehead",
+    "address": "135 South Vickers Street",
+    "community": "Thunder Bay",
+    "postal": "P7E1J2"
+   }
+  },
+  "1160": {
+   "checked": "2026-11-30",
+   "id": "on-care-321789942",
+   "identity": {
+    "name": "Caressant Care Bourget",
+    "address": "2279 Laval Street",
+    "community": "Bourget",
+    "postal": "K0A1E0"
+   }
+  },
+  "1500": {
+   "checked": "2026-11-30",
+   "id": "on-care-321789927",
+   "identity": {
+    "name": "West Park Health Centre",
+    "address": "103 Pelham Road",
+    "community": "St Catherines",
+    "postal": "L2S1S9"
+   }
+  },
+  "1856": {
+   "checked": "2026-11-30",
+   "id": "on-care-321790119",
+   "identity": {
+    "name": "Wikwemikong Nursing Home",
+    "address": "2281 Wikwemikong Way",
+    "community": "Wikwemikong",
+    "postal": "P0P2J0"
+   }
+  },
+  "1975": {
+   "checked": "2026-11-30"
+  },
+  "2088": {
+   "checked": "2026-11-30",
+   "id": "on-care-321789997",
+   "identity": {
+    "name": "Heartwood",
+    "address": "201 - 11th Street East",
+    "community": "Cornwall",
+    "postal": "K6H2Y6"
+   }
+  },
+  "2093": {
+   "checked": "2026-11-30",
+   "id": "on-care-321789897",
+   "identity": {
+    "name": "The Maples Home for Seniors",
+    "address": "94 William Street South",
+    "community": "Tavistock",
+    "postal": "N0B2R0"
+   }
+  },
+  "2113": {
+   "checked": "2026-11-30",
+   "id": "on-care-321790176",
+   "identity": {
+    "name": "King City Lodge Nursing Home",
+    "address": "146 Fog Road",
+    "community": "King City",
+    "postal": "L7B1A3"
+   }
+  },
+  "2117": {
+   "checked": "2026-11-30",
+   "id": "on-care-321790260",
+   "identity": {
+    "name": "Extendicare Scarborough",
+    "address": "3830 Lawrence Avenue East",
+    "community": "Scarborough",
+    "postal": "M1G1R6"
+   }
+  },
+  "2124": {
+   "checked": "2026-11-30",
+   "id": "on-care-321790158",
+   "identity": {
+    "name": "Cooksville Care Centre",
+    "address": "55 The Queensway West",
+    "community": "Mississauga",
+    "postal": "L5B1B5"
+   }
+  },
+  "2129": {
+   "checked": "2026-11-30",
+   "id": "on-care-321789808",
+   "identity": {
+    "name": "Iler Lodge",
+    "address": "111 Iler Avenue",
+    "community": "Essex",
+    "postal": "N8M1T6"
+   }
+  },
+  "2131": {
+   "checked": "2026-11-30",
+   "id": "on-care-321790288",
+   "identity": {
+    "name": "Rockcliffe Community",
+    "address": "3015 Lawrence Avenue East",
+    "community": "Scarborough",
+    "postal": "M1P2V7"
+   }
+  },
+  "2134": {
+   "checked": "2026-11-30",
+   "id": "on-care-321789761",
+   "identity": {
+    "name": "Heritage House",
+    "address": "54 Eby Street",
+    "community": "St Jacobs",
+    "postal": "N0B2N0"
+   }
+  },
+  "2164": {
+   "checked": "2026-11-30",
+   "id": "on-care-321790258",
+   "identity": {
+    "name": "Extendicare Guildwood",
+    "address": "60 Guildwood Parkway",
+    "community": "Scarborough",
+    "postal": "M1E1N9"
+   }
+  },
+  "2173": {
+   "checked": "2026-11-30",
+   "id": "on-care-321789773",
+   "identity": {
+    "name": "Extendicare London",
+    "address": "860 Waterloo Street",
+    "community": "London",
+    "postal": "N6A3W6"
+   }
+  },
+  "2174": {
+   "checked": "2026-11-30",
+   "id": "on-care-321790217",
+   "identity": {
+    "name": "The Willows Estate Nursing Home",
+    "address": "13837 Yonge Street",
+    "community": "Aurora",
+    "postal": "L4G3G8"
+   }
+  },
+  "2201": {
+   "checked": "2026-11-30",
+   "id": "on-care-321790286",
+   "identity": {
+    "name": "Norwood Nursing Home",
+    "address": "122 Tyndall Avenue",
+    "community": "Toronto",
+    "postal": "M6K2E2"
+   }
+  },
+  "2211": {
+   "checked": "2026-11-30",
+   "id": "on-care-321790280",
+   "identity": {
+    "name": "Maynard Nursing Home",
+    "address": "28 Halton Street",
+    "community": "Toronto",
+    "postal": "M6J1R3"
+   }
+  },
+  "2217": {
+   "checked": "2026-11-30",
+   "id": "on-care-321789914",
+   "identity": {
+    "name": "Trillium Villa Nursing Home",
+    "address": "1221 Michigan Avenue",
+    "community": "Sarnia",
+    "postal": "N7S3Y3"
+   }
+  },
+  "2240": {
+   "checked": "2026-11-30",
+   "id": "on-care-321790161",
+   "identity": {
+    "name": "Eagle Terrace",
+    "address": "329 Eagle Street",
+    "community": "Newmarket",
+    "postal": "L3Y1K3"
+   }
+  },
+  "2263": {
+   "checked": "2026-11-30",
+   "id": "on-care-321789714",
+   "identity": {
+    "name": "Banwell Gardens Care Centre",
+    "address": "3000 Banwell Road",
+    "community": "Windsor",
+    "postal": "N8N0B3"
+   }
+  },
+  "2301": {
+   "checked": "2026-11-30",
+   "id": "on-care-321789725",
+   "identity": {
+    "name": "Brouillette Manor",
+    "address": "11900 Brouillette Court",
+    "community": "Tecumseh",
+    "postal": "N8N4X8"
+   }
+  },
+  "2302": {
+   "checked": "2026-11-30",
+   "id": "on-care-321789968",
+   "identity": {
+    "name": "Extendicare New Orchard Lodge",
+    "address": "99 New Orchard Avenue",
+    "community": "Ottawa",
+    "postal": "K2B5E6"
+   }
+  },
+  "2337": {
+   "checked": "2026-11-30",
+   "id": "on-care-321790061",
+   "identity": {
+    "name": "Trent Valley Lodge",
+    "address": "195 Bay Street",
+    "community": "Trenton",
+    "postal": "K8V1H9"
+   }
+  },
+  "2321": {
+   "checked": "2026-11-30",
+   "id": "on-care-321789776",
+   "identity": {
+    "name": "Extendicare St. Catharines",
+    "address": "283 Pelham Road",
+    "community": "St Catherines",
+    "postal": "L2S1X7"
+   }
+  },
+  "2364": {
+   "checked": "2026-11-30",
+   "id": "on-care-321789785",
+   "identity": {
+    "name": "Garden City Manor",
+    "address": "168 Scott Street",
+    "community": "St Catherines",
+    "postal": "L2N1H2"
+   }
+  },
+  "2408": {
+   "checked": "2026-11-30",
+   "id": "on-care-321789823",
+   "identity": {
+    "name": "Maple Villa Long Term Care Centre",
+    "address": "441 Maple Avenue",
+    "community": "Burlington",
+    "postal": "L7S1L8"
+   }
+  },
+  "2413": {
+   "checked": "2026-11-30",
+   "id": "on-care-321790044",
+   "identity": {
+    "name": "Springdale Country Manor",
+    "address": "2698 Clifford Line",
+    "community": "Peterborough",
+    "postal": "K9J6X6"
+   }
+  },
+  "2439": {
+   "checked": "2026-11-30",
+   "id": "on-care-321789969",
+   "identity": {
+    "name": "Extendicare Oshawa",
+    "address": "82 Park Road North",
+    "community": "Oshawa",
+    "postal": "L1J4L1"
+   }
+  },
+  "2460": {
+   "checked": "2026-11-30",
+   "id": "on-care-321790257",
+   "identity": {
+    "name": "Extendicare Bayview",
+    "address": "550 Cummer Avenue",
+    "community": "North York",
+    "postal": "M2K2M2"
+   }
+  },
+  "2468": {
+   "checked": "2026-11-30",
+   "id": "on-care-321790255",
+   "identity": {
+    "name": "Eatonville Care Centre",
+    "address": "420 The East Mall",
+    "community": "Etobicoke",
+    "postal": "M9B3Z9"
+   }
+  },
+  "2470": {
+   "checked": "2026-11-30",
+   "id": "on-care-321790049",
+   "identity": {
+    "name": "Stirling Manor Nursing Home",
+    "address": "218 Edward Street",
+    "community": "Stirling",
+    "postal": "K0K3E0"
+   }
+  },
+  "2471": {
+   "checked": "2026-11-30",
+   "id": "on-care-321789741",
+   "identity": {
+    "name": "AgeCare Elmira",
+    "address": "11 Herbert Street",
+    "community": "Elmira",
+    "postal": "N3B2B8"
+   }
+  },
+  "2477": {
+   "checked": "2026-11-30",
+   "id": "on-care-321789843",
+   "identity": {
+    "name": "Orchard Terrace Care Centre",
+    "address": "199 Glover Road",
+    "community": "Stoney Creek",
+    "postal": "L8E5J2"
+   }
+  }
+ },
+ "attempted": {
+  "0891": "2026-11-30",
+  "0893": "2026-11-30",
+  "0901": "2026-11-30",
+  "0907": "2026-11-30",
+  "0909": "2026-11-30",
+  "0920": "2026-11-30",
+  "0922": "2026-11-30",
+  "0925": "2026-11-30",
+  "0933": "2026-11-30",
+  "0934": "2026-11-30",
+  "0943": "2026-11-30",
+  "0956": "2026-11-30",
+  "0958": "2026-11-30",
+  "0962": "2026-11-30",
+  "0963": "2026-11-30",
+  "0965": "2026-11-30",
+  "0995": "2026-11-30",
+  "0997": "2026-11-30",
+  "1013": "2026-11-30",
+  "1021": "2026-11-30",
+  "1023": "2026-11-30",
+  "1027": "2026-11-30",
+  "1030": "2026-11-30",
+  "1033": "2026-11-30",
+  "1041": "2026-11-30",
+  "1049": "2026-11-30",
+  "1053": "2026-11-30",
+  "1056": "2026-11-30",
+  "1064": "2026-11-30",
+  "1078": "2026-11-30",
+  "1101": "2026-11-30",
+  "1115": "2026-11-30",
+  "1131": "2026-11-30",
+  "1133": "2026-11-30",
+  "1135": "2026-11-30",
+  "1149": "2026-11-30",
+  "1159": "2026-11-30",
+  "1160": "2026-11-30",
+  "1500": "2026-11-30",
+  "1856": "2026-11-30",
+  "1866": "2026-11-30",
+  "1975": "2026-11-30",
+  "2088": "2026-11-30",
+  "2093": "2026-11-30",
+  "2113": "2026-11-30",
+  "2117": "2026-11-30",
+  "2124": "2026-11-30",
+  "2129": "2026-11-30",
+  "2131": "2026-11-30",
+  "2134": "2026-11-30",
+  "2164": "2026-11-30",
+  "2173": "2026-11-30",
+  "2174": "2026-11-30",
+  "2201": "2026-11-30",
+  "2211": "2026-11-30",
+  "2217": "2026-11-30",
+  "2240": "2026-11-30",
+  "2263": "2026-11-30",
+  "2301": "2026-11-30",
+  "2302": "2026-11-30",
+  "2321": "2026-11-30",
+  "2337": "2026-11-30",
+  "2358": "2026-11-30",
+  "2364": "2026-11-30",
+  "2408": "2026-11-30",
+  "2413": "2026-11-30",
+  "2420": "2026-11-30",
+  "2439": "2026-11-30",
+  "2460": "2026-11-30",
+  "2468": "2026-11-30",
+  "2470": "2026-11-30",
+  "2471": "2026-11-30",
+  "2472": "2026-11-30",
+  "2477": "2026-11-30"
+ }
+}

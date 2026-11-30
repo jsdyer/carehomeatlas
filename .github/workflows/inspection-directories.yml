@@ -1,0 +1,39 @@
+name: Verify Ontario inspection directory links
+on:
+  schedule:
+    - cron: '17 5 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: directory-capture-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install browser used by the official public directory
+        run: |
+          python -m pip install -r tests/browser-requirements.txt
+          python -m playwright install --with-deps chromium
+      - name: Verify public Ontario home directories
+        run: python scripts/ontario_directories.py
+      - name: Build and validate directory pages
+        run: python -m unittest discover -s tests
+      - name: Save verified links for the next Pages build
+        run: |
+          git add web/data/ontario-report-directories.json
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh matched Ontario report directories'
+            git push
+          fi

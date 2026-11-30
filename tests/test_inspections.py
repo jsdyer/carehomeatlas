@@ -32,3 +32,23 @@ class InspectionTests(unittest.TestCase):
     def test_document_link_remains_on_publisher_host(self):
         with self.assertRaises(ValueError):
             nova_scotia([self.row], FEED.replace('https://notices.novascotia.ca/files','https://example.com/files'))
+
+
+class DirectoryBridgeTests(unittest.TestCase):
+    def test_code_pads_numeric_only_and_matches_full_address(self):
+        from ontario_directories import collect_codes, match
+        self.assertEqual({'0933','M571'},collect_codes(b'LTC_Home_Number\n933\nM571\n'))
+        row = dict(id='x',name='River Home',address='103 River Road')
+        postal = {'k1a0b1':[row]}
+        self.assertIs(match('River Home\n103 River Road\nOttawa, K1A 0B1',postal),row)
+        self.assertIsNone(match('River Home\n102 River Road\nOttawa, K1A 0B1',postal))
+        self.assertIsNone(match('River Home\n103 River Road\nOttawa, K1A 0B1',{'k1a0b1':[row,row|{'id':'y'}]}))
+
+    def test_stale_and_changed_matches_are_hidden(self):
+        from datetime import date
+        from ontario_directories import valid_matches
+        row = dict(id='x',name='Example',address='One',postal='K1A0B1',community='Town',kind='Long-Term Care Home',province='ON')
+        snap = {'checks':{'0024':dict(checked='2026-08-14',id='x',identity=identity(row))}}
+        self.assertIn('x',valid_matches(snap,{'x':row},date(2026,8,20)))
+        self.assertFalse(valid_matches(snap,{'x':row},date(2026,12,20)))
+        self.assertFalse(valid_matches(snap,{'x':row|{'address':'Two'}},date(2026,8,20)))

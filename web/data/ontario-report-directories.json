@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-11-30T15:01:19+00:00",
+ "checked_at": "2026-11-30T15:12:25+00:00",
  "source": "https://data.ontario.ca/dataset/42df36df-04a0-43a9-8ad4-fac5e0e22244/resource/f8c54e4a-62b6-4efa-9ce6-a0de42a3867b/download/ltc_immunization_data.csv",
  "candidate_codes": 628,
  "checks": {
@@ -1726,6 +1726,236 @@
   },
   "2748": {
    "checked": "2026-11-30"
+  },
+  "2752": {
+   "checked": "2026-11-30"
+  },
+  "2750": {
+   "checked": "2026-11-30",
+   "id": "on-care-321789852",
+   "identity": {
+    "name": "Pine Villa Nursing Home",
+    "address": "490 Highway 8",
+    "community": "Stoney Creek",
+    "postal": "L8G1G6"
+   }
+  },
+  "2753": {
+   "checked": "2026-11-30"
+  },
+  "2754": {
+   "checked": "2026-11-30",
+   "id": "on-care-321790293",
+   "identity": {
+    "name": "Sherbourne Place",
+    "address": "345 Sherbourne Street",
+    "community": "Toronto",
+    "postal": "M5A2S3"
+   }
+  },
+  "2755": {
+   "checked": "2026-11-30",
+   "id": "on-care-321790081",
+   "identity": {
+    "name": "Espanola General Hospital (operating as Espanola Nursing Home-Eldcap)",
+    "address": "825 Mckinnon Drive",
+    "community": "Espanola",
+    "postal": "P5E1R4"
+   }
+  },
+  "2756": {
+   "checked": "2026-11-30",
+   "id": "on-care-321790121",
+   "identity": {
+    "name": "Atikokan General Hospital",
+    "address": "120 Dorothy Street",
+    "community": "Atikokan",
+    "postal": "P0T1C0"
+   }
+  },
+  "2759": {
+   "checked": "2026-11-30",
+   "id": "on-care-321789960",
+   "identity": {
+    "name": "Élisabeth-Bruyère Long-Term Care",
+    "address": "75 Bruyère Street",
+    "community": "Ottawa",
+    "postal": "K1N5C8"
+   }
+  },
+  "2760": {
+   "checked": "2026-11-30",
+   "id": "on-care-321789858",
+   "identity": {
+    "name": "Regency Park Long Term Care Home",
+    "address": "567 Victoria Avenue",
+    "community": "Windsor",
+    "postal": "N9A4N1"
+   }
+  },
+  "2761": {
+   "checked": "2026-11-30"
+  },
+  "2762": {
+   "checked": "2026-11-30",
+   "id": "on-care-321790202",
+   "identity": {
+    "name": "Shelburne Long Term Care Home",
+    "address": "200 Robert Street",
+    "community": "Shelburne",
+    "postal": "L9V3S1"
+   }
+  },
+  "2763": {
+   "checked": "2026-11-30"
+  },
+  "2764": {
+   "checked": "2026-11-30",
+   "id": "on-care-321790124",
+   "identity": {
+    "name": "Geraldton District Hospital",
+    "address": "500 Hogarth Avenue West",
+    "community": "Geraldton",
+    "postal": "P0T1M0"
+   }
+  },
+  "2765": {
+   "checked": "2026-11-30",
+   "id": "on-care-321789921",
+   "identity": {
+    "name": "Village on the Ridge",
+    "address": "9 Myrtle Street",
+    "community": "Ridgetown",
+    "postal": "N0P2C0"
+   }
+  },
+  "2766": {
+   "checked": "2026-11-30"
+  },
+  "2767": {
+   "checked": "2026-11-30",
+   "id": "on-care-321789868",
+   "identity": {
+    "name": "Royal Terrace",
+    "address": "600 Whites Road",
+    "community": "Palmerston",
+    "postal": "N0G2P0"
+   }
+  },
+  "2768": {
+   "checked": "2026-11-30",
+   "id": "on-care-321789738",
+   "identity": {
+    "name": "Cedarwood Village",
+    "address": "500 Queensway West",
+    "community": "Simcoe",
+    "postal": "N3Y4R4"
+   }
+  },
+  "2769": {
+   "checked": "2026-11-30"
+  },
+  "2770": {
+   "checked": "2026-11-30",
+   "id": "on-care-321789797",
+   "identity": {
+    "name": "Hanover Care Centre",
+    "address": "700-19th Avenue",
+    "community": "Hanover",
+    "postal": "N4N3S6"
+   }
+  },
+  "2771": {
+   "checked": "2026-11-30"
+  },
+  "2772": {
+   "checked": "2026-11-30"
+  },
+  "2773": {
+   "checked": "2026-11-30",
+   "id": "on-care-321789913",
+   "identity": {
+    "name": "Trillium Court",
+    "address": "550 Philip Place",
+    "community": "Kincardine",
+    "postal": "N2Z3A6"
+   }
+  },
+  "2774": {
+   "checked": "2026-11-30",
+   "id": "on-care-321789728",
+   "identity": {
+    "name": "CAMA Woodlands Nursing Home",
+    "address": "159 Panin Road",
+    "community": "Burlington",
+    "postal": "L7P5A6"
+   }
+  },
+  "2775": {
+   "checked": "2026-11-30",
+   "id": "on-care-321789873",
+   "identity": {
+    "name": "Shalom Village Long-Term Care",
+    "address": "70 Macklin Street North",
+    "community": "Hamilton",
+    "postal": "L8S3S1"
+   }
+  },
+  "2776": {
+   "checked": "2026-11-30",
+   "id": "on-care-321789801",
+   "identity": {
+    "name": "Heritage Green Nursing Home",
+    "address": "353 Isaac Brock Drive",
+    "community": "Stoney Creek",
+    "postal": "L8J2J3"
+   }
+  },
+  "2777": {
+   "checked": "2026-11-30"
+  },
+  "2778": {
+   "checked": "2026-11-30"
+  },
+  "2779": {
+   "checked": "2026-11-30",
+   "id": "on-care-321789844",
+   "identity": {
+    "name": "Park Lane Terrace",
+    "address": "295 Grand River Street North",
+    "community": "Paris",
+    "postal": "N3L2N9"
+   }
+  },
+  "2780": {
+   "checked": "2026-11-30",
+   "id": "on-care-321790100",
+   "identity": {
+    "name": "Mauno Kaihla Koti",
+    "address": "723 North Street",
+    "community": "Sault Ste. Marie",
+    "postal": "P6B6G8"
+   }
+  },
+  "2781": {
+   "checked": "2026-11-30",
+   "id": "on-care-321790157",
+   "identity": {
+    "name": "Collingwood Care Centre",
+    "address": "250 Campbell Street",
+    "community": "Collingwood",
+    "postal": "L9Y4J9"
+   }
+  },
+  "2782": {
+   "checked": "2026-11-30",
+   "id": "on-care-321790292",
+   "identity": {
+    "name": "Shepherd Lodge",
+    "address": "3760 Sheppard Avenue East",
+    "community": "Toronto",
+    "postal": "M1T3K9"
+   }
   }
  },
  "attempted": {
@@ -1965,9 +2195,39 @@
   "2746": "2026-11-30",
   "2747": "2026-11-30",
   "2748": "2026-11-30",
-  "2749": "2026-11-30"
+  "2749": "2026-11-30",
+  "2750": "2026-11-30",
+  "2752": "2026-11-30",
+  "2753": "2026-11-30",
+  "2754": "2026-11-30",
+  "2755": "2026-11-30",
+  "2756": "2026-11-30",
+  "2759": "2026-11-30",
+  "2760": "2026-11-30",
+  "2761": "2026-11-30",
+  "2762": "2026-11-30",
+  "2763": "2026-11-30",
+  "2764": "2026-11-30",
+  "2765": "2026-11-30",
+  "2766": "2026-11-30",
+  "2767": "2026-11-30",
+  "2768": "2026-11-30",
+  "2769": "2026-11-30",
+  "2770": "2026-11-30",
+  "2771": "2026-11-30",
+  "2772": "2026-11-30",
+  "2773": "2026-11-30",
+  "2774": "2026-11-30",
+  "2775": "2026-11-30",
+  "2776": "2026-11-30",
+  "2777": "2026-11-30",
+  "2778": "2026-11-30",
+  "2779": "2026-11-30",
+  "2780": "2026-11-30",
+  "2781": "2026-11-30",
+  "2782": "2026-11-30"
  },
- "batch_checked": 162,
- "batch_unavailable": 1,
- "batch_stopped": true
+ "batch_checked": 30,
+ "batch_unavailable": 0,
+ "batch_stopped": false
 }

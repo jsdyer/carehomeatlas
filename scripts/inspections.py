@@ -21,6 +21,12 @@ def norm(value):
     return ''.join(re.findall('[a-z0-9]+', ascii_value))
 
 
+def matches_address(text, row):
+    lines = {norm(line) for line in text.splitlines() if line.strip()}
+    postals = {norm(code) for code in re.findall(r'\b[A-Z]\d[A-Z]\s?\d[A-Z]\d\b', text, re.I)}
+    return norm(row['name']) in lines and norm(row['address']) in lines and norm(row['postal']) in postals
+
+
 def identity(row):
     return {key:row[key] for key in ('name', 'address', 'community', 'postal')}
 
@@ -71,8 +77,8 @@ def ontario(page, row, home_code):
     page.goto(source, wait_until='domcontentloaded', timeout=60000)
     links = page.locator('a[data-url^="/reportDetails?detailId="]')
     links.first.wait_for(timeout=60000)
-    body = norm(page.locator('body').inner_text())
-    if any(norm(row[k]) not in body for k in ('name','address','postal')):
+    body = page.locator('body').inner_text()
+    if not matches_address(body, row):
         raise ValueError('Ontario identity changed: '+row['name'])
     reports = []
     for link in links.all():

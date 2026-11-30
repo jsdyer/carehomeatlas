@@ -38,9 +38,10 @@ class DirectoryBridgeTests(unittest.TestCase):
     def test_code_pads_numeric_only_and_matches_full_address(self):
         from ontario_directories import collect_codes, match
         self.assertEqual({'0933','M571'},collect_codes(b'LTC_Home_Number\n933\nM571\n'))
-        row = dict(id='x',name='River Home',address='103 River Road')
+        row = dict(id='x',name='River Home',address='103 River Road',postal='K1A0B1')
         postal = {'k1a0b1':[row]}
         self.assertIs(match('River Home\n103 River Road\nOttawa, K1A 0B1',postal),row)
+        self.assertIsNone(match('River Home\n1103 River Road\nOttawa, K1A 0B1',postal))
         self.assertIsNone(match('River Home\n102 River Road\nOttawa, K1A 0B1',postal))
         self.assertIsNone(match('River Home\n103 River Road\nOttawa, K1A 0B1',{'k1a0b1':[row,row|{'id':'y'}]}))
 

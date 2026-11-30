@@ -9,7 +9,7 @@ import re
 from datetime import date, datetime, timezone
 from urllib.parse import urlencode
 
-from inspections import ON_PORTAL, identity, norm
+from inspections import ON_PORTAL, identity, matches_address, norm
 from refresh import ROOT, fetch
 
 CANDIDATES = ('https://data.ontario.ca/dataset/42df36df-04a0-43a9-8ad4-fac5e0e22244/'
@@ -33,9 +33,8 @@ def collect_codes(raw):
 
 
 def match(text, by_postal):
-    body = norm(text)
     candidates = {r['id']:r for p in POSTAL.findall(text) for r in by_postal.get(norm(p), [])
-                  if norm(r['name']) in body and norm(r['address']) in body}
+                  if matches_address(text, r)}
     return next(iter(candidates.values())) if len(candidates)==1 else None
 
 
@@ -72,6 +71,9 @@ async def refresh(limit):
     ordered = sorted(codes,key=lambda code:(previous.get('attempted',{}).get(code,''),code))[:limit]
     pending = iter(ordered)
     errors = []
+    attempted = dict(previous.get('attempted',{}))
+    stop = asyncio.Event()
+    consecutive_errors = 0
     count = 0
     options = {'args':['--no-sandbox']}
     if binary := os.getenv('CAREHOME_CHROMIUM'):
@@ -81,37 +83,46 @@ async def refresh(limit):
     async with async_playwright() as p:
         browser = await p.chromium.launch(**options)
         async def worker():
-            nonlocal count
+            nonlocal count, consecutive_errors
             page = await browser.new_page()
             for code in pending:
+                if stop.is_set():
+                    break
+                attempted[code] = datestr
                 try:
                     response = await page.goto(portal(code),wait_until='domcontentloaded',timeout=35000)
                     if not response or response.status != 200:
-                        raise ValueError('HTTP failure')
+                        status = response.status if response else 'no response'
+                        if status in (403, 429, 503):
+                            stop.set()
+                        raise ValueError(f'HTTP {status}')
                     await page.wait_for_function(
                         r"document.body.innerText.includes('To request historical reports') || /This page does not exist|No home found|no records found|home not found/i.test(document.body.innerText)",
                         timeout=12000)
                     body = await page.locator('body').inner_text()
                     row = match(body,by_postal)
                     checks[code] = dict(checked=datestr, **({'id':row['id'],'identity':identity(row)} if row else {}))
+                    consecutive_errors = 0
                     count += 1
                     if count % 20 == 0:
                         print('Checked',count,'of',len(ordered),flush=True)
                 except (Error,ValueError) as exc:
                     errors.append(code)
-                    print('Unable to confirm public page for',code,type(exc).__name__,flush=True)
+                    consecutive_errors += 1
+                    if consecutive_errors >= 3:
+                        stop.set()
+                    print('Unable to confirm public page for',code,str(exc).splitlines()[0][:140],flush=True)
+                await asyncio.sleep(0.4)
             await page.close()
         await asyncio.gather(worker(),worker())
         await browser.close()
     # Keep formerly verified rows on transient errors, but they expire at build time.
-    if not count or len(errors)>max(3,len(ordered)//3):
+    if not count:
         raise ValueError('Unexpected number of unavailable public facility pages; retaining previous capture')
     # Avoid repeatedly preferring removed or unavailable codes. Preserve the original verification date.
-    attempted = previous.get('attempted',{})
-    for code in ordered:
-        attempted[code] = datestr
     data = dict(checked_at=datetime.now(timezone.utc).isoformat(timespec='seconds'), source=CANDIDATES,
-                candidate_codes=len(codes), checks=checks, attempted=attempted)
+                candidate_codes=len(codes), checks=checks, attempted=attempted,
+                batch_checked=count, batch_unavailable=len(errors), batch_stopped=stop.is_set())
     tmp = path.with_suffix('.tmp')
     tmp.write_text(json.dumps(data,ensure_ascii=False,indent=1)+'\n')
     tmp.replace(path)

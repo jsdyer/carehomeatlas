@@ -42,7 +42,7 @@
         "path": [
           "checked_at"
         ],
-        "precision": "day",
+        "precision": "minute",
         "count_at": {
           "path": [
             "matched_homes"

@@ -1,7 +1,7 @@
 {
   "id": "carehomeatlas",
   "title": "CareHomeAtlas",
-  "description": "Find care homes in Ontario and Nova Scotia and explore a clearly dated BC assisted-living directory.",
+  "description": "Find care homes, open matched Ontario and Nova Scotia inspection reports, and explore a dated BC assisted-living directory.",
   "category": "places",
   "tags": [
     "care homes",
@@ -34,6 +34,20 @@
             "records"
           ],
           "unit": "care locations"
+        }
+      },
+      {
+        "label": "Inspection links checked",
+        "url": "https://coolcode.ca/carehomeatlas/data/inspections.json",
+        "path": [
+          "checked_at"
+        ],
+        "precision": "day",
+        "count_at": {
+          "path": [
+            "matched_homes"
+          ],
+          "unit": "matched homes"
         }
       }
     ]

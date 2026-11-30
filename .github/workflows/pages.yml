@@ -29,9 +29,16 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
+      - name: Install browser test dependencies
+        run: |
+          python3 -m pip install -r tests/browser-requirements.txt
+          python3 -m playwright install --with-deps chromium
       - name: Import and validate official directories
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         run: python3 scripts/refresh.py
+      - name: Refresh official inspection links
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: python3 scripts/inspections.py
       - name: Test the application
         run: node --test tests/*.test.mjs
       - name: Test the builder
@@ -50,10 +57,6 @@ jobs:
           with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
               output.write(f'publish={str(ready).lower()}\n')
           PY
-      - name: Install browser test dependencies
-        run: |
-          python3 -m pip install -r tests/browser-requirements.txt
-          python3 -m playwright install --with-deps chromium
       - name: Check application in a browser
         run: python3 tests/browser_smoke.py
       - name: Retain validated capture

@@ -6,6 +6,7 @@ Live: https://coolcode.ca/carehomeatlas/
 
 <!-- coolcode:guide -->
 Start with Halifax, change the province or search any name, and add up to six records to a comparison shortlist. Exported CSVs retain source links, editions and retrieval times. Assisted living, retirement residences and long-term care provide different services. Published beds or units are capacity, not vacancies. These directories do not measure care quality or establish eligibility. BC entries come from an older 2022 download; verify every BC record in the current registry.
+Browse individual provincial inspection reports linked to a verified facility record. Nova Scotia report months, publication dates, and Ontario report dates are identified separately.
 <!-- /coolcode:guide -->
 
 ## Use the tool
@@ -48,3 +49,9 @@ The offline build writes factual community pages, complete per-community CSVs, c
 ## Checks
 
 Node tests cover filtering, licence-number normalization, safe links and spreadsheet-safe exports. Python tests cover source-specific meanings, completeness failure, stable IDs and real build outputs. `tests/browser_smoke.py` exercises search, comparison, exports and mobile layout in CI using test-only Playwright. See `data-sources.md` for field-level limitations.
+
+## Inspection report coverage and refresh
+
+The [Nova Scotia provincial index](https://novascotia.ca/dhw/ccs/ltc-inspection-reports/) publishes an Atom feed identifying facilities, report PDFs, report months and posting dates. The importer requires a single exact normalized facility name and town plus matching civic number. The [Ontario public portal](https://publicreports.mltc.gov.on.ca/) renders individual report links in the browser. Add a reviewed directory record ID and its official portal home code to `ontario_report_homes` in `config.json`. The importer opens only these public pages and checks the home name, street address and postal code. The latest report may identify its issue date, number and dates of onsite visits. No follow-up or resolution is inferred from the sequence of reports. Unknown or unmatched facilities continue to use their existing directory links.
+
+Run `python -m pip install -r tests/browser-requirements.txt`, `python -m playwright install chromium` and `python scripts/inspections.py` after the facility refresh, then run the normal build. The scheduled Pages workflow runs the same steps and retains the verified capture. No key is required.

@@ -1,0 +1,77 @@
+"""Publish verified facility report links from the saved inspection metadata."""
+from collections import defaultdict
+from html import escape as h
+from urllib.parse import urlencode
+
+from inspections import NS_INDEX, ON_PORTAL, identity
+from search_metadata import add_search_metadata
+
+
+def attach(records, snapshot):
+    homes = {}
+    for r in records:
+        home = snapshot['homes'].get(r['id'])
+        if not home or home['identity'] != identity(r):
+            continue
+        code = r['id'].lower()
+        r['inspection_path'] = 'inspections/' + code + '/'
+        latest = home['reports'][0]
+        r['details'].pop('Inspection findings',None)
+        r['details']['Latest linked report date' if r['province']=='ON' else 'Latest linked report month'] = latest['period']
+        r['details']['Inspection report source'] = home['source']
+        homes[code] = (r,home)
+    return homes
+
+
+def report_item(report, province):
+    date_label = 'Report month' if province == 'NS' else 'Provincial listing date'
+    facts = [f'{date_label} {h(report["period"])}']
+    for key,label in [('published','Published'), ('issued','Report issued'),('number','Inspection number'),('onsite','Onsite visit dates')]:
+        if value := report.get(key):
+            facts.append(label+' '+h(value))
+    if report.get('followup_type'):
+        facts.append('The report identifies the inspection type as follow-up.')
+    label = h(report['label']) + (' (PDF)' if province=='NS' else '')
+    return f'<li><a href="{h(report["url"],quote=True)}">{label}</a><p>{" · ".join(facts)}</p></li>'
+
+
+def publish(out, tool, homes, snapshot):
+    base = tool['url']+'inspections/'
+    related = ('<p><a href="https://coolcode.ca/carecompass/">Care Compass</a> · '
+               '<a href="https://coolcode.ca/field-notes/schools-care-homes-and-trade-licences/">Reading care home directories</a></p>')
+    urls = []
+    def write(code,title,description,body):
+        prefix = '../../' if code else '../'
+        route = base + (code + '/' if code else '')
+        folder = out/'inspections'/code
+        folder.mkdir(parents=True, exist_ok=True)
+        html = (f'<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+                f'<title>{h(title)} · CareHomeAtlas</title><meta name="description" content="{h(description,quote=True)}">'
+                f'<link rel="stylesheet" href="{prefix}style.css"></head><body data-tool-id="carehomeatlas"><header>'
+                f'<a href="{prefix}">CareHomeAtlas</a><a href="https://coolcode.ca/">CoolCode</a></header><main>'
+                f'<h1>{h(title)}</h1><p>{h(description)}</p>{body}{related}</main></body></html>')
+        (folder/'index.html').write_text(add_search_metadata(html,dict(tool,title=title,description=description,url=route)))
+        urls.append('https://coolcode.ca'+route)
+    lists = defaultdict(list)
+    for code,(r,home) in sorted(homes.items(),key=lambda item:item[1][0]['name'].casefold()):
+        province, name, community = r['province'], r['name'], r['community']
+        title = f'{name} inspection reports in {community}, {province}'
+        reports = home['reports']
+        date_note = ('Nova Scotia identifies the report by month. The publication date is when the province posted the report.'
+                     if province=='NS' else 'The provincial listing date identifies a report. Onsite visit dates are shown separately when stated in the document.')
+        query = urlencode({'province':province,'query':name})
+        body = (f'<p>{h(r["address"])}, {h(community)} · {h(r["kind"])}</p><h2>Reports by date</h2><p>{date_note}</p>'
+                f'<ol>{"".join(report_item(item,province) for item in reports)}</ol>'
+                f'<p>Links checked {h(snapshot["checked_at"][:10])}. For details about findings and any follow-up, read the original report. '
+                'The presence or number of reports does not establish a quality rating.</p>'
+                f'<p><a href="{h(home["source"],quote=True)}">Provincial reports directory</a> · '
+                f'<a href="../../?{h(query)}#search">View this care home in the directory</a> · <a href="../">Other homes with linked reports</a></p>')
+        write(code,title,f'{len(reports)} published inspection {"report" if len(reports)==1 else "reports"} linked to this facility. Latest linked report: {reports[0]["period"]}.',body)
+        lists[province].append(f'<li><a href="./{code}/">{h(name)}</a> · {h(community)}</li>')
+    sections = ''.join(f'<section><h2>{label} ({len(lists[code])})</h2><ul>{"".join(lists[code])}</ul></section>'
+                       for code,label in [('NS','Nova Scotia'),('ON','Ontario')])
+    write('','Care home inspection reports in Nova Scotia and Ontario',
+          'Find the regulator’s inspection documents for a matched care home, with published dates and direct report links.',
+          f'<p>Nova Scotia matches require the facility name, town and civic number. The Ontario selection uses confirmed public home identifiers and checks the name, street address and postal code. '
+          f'Other facilities may have reports in the <a href="{NS_INDEX}">Nova Scotia index</a> or <a href="{ON_PORTAL}">Ontario portal</a>.</p>{sections}')
+    return urls

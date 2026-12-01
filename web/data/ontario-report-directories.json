@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-11-30T15:12:25+00:00",
+ "checked_at": "2026-12-01T07:26:25+00:00",
  "source": "https://data.ontario.ca/dataset/42df36df-04a0-43a9-8ad4-fac5e0e22244/resource/f8c54e4a-62b6-4efa-9ce6-a0de42a3867b/download/ltc_immunization_data.csv",
  "candidate_codes": 628,
  "checks": {
@@ -1956,6 +1956,222 @@
     "community": "Toronto",
     "postal": "M1T3K9"
    }
+  },
+  "2784": {
+   "checked": "2026-12-01",
+   "id": "on-care-321789910",
+   "identity": {
+    "name": "The Wellington Nursing Home",
+    "address": "1430 Upper Wellington Street",
+    "community": "Hamilton",
+    "postal": "L9A5H3"
+   }
+  },
+  "2783": {
+   "checked": "2026-12-01",
+   "id": "on-care-321789908",
+   "identity": {
+    "name": "The Village of Winston Park",
+    "address": "695 Block Line Road",
+    "community": "Kitchener",
+    "postal": "N2E3K1"
+   }
+  },
+  "2785": {
+   "checked": "2026-12-01",
+   "id": "on-care-321790139",
+   "identity": {
+    "name": "William A. \"Bill\" George Extended Care Facility",
+    "address": "75 Fifth Avenue",
+    "community": "Sioux Lookout",
+    "postal": "P8T1K9"
+   }
+  },
+  "2786": {
+   "checked": "2026-12-01",
+   "id": "on-care-321789711",
+   "identity": {
+    "name": "Anson Place Care Centre",
+    "address": "85 Main Street North",
+    "community": "Hagersville",
+    "postal": "N0A1H0"
+   }
+  },
+  "2787": {
+   "checked": "2026-12-01",
+   "id": "on-care-321789957",
+   "identity": {
+    "name": "Crown Ridge Place",
+    "address": "106 Crown Street",
+    "community": "Trenton",
+    "postal": "K8V6R3"
+   }
+  },
+  "2788": {
+   "checked": "2026-12-01"
+  },
+  "2789": {
+   "checked": "2026-12-01",
+   "id": "on-care-321790281",
+   "identity": {
+    "name": "Midland Gardens Community",
+    "address": "130 Midland Avenue",
+    "community": "Scarborough",
+    "postal": "M1N4E6"
+   }
+  },
+  "2790": {
+   "checked": "2026-12-01"
+  },
+  "2792": {
+   "checked": "2026-12-01",
+   "id": "on-care-321790296",
+   "identity": {
+    "name": "Suomi-Koti Toronto Nursing Home",
+    "address": "795 Eglinton Avenue East",
+    "community": "Toronto",
+    "postal": "M4G4E4"
+   }
+  },
+  "2793": {
+   "checked": "2026-12-01"
+  },
+  "2794": {
+   "checked": "2026-12-01",
+   "id": "on-care-321790253",
+   "identity": {
+    "name": "Dom Lipa",
+    "address": "52 Neilson Drive",
+    "community": "Etobicoke",
+    "postal": "M9C1V7"
+   }
+  },
+  "2795": {
+   "checked": "2026-12-01"
+  },
+  "2797": {
+   "checked": "2026-12-01"
+  },
+  "2796": {
+   "checked": "2026-12-01"
+  },
+  "2798": {
+   "checked": "2026-12-01",
+   "id": "on-care-321790268",
+   "identity": {
+    "name": "Hellenic Care for Seniors (Toronto)",
+    "address": "215 Tyrrel Avenue",
+    "community": "Toronto",
+    "postal": "M6G4A9"
+   }
+  },
+  "2799": {
+   "checked": "2026-12-01"
+  },
+  "2800": {
+   "checked": "2026-12-01",
+   "id": "on-care-321790063",
+   "identity": {
+    "name": "Tsiionkwanonhsote",
+    "address": "70 Kawehnoke Apartments Road",
+    "community": "Akwesasne",
+    "postal": "K6H5R7"
+   }
+  },
+  "2801": {
+   "checked": "2026-12-01",
+   "id": "on-care-321790315",
+   "identity": {
+    "name": "Yee Hong Centre - Scarborough McNicoll",
+    "address": "2311 McNicoll Avenue",
+    "community": "Scarborough",
+    "postal": "M1V5L3"
+   }
+  },
+  "2802": {
+   "checked": "2026-12-01"
+  },
+  "2803": {
+   "checked": "2026-12-01"
+  },
+  "2804": {
+   "checked": "2026-12-01",
+   "id": "on-care-321790256",
+   "identity": {
+    "name": "Ehatare Nursing Home",
+    "address": "40 Old Kingston Road",
+    "community": "Scarborough",
+    "postal": "M1E3J5"
+   }
+  },
+  "2805": {
+   "checked": "2026-12-01"
+  },
+  "2806": {
+   "checked": "2026-12-01",
+   "id": "on-care-321789920",
+   "identity": {
+    "name": "Victoria Gardens Long Term Care",
+    "address": "176 Victoria Avenue North",
+    "community": "Hamilton",
+    "postal": "L8L5G1"
+   }
+  },
+  "2807": {
+   "checked": "2026-12-01"
+  },
+  "2808": {
+   "checked": "2026-12-01",
+   "id": "on-care-321790152",
+   "identity": {
+    "name": "AgeCare Pine Grove",
+    "address": "8403 Islington Avenue North",
+    "community": "Woodbridge",
+    "postal": "L4L1X3"
+   }
+  },
+  "2809": {
+   "checked": "2026-12-01",
+   "id": "on-care-321790306",
+   "identity": {
+    "name": "Ukrainian Canadian Care Centre",
+    "address": "60 Richview Road",
+    "community": "Etobicoke",
+    "postal": "M9A5E4"
+   }
+  },
+  "2810": {
+   "checked": "2026-12-01",
+   "id": "on-care-321790133",
+   "identity": {
+    "name": "Santé Manitouwadge Health",
+    "address": "1 Health Care Crescent",
+    "community": "Manitouwadge",
+    "postal": "P0T2C0"
+   }
+  },
+  "2811": {
+   "checked": "2026-12-01",
+   "id": "on-care-321789986",
+   "identity": {
+    "name": "Glebe Centre",
+    "address": "77 Monk Street",
+    "community": "Ottawa",
+    "postal": "K1S5A7"
+   }
+  },
+  "2815": {
+   "checked": "2026-12-01"
+  },
+  "2816": {
+   "checked": "2026-12-01",
+   "id": "on-care-321790143",
+   "identity": {
+    "name": "Bennett Centre Long Term Care",
+    "address": "1 Princess Anne Drive",
+    "community": "Georgetown",
+    "postal": "L7G2B8"
+   }
   }
  },
  "attempted": {
@@ -2225,7 +2441,37 @@
   "2779": "2026-11-30",
   "2780": "2026-11-30",
   "2781": "2026-11-30",
-  "2782": "2026-11-30"
+  "2782": "2026-11-30",
+  "2783": "2026-12-01",
+  "2784": "2026-12-01",
+  "2785": "2026-12-01",
+  "2786": "2026-12-01",
+  "2787": "2026-12-01",
+  "2788": "2026-12-01",
+  "2789": "2026-12-01",
+  "2790": "2026-12-01",
+  "2792": "2026-12-01",
+  "2793": "2026-12-01",
+  "2794": "2026-12-01",
+  "2795": "2026-12-01",
+  "2796": "2026-12-01",
+  "2797": "2026-12-01",
+  "2798": "2026-12-01",
+  "2799": "2026-12-01",
+  "2800": "2026-12-01",
+  "2801": "2026-12-01",
+  "2802": "2026-12-01",
+  "2803": "2026-12-01",
+  "2804": "2026-12-01",
+  "2805": "2026-12-01",
+  "2806": "2026-12-01",
+  "2807": "2026-12-01",
+  "2808": "2026-12-01",
+  "2809": "2026-12-01",
+  "2810": "2026-12-01",
+  "2811": "2026-12-01",
+  "2815": "2026-12-01",
+  "2816": "2026-12-01"
  },
  "batch_checked": 30,
  "batch_unavailable": 0,

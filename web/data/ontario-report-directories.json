@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-01T07:26:25+00:00",
+ "checked_at": "2026-12-01T23:53:47+00:00",
  "source": "https://data.ontario.ca/dataset/42df36df-04a0-43a9-8ad4-fac5e0e22244/resource/f8c54e4a-62b6-4efa-9ce6-a0de42a3867b/download/ltc_immunization_data.csv",
  "candidate_codes": 628,
  "checks": {
@@ -2172,6 +2172,264 @@
     "community": "Georgetown",
     "postal": "L7G2B8"
    }
+  },
+  "2819": {
+   "checked": "2026-12-01",
+   "id": "on-care-321790192",
+   "identity": {
+    "name": "Muskoka Shores Community",
+    "address": "200 Kelly Drive",
+    "community": "Gravenhurst",
+    "postal": "P1P1P3"
+   }
+  },
+  "2818": {
+   "checked": "2026-12-01",
+   "id": "on-care-321790066",
+   "identity": {
+    "name": "Villa Marconi",
+    "address": "1026 Baseline Road",
+    "community": "Ottawa",
+    "postal": "K2C0A6"
+   }
+  },
+  "2820": {
+   "checked": "2026-12-01"
+  },
+  "2821": {
+   "checked": "2026-12-01"
+  },
+  "2823": {
+   "checked": "2026-12-01",
+   "id": "on-care-321789778",
+   "identity": {
+    "name": "Fairfield Park",
+    "address": "1934 Dufferin Avenue",
+    "community": "Wallaceburg",
+    "postal": "N8A4M2"
+   }
+  },
+  "2824": {
+   "checked": "2026-12-01",
+   "id": "on-care-321790299",
+   "identity": {
+    "name": "The Jewish Home for the Aged",
+    "address": "3560 Bathurst Street",
+    "community": "North York",
+    "postal": "M6A2E1"
+   }
+  },
+  "2825": {
+   "checked": "2026-12-01",
+   "id": "on-care-321790181",
+   "identity": {
+    "name": "Mackenzie Health Long Term Care Facility",
+    "address": "10 Trench Street",
+    "community": "Richmond Hill",
+    "postal": "L4C4Z3"
+   }
+  },
+  "2826": {
+   "checked": "2026-12-01"
+  },
+  "2827": {
+   "checked": "2026-12-01"
+  },
+  "2828": {
+   "checked": "2026-12-01",
+   "id": "on-care-321790174",
+   "identity": {
+    "name": "Hillcrest Village Care Centre",
+    "address": "255 Russell Street",
+    "community": "Midland",
+    "postal": "L4R5L6"
+   }
+  },
+  "2829": {
+   "checked": "2026-12-01",
+   "id": "on-care-321790091",
+   "identity": {
+    "name": "Finlandia Hoivakoti Nursing Home",
+    "address": "233 Fourth Avenue",
+    "community": "Sudbury",
+    "postal": "P3B4C3"
+   }
+  },
+  "2830": {
+   "checked": "2026-12-01",
+   "id": "on-care-321789715",
+   "identity": {
+    "name": "Barnswallow Place Community",
+    "address": "120 Barnswallow Drive",
+    "community": "Elmira",
+    "postal": "N3B2Y9"
+   }
+  },
+  "2831": {
+   "checked": "2026-12-01"
+  },
+  "2832": {
+   "checked": "2026-12-01",
+   "id": "on-care-321790265",
+   "identity": {
+    "name": "Harmony Hills Community",
+    "address": "1800 O'Connor Drive",
+    "community": "Toronto",
+    "postal": "M4A1W7"
+   }
+  },
+  "2833": {
+   "checked": "2026-12-01",
+   "id": "on-care-321790154",
+   "identity": {
+    "name": "AgeCare Wenleigh",
+    "address": "2065 Leanne Boulevard",
+    "community": "Mississauga",
+    "postal": "L5K2L6"
+   }
+  },
+  "2834": {
+   "checked": "2026-12-01",
+   "id": "on-care-321789979",
+   "identity": {
+    "name": "Forest Hill",
+    "address": "6501 Campeau Drive",
+    "community": "Kanata",
+    "postal": "K2K3E9"
+   }
+  },
+  "2835": {
+   "checked": "2026-12-01",
+   "id": "on-care-321790180",
+   "identity": {
+    "name": "Leacock Care Centre",
+    "address": "25 Museum Drive",
+    "community": "Orillia",
+    "postal": "L3V7T9"
+   }
+  },
+  "2836": {
+   "checked": "2026-12-01",
+   "id": "on-care-321790263",
+   "identity": {
+    "name": "Fountain View Community",
+    "address": "1800 O'Connor Drive",
+    "community": "Toronto",
+    "postal": "M4A1W7"
+   }
+  },
+  "2837": {
+   "checked": "2026-12-01",
+   "id": "on-care-321790252",
+   "identity": {
+    "name": "Deerwood Creek Community",
+    "address": "70 Humberline Drive",
+    "community": "Etobicoke",
+    "postal": "M9W7H3"
+   }
+  },
+  "2838": {
+   "checked": "2026-12-01",
+   "id": "on-care-321789963",
+   "identity": {
+    "name": "Extendicare Kawartha Lakes",
+    "address": "125 Colborne Street East",
+    "community": "Lindsay",
+    "postal": "K9V6J2"
+   }
+  },
+  "2839": {
+   "checked": "2026-12-01",
+   "id": "on-care-321790200",
+   "identity": {
+    "name": "Roberta Place",
+    "address": "503 Essa Road",
+    "community": "Barrie",
+    "postal": "L4N9E4"
+   }
+  },
+  "2840": {
+   "checked": "2026-12-01",
+   "id": "on-care-321790191",
+   "identity": {
+    "name": "Muskoka Landing",
+    "address": "65 Rogers Cove Drive",
+    "community": "Huntsville",
+    "postal": "P1H2L9"
+   }
+  },
+  "2841": {
+   "checked": "2026-12-01",
+   "id": "on-care-321789907",
+   "identity": {
+    "name": "The Village of Wentworth Heights",
+    "address": "1620 Upper Wentworth Street",
+    "community": "Hamilton",
+    "postal": "L9B2W3"
+   }
+  },
+  "2842": {
+   "checked": "2026-12-01",
+   "id": "on-care-321789775",
+   "identity": {
+    "name": "Extendicare Southwood Lakes",
+    "address": "1255 North Talbot Road",
+    "community": "Windsor",
+    "postal": "N9G3A4"
+   }
+  },
+  "2843": {
+   "checked": "2026-12-01",
+   "id": "on-care-321789965",
+   "identity": {
+    "name": "Extendicare Lakefield",
+    "address": "19 Fraser Street",
+    "community": "Lakefield",
+    "postal": "K0L2H0"
+   }
+  },
+  "2844": {
+   "checked": "2026-12-01",
+   "id": "on-care-321789898",
+   "identity": {
+    "name": "The Meadows",
+    "address": "12 Tranquility Avenue",
+    "community": "Ancaster",
+    "postal": "L9G5C2"
+   }
+  },
+  "2845": {
+   "checked": "2026-12-01",
+   "id": "on-care-321790012",
+   "identity": {
+    "name": "Longfields Manor",
+    "address": "330 Beatrice Drive",
+    "community": "Nepean",
+    "postal": "K2J5A5"
+   }
+  },
+  "2846": {
+   "checked": "2026-12-01",
+   "id": "on-care-321789796",
+   "identity": {
+    "name": "Hampton Terrace Care Centre",
+    "address": "75 Plains Road West",
+    "community": "Burlington",
+    "postal": "L7T1E8"
+   }
+  },
+  "2847": {
+   "checked": "2026-12-01",
+   "id": "on-care-321790164",
+   "identity": {
+    "name": "Extendicare Brampton",
+    "address": "7891 McLaughlin Road",
+    "community": "Brampton",
+    "postal": "L6Y5H8"
+   }
+  },
+  "2848": {
+   "checked": "2026-12-01"
   }
  },
  "attempted": {
@@ -2471,7 +2729,37 @@
   "2810": "2026-12-01",
   "2811": "2026-12-01",
   "2815": "2026-12-01",
-  "2816": "2026-12-01"
+  "2816": "2026-12-01",
+  "2818": "2026-12-01",
+  "2819": "2026-12-01",
+  "2820": "2026-12-01",
+  "2821": "2026-12-01",
+  "2823": "2026-12-01",
+  "2824": "2026-12-01",
+  "2825": "2026-12-01",
+  "2826": "2026-12-01",
+  "2827": "2026-12-01",
+  "2828": "2026-12-01",
+  "2829": "2026-12-01",
+  "2830": "2026-12-01",
+  "2831": "2026-12-01",
+  "2832": "2026-12-01",
+  "2833": "2026-12-01",
+  "2834": "2026-12-01",
+  "2835": "2026-12-01",
+  "2836": "2026-12-01",
+  "2837": "2026-12-01",
+  "2838": "2026-12-01",
+  "2839": "2026-12-01",
+  "2840": "2026-12-01",
+  "2841": "2026-12-01",
+  "2842": "2026-12-01",
+  "2843": "2026-12-01",
+  "2844": "2026-12-01",
+  "2845": "2026-12-01",
+  "2846": "2026-12-01",
+  "2847": "2026-12-01",
+  "2848": "2026-12-01"
  },
  "batch_checked": 30,
  "batch_unavailable": 0,

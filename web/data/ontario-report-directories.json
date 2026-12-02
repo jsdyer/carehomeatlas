@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-01T23:53:47+00:00",
+ "checked_at": "2026-12-02T07:30:24+00:00",
  "source": "https://data.ontario.ca/dataset/42df36df-04a0-43a9-8ad4-fac5e0e22244/resource/f8c54e4a-62b6-4efa-9ce6-a0de42a3867b/download/ltc_immunization_data.csv",
  "candidate_codes": 628,
  "checks": {
@@ -2430,6 +2430,278 @@
   },
   "2848": {
    "checked": "2026-12-01"
+  },
+  "2850": {
+   "checked": "2026-12-02",
+   "id": "on-care-321789978",
+   "identity": {
+    "name": "Fenelon Court",
+    "address": "44 Wychwood Crescent",
+    "community": "Fenelon Falls",
+    "postal": "K0M1N0"
+   }
+  },
+  "2849": {
+   "checked": "2026-12-02",
+   "id": "on-care-321789861",
+   "identity": {
+    "name": "Ridgeview",
+    "address": "385 Highland Road West",
+    "community": "Stoney Creek",
+    "postal": "L8J3X9"
+   }
+  },
+  "2851": {
+   "checked": "2026-12-02",
+   "id": "on-care-321789961",
+   "identity": {
+    "name": "Extendicare Cobourg",
+    "address": "130 New Densmore Road",
+    "community": "Cobourg",
+    "postal": "K9A5W2"
+   }
+  },
+  "2852": {
+   "checked": "2026-12-02",
+   "id": "on-care-321790300",
+   "identity": {
+    "name": "The Kensington Gardens",
+    "address": "25 Brunswick Avenue",
+    "community": "Toronto",
+    "postal": "M5S2L9"
+   }
+  },
+  "2853": {
+   "checked": "2026-12-02",
+   "id": "on-care-321789855",
+   "identity": {
+    "name": "Queen's Garden",
+    "address": "80 Queen Street North",
+    "community": "Hamilton",
+    "postal": "L8R3P6"
+   }
+  },
+  "2854": {
+   "checked": "2026-12-02",
+   "id": "on-care-321789906",
+   "identity": {
+    "name": "The Village of Tansley Woods",
+    "address": "4100 Upper Middle Road",
+    "community": "Burlington",
+    "postal": "L7M4W8"
+   }
+  },
+  "2855": {
+   "checked": "2026-12-02",
+   "id": "on-care-321790225",
+   "identity": {
+    "name": "Villa Forum",
+    "address": "175 Forum Drive",
+    "community": "Mississauga",
+    "postal": "L4Z4E5"
+   }
+  },
+  "2856": {
+   "checked": "2026-12-02",
+   "id": "on-care-321789750",
+   "identity": {
+    "name": "Columbia Forest",
+    "address": "650 Mountain Maple Avenue",
+    "community": "Waterloo",
+    "postal": "N2V2P7"
+   }
+  },
+  "2857": {
+   "checked": "2026-12-02",
+   "id": "on-care-321789727",
+   "identity": {
+    "name": "Burloak",
+    "address": "5959 New Street",
+    "community": "Burlington",
+    "postal": "L7L6W5"
+   }
+  },
+  "2858": {
+   "checked": "2026-12-02",
+   "id": "on-care-321789772",
+   "identity": {
+    "name": "Extendicare Hamilton",
+    "address": "90 Chedmac Drive",
+    "community": "Hamilton",
+    "postal": "L9C7S6"
+   }
+  },
+  "2859": {
+   "checked": "2026-12-02",
+   "id": "on-care-321790216",
+   "identity": {
+    "name": "The Village of Sandalwood Park",
+    "address": "425 Great Lakes Drive",
+    "community": "Brampton",
+    "postal": "L6R2W8"
+   }
+  },
+  "2860": {
+   "checked": "2026-12-02",
+   "id": "on-care-321790276",
+   "identity": {
+    "name": "Labdara Lithuanian Nursing Home",
+    "address": "5 Resurrection Road",
+    "community": "Etobicoke",
+    "postal": "M9A5G1"
+   }
+  },
+  "2861": {
+   "checked": "2026-12-02"
+  },
+  "2862": {
+   "checked": "2026-12-02",
+   "id": "on-care-321790193",
+   "identity": {
+    "name": "Northridge",
+    "address": "496 Postridge Drive",
+    "community": "Oakville",
+    "postal": "L6H7A2"
+   }
+  },
+  "2863": {
+   "checked": "2026-12-02",
+   "id": "on-care-321789884",
+   "identity": {
+    "name": "Stirling Heights",
+    "address": "200 Stirling Macgregor Drive",
+    "community": "Cambridge",
+    "postal": "N1S5B7"
+   }
+  },
+  "2864": {
+   "checked": "2026-12-02"
+  },
+  "2865": {
+   "checked": "2026-12-02"
+  },
+  "2866": {
+   "checked": "2026-12-02",
+   "id": "on-care-321790136",
+   "identity": {
+    "name": "Southbridge Roseview",
+    "address": "99 Shuniah Street",
+    "community": "Thunder Bay",
+    "postal": "P7A2Z2"
+   }
+  },
+  "2867": {
+   "checked": "2026-12-02",
+   "id": "on-care-321790013",
+   "identity": {
+    "name": "Manoir Marochel",
+    "address": "949 Montreal Road",
+    "community": "Ottawa",
+    "postal": "K1K0S6"
+   }
+  },
+  "2868": {
+   "checked": "2026-12-02",
+   "id": "on-care-321790080",
+   "identity": {
+    "name": "Elizabeth Centre",
+    "address": "2100 Main Street",
+    "community": "Val Caron",
+    "postal": "P3N1S7"
+   }
+  },
+  "2870": {
+   "checked": "2026-12-02",
+   "id": "on-care-321790227",
+   "identity": {
+    "name": "West Oak Village",
+    "address": "2370 Third Line",
+    "community": "Oakville",
+    "postal": "L6M4E2"
+   }
+  },
+  "2869": {
+   "checked": "2026-12-02",
+   "id": "on-care-321790162",
+   "identity": {
+    "name": "Elginwood",
+    "address": "182 Yorkland Street",
+    "community": "Richmond Hill",
+    "postal": "L4S2M9"
+   }
+  },
+  "2871": {
+   "checked": "2026-12-02",
+   "id": "on-care-321790071",
+   "identity": {
+    "name": "Winbourne Park",
+    "address": "1020 Westney Road North",
+    "community": "Ajax",
+    "postal": "L1T4K6"
+   }
+  },
+  "2872": {
+   "checked": "2026-12-02",
+   "id": "on-care-321789708",
+   "identity": {
+    "name": "Afton Park Place Long Term Care Community",
+    "address": "1200 Afton Drive",
+    "community": "Sarnia",
+    "postal": "N7S6L6"
+   }
+  },
+  "2873": {
+   "checked": "2026-12-02",
+   "id": "on-care-321790057",
+   "identity": {
+    "name": "The Salvation Army Ottawa Grace Manor",
+    "address": "1156 Wellington Street",
+    "community": "Ottawa",
+    "postal": "K1Y2Z3"
+   }
+  },
+  "2874": {
+   "checked": "2026-12-02",
+   "id": "on-care-321790312",
+   "identity": {
+    "name": "Weston Terrace Community",
+    "address": "2005 Lawrence Avenue West",
+    "community": "Toronto",
+    "postal": "M9N3V4"
+   }
+  },
+  "2875": {
+   "checked": "2026-12-02"
+  },
+  "2876": {
+   "checked": "2026-12-02",
+   "id": "on-care-321790232",
+   "identity": {
+    "name": "Yee Hong Centre - Markham",
+    "address": "2780 Bur Oak Avenue",
+    "community": "Markham",
+    "postal": "L6B1C9"
+   }
+  },
+  "2878": {
+   "checked": "2026-12-02",
+   "id": "on-care-321789929",
+   "identity": {
+    "name": "Westmount Gardens Long Term Care Home",
+    "address": "590 Longworth Road",
+    "community": "London",
+    "postal": "N6K4X9"
+   }
+  },
+  "2877": {
+   "checked": "2026-12-02",
+   "id": "on-care-321790111",
+   "identity": {
+    "name": "St. Joseph's Manor",
+    "address": "70 Spine Road",
+    "community": "Elliot Lake",
+    "postal": "P5A1X2"
+   }
   }
  },
  "attempted": {
@@ -2759,7 +3031,37 @@
   "2845": "2026-12-01",
   "2846": "2026-12-01",
   "2847": "2026-12-01",
-  "2848": "2026-12-01"
+  "2848": "2026-12-01",
+  "2849": "2026-12-02",
+  "2850": "2026-12-02",
+  "2851": "2026-12-02",
+  "2852": "2026-12-02",
+  "2853": "2026-12-02",
+  "2854": "2026-12-02",
+  "2855": "2026-12-02",
+  "2856": "2026-12-02",
+  "2857": "2026-12-02",
+  "2858": "2026-12-02",
+  "2859": "2026-12-02",
+  "2860": "2026-12-02",
+  "2861": "2026-12-02",
+  "2862": "2026-12-02",
+  "2863": "2026-12-02",
+  "2864": "2026-12-02",
+  "2865": "2026-12-02",
+  "2866": "2026-12-02",
+  "2867": "2026-12-02",
+  "2868": "2026-12-02",
+  "2869": "2026-12-02",
+  "2870": "2026-12-02",
+  "2871": "2026-12-02",
+  "2872": "2026-12-02",
+  "2873": "2026-12-02",
+  "2874": "2026-12-02",
+  "2875": "2026-12-02",
+  "2876": "2026-12-02",
+  "2877": "2026-12-02",
+  "2878": "2026-12-02"
  },
  "batch_checked": 30,
  "batch_unavailable": 0,

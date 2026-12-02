@@ -198,5 +198,11 @@
     "on-care-321790134": "1159",
     "on-care-321790135": "2962",
     "on-care-321790136": "2866"
+  },
+  "source_credits": {
+    "mb-care": {
+      "label": "Contains information from the Manitoba government, licensed under the OpenMB Information and Data Use Licence.",
+      "url": "https://www.gov.mb.ca/legal/copyright.html"
+    }
   }
 }

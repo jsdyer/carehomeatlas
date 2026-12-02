@@ -1,11 +1,12 @@
 # CareHomeAtlas
 
-Find care homes in Ontario and Nova Scotia and explore a clearly dated BC assisted-living directory.
+Find personal care homes across Manitoba, search Ontario and Nova Scotia care homes, and explore a dated BC assisted-living directory.
 
 Live: https://coolcode.ca/carehomeatlas/
 
 <!-- coolcode:guide -->
 Start with Halifax, change the province or search any name, and add up to six records to a comparison shortlist. Exported CSVs retain source links, editions and retrieval times. Assisted living, retirement residences and long-term care provide different services. Published beds or units are capacity, not vacancies. These directories do not measure care quality or establish eligibility. BC entries come from an older 2022 download; verify every BC record in the current registry.
+Use the Manitoba region filter to include every published community within a health authority, including Winnipeg neighbourhoods. Compare reported beds, language and licence status, and consult Manitoba Health for standards reviews.
 Browse individual provincial inspection reports linked to a verified facility record. Nova Scotia report months, publication dates, and Ontario report dates are identified separately.
 <!-- /coolcode:guide -->
 
@@ -18,6 +19,7 @@ Search freely within the imported records by name, community, postal code or rec
 - **Assisted Living Residences** — https://catalogue.data.gov.bc.ca/dataset/assisted-living-residences — Open Government Licence - British Columbia. August 2022 CSV — historical. This downloadable CSV has not changed since 2022-08-05. It is an older reference directory, not proof of current registration. Use the current BC register before relying on a record.
 - **Nova Scotia long-term care and residential care facilities** — https://data.novascotia.ca/Health-and-Wellness/Long-term-Care-and-Residential-Care-Facilities/x76a-axw2 — Nova Scotia Open Government Licence. Publisher-maintained directory. Beds and respite beds are reported separately; they do not describe current vacancies or waiting times.
 - **Ontario Ministry of Health service provider locations** — https://geohub.lio.gov.on.ca/datasets/e1e5983c59ff497baddf75f1d2bb4add_26/explore — Open Government Licence – Ontario. Planning directory; individual source effective dates retained. Long-term care homes and licensed retirement homes only. Locations are for planning, not navigation. The source does not include inspection findings, beds, vacancies or operator names. Follow the official directories for current reports.
+- **Manitoba licensed personal care homes** — Manitoba Health’s [facility layer](https://geoportal.gov.mb.ca/datasets/manitoba::manitoba-licence-personal-care-homes) supplies names, facility keys, communities, health regions, addresses, telephone numbers, operators, language, beds and licence status. Beds describe recorded capacity. Use the [province’s standards review index](https://www.gov.mb.ca/health/pchinfo.html) for review records. Names of Winnipeg communities follow the source. Contains public sector information licensed under the [Manitoba Open Data Licence](https://www.gov.mb.ca/legal/copyright.html).
 
 The source files are normalized with their provenance. Original raw binaries are not redistributed. The JSON/CSV downloads are derivative public-data products under each source's licence; data licences do not confer rights to third-party names, logos or endorsements. This service is independent of the publishers and is not endorsed by them. No inspection findings, enrolment availability, waiting times, rankings or expiry dates are inferred from absent fields.
 
@@ -38,7 +40,7 @@ Enable GitHub Pages with GitHub Actions as its source. Publish only `dist/`; no 
 
 ## Expand or customize
 
-Edit `config.json`: `presets` accepts `[label, query, province]`; `guide_places` accepts `[province, exact source community]`. For example add `["BC", "Kelowna"]` for an imported BC directory. Extra guide places need only an offline rebuild; unknown places generate no empty pages. `page_size`, `chunk_size` and `max_shortlist` control the interface and data downloads. Filters and counts come from the capture, not the example list.
+Edit `config.json`: `presets` accepts `[label, query, province, optional health region]`; `guide_places` accepts `[province, exact source community]`. For example add `["BC", "Kelowna"]` for an imported BC directory. Extra guide places need only an offline rebuild; unknown places generate no empty pages. `page_size`, `chunk_size` and `max_shortlist` control the interface and data downloads. Filters and counts come from the capture, not the example list.
 
 To add a province, review its licence and schema, add a source entry (`id`, `kind`, URL or CKAN API/resource ID, title, licence, edition, note, minimum), implement that `kind` in `scripts/refresh.py`, and add parser fixtures. Run the refresh command above and review the resulting coverage before pushing. When changing a source resource, update its edition and notes. A deliberate large registry change requires reviewing `minimum_retained_fraction` rather than bypassing failed validation.
 

@@ -1,7 +1,7 @@
 {
   "id": "carehomeatlas",
   "title": "CareHomeAtlas",
-  "description": "Find care homes, open matched Ontario and Nova Scotia inspection reports, and explore a dated BC assisted-living directory.",
+  "description": "Find personal care homes in Manitoba, explore Ontario and Nova Scotia care homes and inspection reports, and search BC’s dated assisted-living directory.",
   "category": "places",
   "tags": [
     "care homes",
@@ -10,7 +10,9 @@
     "assisted living",
     "Ontario",
     "Nova Scotia",
-    "British Columbia"
+    "British Columbia",
+    "Manitoba",
+    "personal care homes"
   ],
   "icon": "landmark",
   "url": "/carehomeatlas/",
@@ -19,7 +21,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "Official care locations downloads with source dates, coverage notes and regulator links.",
+    "detail": "Official directories for Manitoba, Ontario, Nova Scotia and BC include source dates, coverage notes and regulator links.",
     "cadence": "Daily",
     "probes": [
       {

@@ -18,6 +18,25 @@ def main():
     page.get_by_role('button',name='Add to shortlist').first.click();page.get_by_role('button',name='Compare shortlist').click();assert page.locator('#comparison table').count()==1
     page.locator('#query').fill('no-match-zzzzzzzzz');page.wait_for_selector('#results[aria-busy="false"]');assert '0 matching' in page.locator('#result-count').inner_text()
     page.locator('#presets button').first.click();page.wait_for_selector('#results[aria-busy="false"]');assert page.locator('#results .record').count()>0
+    # A region spans named communities; its guide, browser result and export agree.
+    guide=page.locator('a[href="communities/mb-region-winnipeg/"]')
+    if guide.count():
+     guide.click()
+     page.get_by_role('link',name='Search these records').click()
+     page.wait_for_selector('#results[aria-busy="false"]')
+     assert page.locator('#region').input_value()=='Winnipeg'
+     assert 'Winnipeg' in page.locator('#results .record').first.inner_text()
+     expected=page.locator('#result-count').inner_text()
+     page.reload()
+     page.wait_for_selector('#results[aria-busy="false"]')
+     assert page.locator('#result-count').inner_text()==expected
+     assert page.locator('#query').input_value()==''
+     page.locator('#province').select_option('ON')
+     assert page.locator('#region').is_disabled()
+     assert page.locator('#region').input_value()==''
+     page.get_by_role('button',name='Winnipeg health region').click()
+     page.wait_for_selector('#results[aria-busy="false"]')
+     assert page.locator('#result-count').inner_text()==expected
     with page.expect_download():page.locator('#export').click()
     page.locator('#query').fill('<img src=x onerror=alert(1)>');assert page.locator('#results img').count()==0
     page.locator('#presets button').first.click();page.wait_for_selector('#results[aria-busy="false"]');page.screenshot(path=str(shots/'desktop.png'),full_page=True)

@@ -27,6 +27,12 @@
       "Victoria assisted living",
       "Victoria",
       "BC"
+    ],
+    [
+      "Winnipeg health region",
+      "",
+      "MB",
+      "Winnipeg"
     ]
   ],
   "caution": "Assisted living, retirement residences and long-term care provide different services. Published beds or units are capacity, not vacancies. These directories do not measure care quality or establish eligibility. BC entries come from an older 2022 download; verify every BC record in the current registry.",
@@ -70,6 +76,17 @@
       "edition": "Planning directory; individual source effective dates retained",
       "note": "Long-term care homes and licensed retirement homes only. Locations are for planning, not navigation. The source does not include inspection findings, beds, vacancies or operator names. Follow the official directories for current reports.",
       "minimum": 900
+    },
+    {
+      "id": "mb-care",
+      "kind": "mb_care",
+      "title": "Manitoba licensed personal care homes",
+      "page": "https://geoportal.gov.mb.ca/datasets/manitoba::manitoba-licence-personal-care-homes",
+      "url": "https://services.arcgis.com/mMUesHYPkXjaFGfS/arcgis/rest/services/Manitoba_Licensed_Personal_Care_Homes/FeatureServer/0",
+      "licence": "Manitoba Open Data Licence",
+      "edition": "Provincial personal care home directory",
+      "note": "Manitoba Health publishes the community, regional health authority, bed count, language and licence status for each facility. Beds describe capacity. Check the province for current licence details and standards reviews. Winnipeg communities follow the neighbourhood names used by the province.",
+      "minimum": 95
     }
   ],
   "page_size": 24,
@@ -102,6 +119,10 @@
     {
       "title": "Ontario retirement-home public register",
       "url": "https://www.rhra.ca/en/retirement-home-database/"
+    },
+    {
+      "title": "Manitoba personal care home standards reviews",
+      "url": "https://www.gov.mb.ca/health/pchinfo.html"
     }
   ],
   "guide_places": [
@@ -140,6 +161,14 @@
     [
       "BC",
       "Vancouver"
+    ],
+    [
+      "MB",
+      "Brandon"
+    ],
+    [
+      "MB",
+      "Selkirk"
     ]
   ],
   "ontario_report_homes": {

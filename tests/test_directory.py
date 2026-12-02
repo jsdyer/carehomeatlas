@@ -3,11 +3,24 @@ from pathlib import Path
 from xml.etree import ElementTree as ET
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'scripts'))
 from refresh import parse,validate,base
-from build import build,slug
+from build import build,slug,health_region
 
 class DirectoryTests(unittest.TestCase):
  def test_captured_data_has_unique_ids_and_valid_provenance(self):
   c=json.loads((ROOT/'web/data/latest.json').read_text());cfg=json.loads((ROOT/'config.json').read_text());validate(c['records'],c['sources'],cfg);self.assertTrue(all(s['retrieved_at'] for s in c['sources']))
+ def test_manitoba_preserves_source_community_region_and_capacity(self):
+  cfg=json.loads((ROOT/'config.json').read_text())
+  source=next(s for s in cfg['sources'] if s['kind']=='mb_care')
+  row={'Facility_Key':'key','Facility':'A home','Community':'Seven Oaks','Regional_Health_Authority':'Winnipeg',
+       'Address':'123 Street','Postal_Code':'R2P 1S6','Phone_Number':None,'Owner_Operator':'Operator',
+       'Language':'Bilingual','Beds':None,'Status_of_Licence':'Licence with Condition'}
+  record=parse(source,json.dumps({'features':[{'attributes':row}]}).encode())[0]
+  self.assertEqual(record['id'],'mb-care-key')
+  self.assertIn('Facility_Key%3D%27key%27',record['record_url'])
+  self.assertEqual(record['community'],'Seven Oaks')
+  self.assertEqual(health_region(record),'Winnipeg')
+  self.assertEqual(record['details']['Published beds'],'Not reported')
+  self.assertEqual(record['details']['Licence status in source'],'Licence with Condition')
  def test_drop_is_rejected_before_replacement(self):
   s={'id':'test'};r=base(s,'1','Name','BC','Town','Type');cfg={'sources':[{'id':'test','minimum':1}],'minimum_retained_fraction':.8}
   with self.assertRaises(ValueError):validate([], [s], cfg)

@@ -68,6 +68,26 @@ def parse(s,b):
  elif kind=='ns_care':
   for r in json.loads(b):
    out.append(base(s,r.get('facility_id') or hashlib.sha256((r['facility_name']+r['address']).encode()).hexdigest()[:16],r['facility_name'],'NS',r['town'],r['facility_type'],r['address'],r['postal_code'],url=s['page'],details={'Nursing-home beds':r.get('nursing_homes_nh_no_of_beds'),'Nursing-home respite beds':r.get('nursing_homes_nh_no_of_respite_beds'),'Residential-care beds':r.get('residential_care_facilities_rcf_no_of_beds'),'Residential-care respite beds':r.get('rcf_respite_beds'),'Single Entry Access participation':r.get('single_entry_access_sea_participating'),'Zone':r.get('zone')},lat=r.get('y_coordinate'),lon=r.get('x_coordinate')))
+ elif kind=='mb_care':
+  for feature in json.loads(b)['features']:
+   row=feature['attributes']
+   geometry=feature.get('geometry') or {}
+   details={
+    'Regional health authority':row['Regional_Health_Authority'],
+    'Published beds':row['Beds'],
+    'Published language':row['Language'],
+    'Licence status in source':row['Status_of_Licence'],
+   }
+   facility_key=text(row['Facility_Key']).replace("'", "''")
+   lookup=s['url']+'/query?'+urlencode({
+    'where':f"Facility_Key='{facility_key}'",'returnGeometry':'false','f':'html',
+    'outFields':'Facility,Community,Regional_Health_Authority,Address,Postal_Code,Phone_Number,Language,Beds,Status_of_Licence,Owner_Operator',
+   })
+   record=base(s,row['Facility_Key'],row['Facility'],'MB',row['Community'],'Personal care home',
+               address=row['Address'],postal=row['Postal_Code'],operator=row['Owner_Operator'],
+               phone=row['Phone_Number'],url=lookup,details=details,
+               lat=geometry.get('y'),lon=geometry.get('x'))
+   out.append(record)
  elif kind=='on_care':
   for f in json.loads(b)['features']:
    r=f['attributes'];g=f.get('geometry') or {};date=r.get('EFFECTIVE_DATETIME');date=datetime.fromtimestamp(date/1000,timezone.utc).date().isoformat() if date else 'Not reported'
@@ -85,8 +105,9 @@ def retrieve(s):
  meta=dict(s);meta.pop('minimum',None)
  if s.get('api'):
   d=json.loads(fetch(s['api'])[0])['result'];r=next(x for x in d['resources'] if x['id']==s['resource_id']);url=r['url'];meta['resource_modified']=r.get('last_modified');meta['licence']=d.get('license_title') or s['licence']
- elif s['kind']=='on_care':
-  params={'f':'json','where':"SERVICE_TYPE IN ('Long-Term Care Home','Licensed Retirement Home')",'outFields':'*','returnGeometry':'true','outSR':4326,'orderByFields':'OBJECTID','resultRecordCount':1000}
+ elif s['kind'] in ('on_care','mb_care'):
+  where="SERVICE_TYPE IN ('Long-Term Care Home','Licensed Retirement Home')" if s['kind']=='on_care' else '1=1'
+  params={'f':'json','where':where,'outFields':'*','returnGeometry':'true','outSR':4326,'orderByFields':'OBJECTID','resultRecordCount':1000}
   features=[];offset=0
   count=json.loads(fetch(s['url']+'/query?'+urlencode({'f':'json','where':params['where'],'returnCountOnly':'true'}))[0])['count']
   while True:
@@ -98,6 +119,10 @@ def retrieve(s):
    offset+=len(batch)
   if len(features)!=count:raise ValueError('ArcGIS completeness count changed or truncated')
   b=json.dumps({'features':features}).encode();meta['download_url']=s['url']+'/query?'+urlencode(dict(params,resultOffset=0));meta['source_modified']=None
+  if s['kind']=='mb_care':
+   layer=json.loads(fetch(s['url']+'?f=json')[0])
+   edited=layer.get('editingInfo',{}).get('dataLastEditDate')
+   if edited:meta['resource_modified']=datetime.fromtimestamp(edited/1000,timezone.utc).isoformat(timespec='seconds')
   return parse(s,b),dict(meta,retrieved_at=datetime.now(timezone.utc).isoformat(timespec='seconds'),sha256=hashlib.sha256(b).hexdigest())
  else:url=s['url']
  b,h=fetch(url);meta['download_url']=url;meta['http_last_modified']=h.get('Last-Modified');meta['retrieved_at']=datetime.now(timezone.utc).isoformat(timespec='seconds');meta['sha256']=hashlib.sha256(b).hexdigest()

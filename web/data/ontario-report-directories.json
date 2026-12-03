@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-02T07:30:24+00:00",
+ "checked_at": "2026-12-03T05:00:51+00:00",
  "source": "https://data.ontario.ca/dataset/42df36df-04a0-43a9-8ad4-fac5e0e22244/resource/f8c54e4a-62b6-4efa-9ce6-a0de42a3867b/download/ltc_immunization_data.csv",
  "candidate_codes": 628,
  "checks": {
@@ -2702,6 +2702,299 @@
     "community": "Elliot Lake",
     "postal": "P5A1X2"
    }
+  },
+  "2880": {
+   "checked": "2026-12-03",
+   "id": "on-care-321789745",
+   "identity": {
+    "name": "AgeCare West Williams",
+    "address": "200 David Bergey Drive",
+    "community": "Kitchener",
+    "postal": "N2E3Y4"
+   }
+  },
+  "2879": {
+   "checked": "2026-12-03",
+   "id": "on-care-321789991",
+   "identity": {
+    "name": "Granite Ridge Community",
+    "address": "5501 Abbott Street East",
+    "community": "Stittsville",
+    "postal": "K2S2C5"
+   }
+  },
+  "2882": {
+   "checked": "2026-12-03",
+   "id": "on-care-321789984",
+   "identity": {
+    "name": "Garden Terrace",
+    "address": "100 Aird Place",
+    "community": "Kanata",
+    "postal": "K2L4H8"
+   }
+  },
+  "2881": {
+   "checked": "2026-12-03",
+   "id": "on-care-321790215",
+   "identity": {
+    "name": "The Village of Erin Meadows",
+    "address": "2930 Erin Centre Boulevard",
+    "community": "Mississauga",
+    "postal": "L5M7M4"
+   }
+  },
+  "2883": {
+   "checked": "2026-12-03",
+   "id": "on-care-321790259",
+   "identity": {
+    "name": "Extendicare Rouge Valley",
+    "address": "551 Conlins Road",
+    "community": "Toronto",
+    "postal": "M1B5S1"
+   }
+  },
+  "2884": {
+   "checked": "2026-12-03",
+   "id": "on-care-321790166",
+   "identity": {
+    "name": "Extendicare Mississauga",
+    "address": "855 John Watt Boulevard",
+    "community": "Mississauga",
+    "postal": "L5W1G2"
+   }
+  },
+  "2885": {
+   "checked": "2026-12-03",
+   "id": "on-care-321789956",
+   "identity": {
+    "name": "AgeCare Samac",
+    "address": "451 Woodmount Drive",
+    "community": "Oshawa",
+    "postal": "L1G8E3"
+   }
+  },
+  "2886": {
+   "checked": "2026-12-03",
+   "id": "on-care-321790020",
+   "identity": {
+    "name": "Montfort",
+    "address": "705 Montreal Road",
+    "community": "Ottawa",
+    "postal": "K1K0M9"
+   }
+  },
+  "2887": {
+   "checked": "2026-12-03",
+   "id": "on-care-321790173",
+   "identity": {
+    "name": "Hawthorn Woods Community",
+    "address": "9257 Goreway Drive",
+    "community": "Brampton",
+    "postal": "L6P0N5"
+   }
+  },
+  "2888": {
+   "checked": "2026-12-03",
+   "id": "on-care-321790155",
+   "identity": {
+    "name": "AgeCare Woodhaven",
+    "address": "380 Church Street",
+    "community": "Markham",
+    "postal": "L6B1E1"
+   }
+  },
+  "2889": {
+   "checked": "2026-12-03",
+   "id": "on-care-321789916",
+   "identity": {
+    "name": "Twin Lakes Terrace Long Term Care Community",
+    "address": "1310 Murphy Road",
+    "community": "Sarnia",
+    "postal": "N7S6K5"
+   }
+  },
+  "2890": {
+   "checked": "2026-12-03",
+   "id": "on-care-321789717",
+   "identity": {
+    "name": "Bella Senior Care Residences",
+    "address": "8720 Willoughby Drive",
+    "community": "Niagara Falls",
+    "postal": "L2G7X3"
+   }
+  },
+  "2891": {
+   "checked": "2026-12-03",
+   "id": "on-care-321789822",
+   "identity": {
+    "name": "Maple Park Lodge",
+    "address": "6 Hagey Avenue",
+    "community": "Fort Erie",
+    "postal": "L2A5M5"
+   }
+  },
+  "2892": {
+   "checked": "2026-12-03",
+   "id": "on-care-321790165",
+   "identity": {
+    "name": "Extendicare Halton Hills",
+    "address": "9 Lindsay Court",
+    "community": "Georgetown",
+    "postal": "L7G6G9"
+   }
+  },
+  "2894": {
+   "checked": "2026-12-03",
+   "id": "on-care-321790204",
+   "identity": {
+    "name": "Sherwood Court Long Term Care Centre",
+    "address": "300 Ravineview Drive",
+    "community": "Maple",
+    "postal": "L6A3P8"
+   }
+  },
+  "2895": {
+   "checked": "2026-12-03",
+   "id": "on-care-321789936",
+   "identity": {
+    "name": "Bay Ridges",
+    "address": "900 Sandy Beach Road",
+    "community": "Pickering",
+    "postal": "L1W1Z4"
+   }
+  },
+  "2896": {
+   "checked": "2026-12-03",
+   "id": "on-care-321790052",
+   "identity": {
+    "name": "The Four Seasons Lodge",
+    "address": "117 Banting Drive",
+    "community": "Deep River",
+    "postal": "K0J1P0"
+   }
+  },
+  "2897": {
+   "checked": "2026-12-03",
+   "id": "on-care-321790189",
+   "identity": {
+    "name": "Mon Sheong Richmond Hill Long Term Care Centre",
+    "address": "11199 Yonge Street",
+    "community": "Richmond Hill",
+    "postal": "L4S1L2"
+   }
+  },
+  "2898": {
+   "checked": "2026-12-03",
+   "id": "on-care-321789802",
+   "identity": {
+    "name": "Heron Terrace Long Term Care Community",
+    "address": "11550 McNorton Street",
+    "community": "Windsor",
+    "postal": "N8P1T9"
+   }
+  },
+  "2899": {
+   "checked": "2026-12-03",
+   "id": "on-care-321790245",
+   "identity": {
+    "name": "AgeCare Trilogy",
+    "address": "340 McCowan Road",
+    "community": "Scarborough",
+    "postal": "M1J3P4"
+   }
+  },
+  "2900": {
+   "checked": "2026-12-03"
+  },
+  "2901": {
+   "checked": "2026-12-03",
+   "id": "on-care-321789937",
+   "identity": {
+    "name": "Belmont Long Term Care Facility",
+    "address": "250 Bridge Street West",
+    "community": "Belleville",
+    "postal": "K8P5N3"
+   }
+  },
+  "2902": {
+   "checked": "2026-12-03",
+   "id": "on-care-321790059",
+   "identity": {
+    "name": "The Village of Taunton Mills",
+    "address": "3800 Brock Street North",
+    "community": "Whitby",
+    "postal": "L1R3A5"
+   }
+  },
+  "2903": {
+   "checked": "2026-12-03",
+   "id": "on-care-321789951",
+   "identity": {
+    "name": "Centennial Place Long-Term Care Home",
+    "address": "2 Centennial Lane North",
+    "community": "Millbrook",
+    "postal": "L0A1G0"
+   }
+  },
+  "2904": {
+   "checked": "2026-12-03",
+   "id": "on-care-321789777",
+   "identity": {
+    "name": "Extendicare Tecumseh",
+    "address": "2475 St. Alphonse Street",
+    "community": "Tecumseh",
+    "postal": "N8N2X2"
+   }
+  },
+  "2905": {
+   "checked": "2026-12-03",
+   "id": "on-care-321790147",
+   "identity": {
+    "name": "Bradford Valley Community",
+    "address": "2656 6th Line",
+    "community": "Bradford",
+    "postal": "L3Z2A1"
+   }
+  },
+  "2906": {
+   "checked": "2026-12-03",
+   "id": "on-care-321790262",
+   "identity": {
+    "name": "Fieldstone Commons Community",
+    "address": "1000 Ellesmere Road",
+    "community": "Scarborough",
+    "postal": "M1P5G2"
+   }
+  },
+  "2907": {
+   "checked": "2026-12-03",
+   "id": "on-care-321790179",
+   "identity": {
+    "name": "Langstaff Square Community",
+    "address": "170 Red Maple Road",
+    "community": "Richmond Hill",
+    "postal": "L4B4T8"
+   }
+  },
+  "2908": {
+   "checked": "2026-12-03",
+   "id": "on-care-321790153",
+   "identity": {
+    "name": "AgeCare Glen Oaks",
+    "address": "2140 Baronwood Drive",
+    "community": "Oakville",
+    "postal": "L6M4V6"
+   }
+  },
+  "2909": {
+   "checked": "2026-12-03",
+   "id": "on-care-321789896",
+   "identity": {
+    "name": "The Henley House",
+    "address": "20 Ernest Street",
+    "community": "St Catherines",
+    "postal": "L2N7T2"
+   }
   }
  },
  "attempted": {
@@ -3061,7 +3354,37 @@
   "2875": "2026-12-02",
   "2876": "2026-12-02",
   "2877": "2026-12-02",
-  "2878": "2026-12-02"
+  "2878": "2026-12-02",
+  "2879": "2026-12-03",
+  "2880": "2026-12-03",
+  "2881": "2026-12-03",
+  "2882": "2026-12-03",
+  "2883": "2026-12-03",
+  "2884": "2026-12-03",
+  "2885": "2026-12-03",
+  "2886": "2026-12-03",
+  "2887": "2026-12-03",
+  "2888": "2026-12-03",
+  "2889": "2026-12-03",
+  "2890": "2026-12-03",
+  "2891": "2026-12-03",
+  "2892": "2026-12-03",
+  "2894": "2026-12-03",
+  "2895": "2026-12-03",
+  "2896": "2026-12-03",
+  "2897": "2026-12-03",
+  "2898": "2026-12-03",
+  "2899": "2026-12-03",
+  "2900": "2026-12-03",
+  "2901": "2026-12-03",
+  "2902": "2026-12-03",
+  "2903": "2026-12-03",
+  "2904": "2026-12-03",
+  "2905": "2026-12-03",
+  "2906": "2026-12-03",
+  "2907": "2026-12-03",
+  "2908": "2026-12-03",
+  "2909": "2026-12-03"
  },
  "batch_checked": 30,
  "batch_unavailable": 0,

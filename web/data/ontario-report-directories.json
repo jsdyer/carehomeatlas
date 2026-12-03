@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-03T05:00:51+00:00",
+ "checked_at": "2026-12-03T07:25:31+00:00",
  "source": "https://data.ontario.ca/dataset/42df36df-04a0-43a9-8ad4-fac5e0e22244/resource/f8c54e4a-62b6-4efa-9ce6-a0de42a3867b/download/ltc_immunization_data.csv",
  "candidate_codes": 628,
  "checks": {
@@ -2995,6 +2995,306 @@
     "community": "St Catherines",
     "postal": "L2N7T2"
    }
+  },
+  "2910": {
+   "checked": "2026-12-03",
+   "id": "on-care-321790231",
+   "identity": {
+    "name": "Wyndham Manor Long Term Care Centre",
+    "address": "291 Reynolds Street",
+    "community": "Oakville",
+    "postal": "L6J3L5"
+   }
+  },
+  "2911": {
+   "checked": "2026-12-03",
+   "id": "on-care-321790184",
+   "identity": {
+    "name": "Maple Grove Community",
+    "address": "215 Sunny Meadow Boulevard",
+    "community": "Brampton",
+    "postal": "L6R3B5"
+   }
+  },
+  "2912": {
+   "checked": "2026-12-03",
+   "id": "on-care-321790149",
+   "identity": {
+    "name": "Cawthra Gardens",
+    "address": "590 Lolita Gardens",
+    "community": "Mississauga",
+    "postal": "L5A4N8"
+   }
+  },
+  "2913": {
+   "checked": "2026-12-03",
+   "id": "on-care-321790112",
+   "identity": {
+    "name": "St. Joseph's Villa, Sudbury",
+    "address": "1250 South Bay Road",
+    "community": "Sudbury",
+    "postal": "P3E6L9"
+   }
+  },
+  "2914": {
+   "checked": "2026-12-03",
+   "id": "on-care-321790223",
+   "identity": {
+    "name": "Victoria Village Manor",
+    "address": "78 Ross Street",
+    "community": "Barrie",
+    "postal": "L4N1G3"
+   }
+  },
+  "2915": {
+   "checked": "2026-12-03",
+   "id": "on-care-321789905",
+   "identity": {
+    "name": "The Village of Riverside Glen",
+    "address": "60 Woodlawn Road East",
+    "community": "Guelph",
+    "postal": "N1H8M8"
+   }
+  },
+  "2916": {
+   "checked": "2026-12-03",
+   "id": "on-care-321789946",
+   "identity": {
+    "name": "Caressant Care on McLaughlin Road",
+    "address": "114 McLaughlin Road",
+    "community": "Lindsay",
+    "postal": "K9V6L1"
+   }
+  },
+  "2917": {
+   "checked": "2026-12-03",
+   "id": "on-care-321789815",
+   "identity": {
+    "name": "Lanark Heights Long Term Care Centre",
+    "address": "46 Lanark Crescent",
+    "community": "Kitchener",
+    "postal": "N2N2Z8"
+   }
+  },
+  "2918": {
+   "checked": "2026-12-03",
+   "id": "on-care-321790285",
+   "identity": {
+    "name": "Norfinch Community",
+    "address": "22 Norfinch Drive",
+    "community": "North York",
+    "postal": "M3N1X1"
+   }
+  },
+  "2919": {
+   "checked": "2026-12-03",
+   "id": "on-care-321789742",
+   "identity": {
+    "name": "AgeCare London",
+    "address": "2000 Blackwater Road",
+    "community": "London",
+    "postal": "N5X4K6"
+   }
+  },
+  "2920": {
+   "checked": "2026-12-03",
+   "id": "on-care-321790233",
+   "identity": {
+    "name": "Yee Hong Centre - Mississauga",
+    "address": "5510 Mavis Road",
+    "community": "Mississauga",
+    "postal": "L5V2X5"
+   }
+  },
+  "2921": {
+   "checked": "2026-12-03",
+   "id": "on-care-321789746",
+   "identity": {
+    "name": "AgeCare Willowgrove",
+    "address": "1217 Old Mohawk Road",
+    "community": "Ancaster",
+    "postal": "L9K1P6"
+   }
+  },
+  "2922": {
+   "checked": "2026-12-03",
+   "id": "on-care-321789859",
+   "identity": {
+    "name": "Regina Gardens",
+    "address": "536 Upper Paradise Road",
+    "community": "Hamilton",
+    "postal": "L9C5E3"
+   }
+  },
+  "2923": {
+   "checked": "2026-12-03",
+   "id": "on-care-321790125",
+   "identity": {
+    "name": "Hogarth Riverview Manor",
+    "address": "300 Lillie Street",
+    "community": "Thunder Bay",
+    "postal": "P7C4Y7"
+   }
+  },
+  "2924": {
+   "checked": "2026-12-03",
+   "id": "on-care-321790186",
+   "identity": {
+    "name": "Markhaven",
+    "address": "54 Parkway Avenue",
+    "community": "Markham",
+    "postal": "L3P2G4"
+   }
+  },
+  "2925": {
+   "checked": "2026-12-03",
+   "id": "on-care-321789971",
+   "identity": {
+    "name": "Extendicare Port Hope",
+    "address": "360 Croft Street",
+    "community": "Port Hope",
+    "postal": "L1A4K8"
+   }
+  },
+  "2926": {
+   "checked": "2026-12-03",
+   "id": "on-care-321789879",
+   "identity": {
+    "name": "St. Andrew's Terrace Long Term Care Community",
+    "address": "255 St. Andrew's Street",
+    "community": "Cambridge",
+    "postal": "N1S1P1"
+   }
+  },
+  "2927": {
+   "checked": "2026-12-03",
+   "id": "on-care-321789883",
+   "identity": {
+    "name": "St. Peter's Residence at Chedoke",
+    "address": "125 Redfern Avenue",
+    "community": "Hamilton",
+    "postal": "L9C7W9"
+   }
+  },
+  "2928": {
+   "checked": "2026-12-03",
+   "id": "on-care-321790229",
+   "identity": {
+    "name": "Woodhall Park Community",
+    "address": "10260 Kennedy Road North",
+    "community": "Brampton",
+    "postal": "L6Z4N7"
+   }
+  },
+  "2929": {
+   "checked": "2026-12-03",
+   "id": "on-care-321790278",
+   "identity": {
+    "name": "Lakeside Long Term Care Centre",
+    "address": "150 Dunn Avenue",
+    "community": "Toronto",
+    "postal": "M6K2R6"
+   }
+  },
+  "2930": {
+   "checked": "2026-12-03",
+   "id": "on-care-321789712",
+   "identity": {
+    "name": "Arbour Creek Long-Term Care Centre",
+    "address": "2717 King Street East",
+    "community": "Hamilton",
+    "postal": "L8G1J3"
+   }
+  },
+  "2931": {
+   "checked": "2026-12-03",
+   "id": "on-care-321789807",
+   "identity": {
+    "name": "Idlewyld Manor",
+    "address": "449 Sanatorium Road",
+    "community": "Hamilton",
+    "postal": "L9C2A7"
+   }
+  },
+  "2932": {
+   "checked": "2026-12-03",
+   "id": "on-care-321790082",
+   "identity": {
+    "name": "Espanola General Hospital (operating as Espanola Nursing Home-LTC)",
+    "address": "825 Mckinnon Drive",
+    "community": "Espanola",
+    "postal": "P5E1R4"
+   }
+  },
+  "2933": {
+   "checked": "2026-12-03",
+   "id": "on-care-321790039",
+   "identity": {
+    "name": "Royal Ottawa Place",
+    "address": "1145 Carling Avenue",
+    "community": "Ottawa",
+    "postal": "K1Z7K4"
+   }
+  },
+  "2934": {
+   "checked": "2026-12-03",
+   "id": "on-care-321790314",
+   "identity": {
+    "name": "Yee Hong Centre - Scarborough Finch",
+    "address": "60 Scottfield Drive",
+    "community": "Scarborough",
+    "postal": "M1S5T7"
+   }
+  },
+  "2935": {
+   "checked": "2026-12-03",
+   "id": "on-care-321790045",
+   "identity": {
+    "name": "St. Joseph's at Fleming",
+    "address": "659 Brealey Drive",
+    "community": "Peterborough",
+    "postal": "K9K2R8"
+   }
+  },
+  "2936": {
+   "checked": "2026-12-03",
+   "id": "on-care-321790090",
+   "identity": {
+    "name": "F.J. Davey Home",
+    "address": "733 Third Line East",
+    "community": "Sault Ste. Marie",
+    "postal": "P6A7C1"
+   }
+  },
+  "2937": {
+   "checked": "2026-12-03",
+   "id": "on-care-321790249",
+   "identity": {
+    "name": "Copernicus Lodge",
+    "address": "66 Roncesvalles Avenue",
+    "community": "Toronto",
+    "postal": "M6R3A7"
+   }
+  },
+  "2938": {
+   "checked": "2026-12-03",
+   "id": "on-care-321789719",
+   "identity": {
+    "name": "Billings Court Manor",
+    "address": "3700 Billings Court",
+    "community": "Burlington",
+    "postal": "L7N3N6"
+   }
+  },
+  "2939": {
+   "checked": "2026-12-03",
+   "id": "on-care-321789744",
+   "identity": {
+    "name": "AgeCare Royal Oak",
+    "address": "1750 Division Road North",
+    "community": "Kingsville",
+    "postal": "N9Y4G7"
+   }
   }
  },
  "attempted": {
@@ -3384,7 +3684,37 @@
   "2906": "2026-12-03",
   "2907": "2026-12-03",
   "2908": "2026-12-03",
-  "2909": "2026-12-03"
+  "2909": "2026-12-03",
+  "2910": "2026-12-03",
+  "2911": "2026-12-03",
+  "2912": "2026-12-03",
+  "2913": "2026-12-03",
+  "2914": "2026-12-03",
+  "2915": "2026-12-03",
+  "2916": "2026-12-03",
+  "2917": "2026-12-03",
+  "2918": "2026-12-03",
+  "2919": "2026-12-03",
+  "2920": "2026-12-03",
+  "2921": "2026-12-03",
+  "2922": "2026-12-03",
+  "2923": "2026-12-03",
+  "2924": "2026-12-03",
+  "2925": "2026-12-03",
+  "2926": "2026-12-03",
+  "2927": "2026-12-03",
+  "2928": "2026-12-03",
+  "2929": "2026-12-03",
+  "2930": "2026-12-03",
+  "2931": "2026-12-03",
+  "2932": "2026-12-03",
+  "2933": "2026-12-03",
+  "2934": "2026-12-03",
+  "2935": "2026-12-03",
+  "2936": "2026-12-03",
+  "2937": "2026-12-03",
+  "2938": "2026-12-03",
+  "2939": "2026-12-03"
  },
  "batch_checked": 30,
  "batch_unavailable": 0,

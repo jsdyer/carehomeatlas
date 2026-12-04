@@ -25,8 +25,10 @@
     ],
     [
       "Victoria care records",
-      "Victoria",
-      "BC"
+      "",
+      "BC",
+      "",
+      "Victoria"
     ],
     [
       "Winnipeg health region",
@@ -36,18 +38,24 @@
     ],
     [
       "Montréal CHSLDs",
-      "Montreal",
-      "QC"
+      "",
+      "QC",
+      "",
+      "Montréal"
     ],
     [
       "Moncton nursing homes",
-      "Moncton",
-      "NB"
+      "",
+      "NB",
+      "",
+      "Moncton"
     ],
     [
       "Charlottetown public homes",
-      "Charlottetown",
-      "PE"
+      "",
+      "PE",
+      "",
+      "Charlottetown"
     ]
   ],
   "caution": "A home can appear in more than one directory or care type. Use the directory filter to separate the BC Seniors Advocate listings from the historical 2022 registry. PEI includes public nursing homes only. Confirm services and availability with the home. Bed counts describe capacity.",
@@ -175,7 +183,7 @@
     },
     {
       "title": "BC current assisted-living registry",
-      "url": "https://connect.health.gov.bc.ca/assisted-living"
+      "url": "https://connect.health.gov.bc.ca/assisted-living-residence"
     },
     {
       "title": "Ontario retirement-home public register",

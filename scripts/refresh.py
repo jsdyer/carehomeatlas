@@ -88,7 +88,7 @@ def parse(s,b):
    services=[label for key,label in [('SENIOR_ASSISTED_LIVING','Seniors assisted living'),('MENTAL_HEALTH','Mental health'),('SUPPORTIVE_RECOVERY','Supportive recovery')] if r[key]=='Y']
    key=hashlib.sha256((r['BUSINESS_NAME']+'|'+r['STREET_ADDRESS']+'|'+r['CITY']).encode()).hexdigest()[:16]
    details={'Source edition':'August 2022 — verify current registration','Health authority':r['HEALTH_AUTHORITY'],'Services':', '.join(services),'Senior public units':r['SENIOR_PUBLIC_UNITS'],'Senior private-pay units':r['SENIOR_PRIVATE_PAY_UNITS'],'Mental-health public units':r['MENTAL_HEALTH_PUBLIC_UNITS'],'Mental-health private-pay units':r['MENTAL_HEALTH_PRIVATE_PAY_UNITS'],'Recovery public units':r['SUPPORTIVE_RECOVERY_PUBLIC_UNITS'],'Recovery private-pay units':r['SUPPORTIVE_RECOVERY_PRIVATE_PAY_UNITS']}
-   out.append(base(s,key,r['BUSINESS_NAME'],'BC',r['CITY'],r['TYPE'],r['STREET_ADDRESS'],r['POSTAL_CODE'],r['OPERATOR_NAME'],r['BUSINESS_PHONE'],'https://connect.health.gov.bc.ca/assisted-living',services,details,r['LATITUDE'],r['LONGITUDE']))
+   out.append(base(s,key,r['BUSINESS_NAME'],'BC',r['CITY'],r['TYPE'],r['STREET_ADDRESS'],r['POSTAL_CODE'],r['OPERATOR_NAME'],r['BUSINESS_PHONE'],'https://connect.health.gov.bc.ca/assisted-living-residence',services,details,r['LATITUDE'],r['LONGITUDE']))
  elif kind=='bc_advocate':
   for r in json.loads(b):
    match=re.fullmatch(r'https://www[.]seniorsadvocatebc[.]ca/quickfacts/location/(\d+)/',r['url'])

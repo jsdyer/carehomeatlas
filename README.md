@@ -48,7 +48,7 @@ The directory collector keeps the two BC sources separate. The Seniors Advocate 
 
 ## Expand or customize
 
-Edit `config.json`: `presets` accepts `[label, query, province, optional health region]`; `guide_places` accepts `[province, exact source community]`. For example add `["BC", "Kelowna"]` for an imported BC directory. Extra guide places need only an offline rebuild; unknown places generate no empty pages. `page_size`, `chunk_size` and `max_shortlist` control the interface and data downloads. Filters and counts come from the capture, not the example list.
+Edit `config.json`: `presets` accepts `[label, query, province, optional health region, optional exact community]`; `guide_places` accepts `[province, exact source community]`. For example add `["BC", "Kelowna"]` for an imported BC directory. Extra guide places need only an offline rebuild; unknown places generate no empty pages. `page_size`, `chunk_size` and `max_shortlist` control the interface and data downloads. Filters and counts come from the capture, not the example list.
 
 To add a province, review its licence and schema, add a source entry (`id`, `kind`, URL or CKAN API/resource ID, title, licence, edition, note, minimum), implement that `kind` in `scripts/refresh.py`, and add parser fixtures. Run the refresh command above and review the resulting coverage before pushing. When changing a source resource, update its edition and notes. A deliberate large registry change requires reviewing `minimum_retained_fraction` rather than bypassing failed validation.
 

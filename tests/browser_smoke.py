@@ -46,10 +46,13 @@ def main():
      page.get_by_role('button',name='Winnipeg health region').click()
      page.wait_for_selector('#results[aria-busy="false"]')
      assert page.locator('#result-count').inner_text()==expected
+    page.set_viewport_size({'width':320,'height':810})
     for province,example in [('QC','Montréal CHSLDs'),('NB','Moncton nursing homes'),('PE','Charlottetown public homes')]:
      page.get_by_role('button',name=example).click()
      page.wait_for_selector('#results[aria-busy="false"] .record')
      assert page.input_value('#province')==province
+     assert page.input_value('#community')
+     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
      assert province+' ·' in page.locator('#results .record').first.inner_text()
     page.get_by_role('button',name='Victoria care records').click()
     page.wait_for_selector('#results[aria-busy="false"] .record')
@@ -58,6 +61,7 @@ def main():
     page.reload()
     page.wait_for_selector('#results[aria-busy="false"] .record')
     assert 'Historical 2022' in page.locator('#results .record').first.inner_text()
+    page.set_viewport_size({'width':1280,'height':900})
     with page.expect_download():page.locator('#export').click()
     page.locator('#query').fill('<img src=x onerror=alert(1)>');assert page.locator('#results img').count()==0
     page.locator('#presets button').first.click();page.wait_for_selector('#results[aria-busy="false"]');page.screenshot(path=str(shots/'desktop.png'),full_page=True)

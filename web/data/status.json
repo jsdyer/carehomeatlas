@@ -1,32 +1,32 @@
 {
-  "checked_at": "2026-12-03T12:44:12+00:00",
+  "checked_at": "2026-12-04T11:32:08+00:00",
   "records": 2011,
   "sources": [
     {
       "id": "bc-care",
       "records": 351,
-      "retrieved_at": "2026-12-03T12:44:12+00:00",
+      "retrieved_at": "2026-12-04T11:32:08+00:00",
       "resource_modified": "2022-08-05T22:17:59.755321",
       "edition": "August 2022 CSV — historical"
     },
     {
       "id": "ns-care",
       "records": 146,
-      "retrieved_at": "2026-12-03T12:44:13+00:00",
+      "retrieved_at": "2026-12-04T11:32:09+00:00",
       "resource_modified": "2026-12-03T12:02:49+00:00",
       "edition": "Publisher-maintained directory"
     },
     {
       "id": "on-care",
       "records": 1390,
-      "retrieved_at": "2026-12-03T12:44:15+00:00",
+      "retrieved_at": "2026-12-04T11:32:10+00:00",
       "resource_modified": null,
       "edition": "Planning directory; individual source effective dates retained"
     },
     {
       "id": "mb-care",
       "records": 124,
-      "retrieved_at": "2026-12-03T12:44:15+00:00",
+      "retrieved_at": "2026-12-04T11:32:11+00:00",
       "resource_modified": "2026-08-25T18:11:29+00:00",
       "edition": "Provincial personal care home directory"
     }

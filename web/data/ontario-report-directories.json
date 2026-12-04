@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-03T07:25:31+00:00",
+ "checked_at": "2026-12-04T05:57:59+00:00",
  "source": "https://data.ontario.ca/dataset/42df36df-04a0-43a9-8ad4-fac5e0e22244/resource/f8c54e4a-62b6-4efa-9ce6-a0de42a3867b/download/ltc_immunization_data.csv",
  "candidate_codes": 628,
  "checks": {
@@ -3295,6 +3295,299 @@
     "community": "Kingsville",
     "postal": "N9Y4G7"
    }
+  },
+  "2940": {
+   "checked": "2026-12-04"
+  },
+  "2941": {
+   "checked": "2026-12-04",
+   "id": "on-care-321790269",
+   "identity": {
+    "name": "Hellenic Home - Scarborough",
+    "address": "2411 Lawrence Avenue East",
+    "community": "Scarborough",
+    "postal": "M1P4X1"
+   }
+  },
+  "2942": {
+   "checked": "2026-12-04",
+   "id": "on-care-321790171",
+   "identity": {
+    "name": "Grace Manor",
+    "address": "45 Kingknoll Drive",
+    "community": "Brampton",
+    "postal": "L6Y5P2"
+   }
+  },
+  "2943": {
+   "checked": "2026-12-04",
+   "id": "on-care-321790246",
+   "identity": {
+    "name": "AgeCare Westbury",
+    "address": "495 The West Mall",
+    "community": "Etobicoke",
+    "postal": "M9C5S3"
+   }
+  },
+  "2944": {
+   "checked": "2026-12-04",
+   "id": "on-care-321790283",
+   "identity": {
+    "name": "Mon Sheong Scarborough Long Term Care Centre",
+    "address": "2030 McNicoll Avenue",
+    "community": "Scarborough",
+    "postal": "M1V5P4"
+   }
+  },
+  "2945": {
+   "checked": "2026-12-04",
+   "id": "on-care-321790228",
+   "identity": {
+    "name": "Villa Santa Maria Community",
+    "address": "5400 Steeles Avenue West",
+    "community": "Woodbridge",
+    "postal": "L4L9S1"
+   }
+  },
+  "2946": {
+   "checked": "2026-12-04",
+   "id": "on-care-321789878",
+   "identity": {
+    "name": "Sprucedale Care Centre",
+    "address": "96 Kittridge Avenue East",
+    "community": "Strathroy",
+    "postal": "N7G2A8"
+   }
+  },
+  "2947": {
+   "checked": "2026-12-04",
+   "id": "on-care-321790226",
+   "identity": {
+    "name": "Villa Leonardo Gambin",
+    "address": "40 Friuli Court",
+    "community": "Woodbridge",
+    "postal": "L4L9T3"
+   }
+  },
+  "2948": {
+   "checked": "2026-12-04",
+   "id": "on-care-321789831",
+   "identity": {
+    "name": "Millennium Trail Manor",
+    "address": "6861 Oakwood Drive",
+    "community": "Niagara Falls",
+    "postal": "L2E6S5"
+   }
+  },
+  "2950": {
+   "checked": "2026-12-04",
+   "id": "on-care-321790172",
+   "identity": {
+    "name": "Grove Park Home For Senior Citizens",
+    "address": "234 Cook Street",
+    "community": "Barrie",
+    "postal": "L4M4H5"
+   }
+  },
+  "2952": {
+   "checked": "2026-12-04",
+   "id": "on-care-321789846",
+   "identity": {
+    "name": "Parkwood Mennonite Home",
+    "address": "726 New Hampshire Street",
+    "community": "Waterloo",
+    "postal": "N2K4M1"
+   }
+  },
+  "2951": {
+   "checked": "2026-12-04",
+   "id": "on-care-321789917",
+   "identity": {
+    "name": "United Mennonite Home",
+    "address": "4024 Twenty-Third Street",
+    "community": "Vineland",
+    "postal": "L0R2C0"
+   }
+  },
+  "2953": {
+   "checked": "2026-12-04",
+   "id": "on-care-321790148",
+   "identity": {
+    "name": "Burton Manor",
+    "address": "5 Sterritt Drive",
+    "community": "Brampton",
+    "postal": "L6Y5P3"
+   }
+  },
+  "2954": {
+   "checked": "2026-12-04",
+   "id": "on-care-321790307",
+   "identity": {
+    "name": "Valleyview Residence",
+    "address": "541 Finch Avenue West",
+    "community": "North York",
+    "postal": "M2R3Y3"
+   }
+  },
+  "2956": {
+   "checked": "2026-12-04",
+   "id": "on-care-321790205",
+   "identity": {
+    "name": "Silverthorn Community",
+    "address": "4350 Mississauga Road",
+    "community": "Mississauga",
+    "postal": "L5M7C8"
+   }
+  },
+  "2955": {
+   "checked": "2026-12-04",
+   "id": "on-care-321790207",
+   "identity": {
+    "name": "Southlake Residential Care Village",
+    "address": "640 Grace Street",
+    "community": "Newmarket",
+    "postal": "L3Y8V7"
+   }
+  },
+  "2957": {
+   "checked": "2026-12-04",
+   "id": "on-care-321790302",
+   "identity": {
+    "name": "The Village of Humber Heights",
+    "address": "2245 Lawrence Avenue West",
+    "community": "Etobicoke",
+    "postal": "M9P3W3"
+   }
+  },
+  "2958": {
+   "checked": "2026-12-04",
+   "id": "on-care-321790097",
+   "identity": {
+    "name": "Lakeland Long Term Care Services",
+    "address": "6 Albert Street",
+    "community": "Parry Sound",
+    "postal": "P2A3A4"
+   }
+  },
+  "2959": {
+   "checked": "2026-12-04",
+   "id": "on-care-321790309",
+   "identity": {
+    "name": "Wellesley Central Place",
+    "address": "160 Wellesley Street East",
+    "community": "Toronto",
+    "postal": "M4Y1J2"
+   }
+  },
+  "2960": {
+   "checked": "2026-12-04",
+   "id": "on-care-321789799",
+   "identity": {
+    "name": "Heidehof Long Term Care Home",
+    "address": "600 Lake Street",
+    "community": "St Catherines",
+    "postal": "L2N4J4"
+   }
+  },
+  "2961": {
+   "checked": "2026-12-04",
+   "id": "on-care-321789786",
+   "identity": {
+    "name": "Gardenview Long Term Care Home",
+    "address": "72 Town Centre Drive",
+    "community": "Townsend",
+    "postal": "N0A1S0"
+   }
+  },
+  "2962": {
+   "checked": "2026-12-04",
+   "id": "on-care-321790135",
+   "identity": {
+    "name": "Southbridge Pinewood",
+    "address": "2625 Walsh Street East",
+    "community": "Thunder Bay",
+    "postal": "P7E2E5"
+   }
+  },
+  "2963": {
+   "checked": "2026-12-04",
+   "id": "on-care-321789767",
+   "identity": {
+    "name": "Edgewater Gardens Long Term Care Centre",
+    "address": "428 Broad Street West",
+    "community": "Dunnville",
+    "postal": "N1A1T3"
+   }
+  },
+  "2964": {
+   "checked": "2026-12-04",
+   "id": "on-care-321789826",
+   "identity": {
+    "name": "McGarrell Place",
+    "address": "355 McGarrell Drive",
+    "community": "London",
+    "postal": "N6G0B1"
+   }
+  },
+  "2966": {
+   "checked": "2026-12-04",
+   "id": "on-care-321790096",
+   "identity": {
+    "name": "Lakeland Long Term Care (Eldcap)",
+    "address": "6 Albert Street",
+    "community": "Parry Sound",
+    "postal": "P2A3A4"
+   }
+  },
+  "2965": {
+   "checked": "2026-12-04",
+   "id": "on-care-321789825",
+   "identity": {
+    "name": "McCormick Home",
+    "address": "2022 Kains Road",
+    "community": "London",
+    "postal": "N6K0A8"
+   }
+  },
+  "2967": {
+   "checked": "2026-12-04",
+   "id": "on-care-321790146",
+   "identity": {
+    "name": "Bob Rumball Home for The Deaf",
+    "address": "1 Royal Parkside Drive",
+    "community": "Barrie",
+    "postal": "L4M0C4"
+   }
+  },
+  "2968": {
+   "checked": "2026-12-04",
+   "id": "on-care-321790196",
+   "identity": {
+    "name": "Parkview Home Long-Term Care",
+    "address": "123 Weldon Road",
+    "community": "Stouffville",
+    "postal": "L4A0G8"
+   }
+  },
+  "2970": {
+   "checked": "2026-12-04",
+   "id": "on-care-321790248",
+   "identity": {
+    "name": "Chester Village",
+    "address": "3555 Danforth Avenue",
+    "community": "Toronto",
+    "postal": "M1L1E3"
+   }
+  },
+  "2969": {
+   "checked": "2026-12-04",
+   "id": "on-care-321790224",
+   "identity": {
+    "name": "Villa Colombo Seniors Centre (Vaughan)",
+    "address": "10443 Highway 27, Kleinburg",
+    "community": "Vaughan",
+    "postal": "L0J1C0"
+   }
   }
  },
  "attempted": {
@@ -3714,7 +4007,37 @@
   "2936": "2026-12-03",
   "2937": "2026-12-03",
   "2938": "2026-12-03",
-  "2939": "2026-12-03"
+  "2939": "2026-12-03",
+  "2940": "2026-12-04",
+  "2941": "2026-12-04",
+  "2942": "2026-12-04",
+  "2943": "2026-12-04",
+  "2944": "2026-12-04",
+  "2945": "2026-12-04",
+  "2946": "2026-12-04",
+  "2947": "2026-12-04",
+  "2948": "2026-12-04",
+  "2950": "2026-12-04",
+  "2951": "2026-12-04",
+  "2952": "2026-12-04",
+  "2953": "2026-12-04",
+  "2954": "2026-12-04",
+  "2955": "2026-12-04",
+  "2956": "2026-12-04",
+  "2957": "2026-12-04",
+  "2958": "2026-12-04",
+  "2959": "2026-12-04",
+  "2960": "2026-12-04",
+  "2961": "2026-12-04",
+  "2962": "2026-12-04",
+  "2963": "2026-12-04",
+  "2964": "2026-12-04",
+  "2965": "2026-12-04",
+  "2966": "2026-12-04",
+  "2967": "2026-12-04",
+  "2968": "2026-12-04",
+  "2969": "2026-12-04",
+  "2970": "2026-12-04"
  },
  "batch_checked": 30,
  "batch_unavailable": 0,

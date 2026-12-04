@@ -47,6 +47,20 @@ def main():
      page.wait_for_selector('#results[aria-busy="false"]')
      assert page.locator('#result-count').inner_text()==expected
     page.set_viewport_size({'width':320,'height':810})
+    page.select_option('#province','NS')
+    assert 'Licensed Retirement Home' not in page.inner_text('#kind')
+    page.fill('#query','The Berkeley no-match-zzzz')
+    page.locator('#care-scope .hint a').click()
+    assert page.url.endswith('/care-types/#halifax')
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    page.screenshot(path=str(shots/'care-types-mobile.png'))
+    page.get_by_role('link',name='Explore licensed retirement homes in Ontario').click()
+    page.wait_for_selector('#results[aria-busy="false"] .record')
+    assert page.input_value('#province')=='ON'
+    assert page.input_value('#kind')=='Licensed Retirement Home'
+    assert 'Licensed Retirement Home' in page.locator('#results .record').first.inner_text()
+    page.select_option('#province','NS')
+    assert page.input_value('#kind')==''
     for province,example in [('QC','Montréal CHSLDs'),('NB','Moncton nursing homes'),('PE','Charlottetown public homes')]:
      page.get_by_role('button',name=example).click()
      page.wait_for_selector('#results[aria-busy="false"] .record')

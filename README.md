@@ -5,7 +5,7 @@ Search care directories across seven provinces and compare homes by community, c
 Live: https://coolcode.ca/carehomeatlas/
 
 <!-- coolcode:guide -->
-Start with Halifax or choose a province to browse its communities. Changing location clears the suggested city and keeps text you typed yourself. Add up to six records to compare. Reopening the shortlist uses the homes saved in that browser. Exported CSVs retain source links, editions and retrieval times. Assisted living, retirement residences and long-term care provide different services. Published beds or units are capacity, not vacancies. These directories do not measure care quality or establish eligibility. In BC, use the directory filter to open newer Seniors Advocate profiles or browse the separate historical 2022 registry. Counts include separate records for overlapping homes. Try Montréal for Québec facilities with a CHSLD long-term care mission, Moncton for licensed nursing homes or Charlottetown for public nursing homes. PEI excludes private homes.
+Open the care types guide to see why a Halifax retirement residence such as The Berkeley can fall outside the Nova Scotia directory. Choose a province and care category to see the matching records. Start with Halifax or choose a province to browse its communities. Changing location clears the suggested city and keeps text you typed yourself. Add up to six records to compare. Reopening the shortlist uses the homes saved in that browser. Exported CSVs retain source links, editions and retrieval times. Assisted living, retirement residences and long-term care provide different services. Published beds or units are capacity, not vacancies. These directories do not measure care quality or establish eligibility. In BC, use the directory filter to open newer Seniors Advocate profiles or browse the separate historical 2022 registry. Counts include separate records for overlapping homes. Try Montréal for Québec facilities with a CHSLD long-term care mission, Moncton for licensed nursing homes or Charlottetown for public nursing homes. PEI excludes private homes.
 Use the Manitoba region filter to include every published community within a health authority, including Winnipeg neighbourhoods. Compare reported beds, language and licence status, and consult Manitoba Health for standards reviews.
 Browse individual provincial inspection reports linked to a verified facility record. Nova Scotia report months, publication dates, and Ontario report dates are identified separately.
 <!-- /coolcode:guide -->
@@ -40,11 +40,15 @@ python3 -m unittest discover -s tests -v
 python3 scripts/build.py
 ```
 
-The build is offline and uses `web/data/latest.json`. `pages.yml` imports daily and on main pushes or manual dispatch, validates completeness and checks count drops before replacing the capture. Any source failure stops publication; the last successful deployment retains its original dates. A successful refresh records the validated normalized snapshot with the GitHub Actions bot identity. Git history retains older captures; builds derive coverage from the chosen capture rather than the present source list.
+The build is offline and uses `web/data/latest.json`. `pages.yml` publishes the saved files on main pushes. On the daily schedule or manual dispatch on main it imports the directories, validates completeness and checks count drops before replacing the capture. Any source failure stops publication; the last successful deployment retains its original dates. A successful refresh records the validated normalized snapshot with the GitHub Actions bot identity. Git history retains older captures; builds derive coverage from the chosen capture rather than the present source list.
 
 Enable GitHub Pages with GitHub Actions as its source. Publish only `dist/`; no CNAME belongs here. The scheduled workflow is covered by the generated separate schedule guard and the hub's independently operated watchdog.
 
 The directory collector keeps the two BC sources separate. The Seniors Advocate index uses the public profile number as its key and checks the displayed total. The older file keeps its original IDs for saved shortlists. Québec uses the installation code. New Brunswick keys combine name, street and municipality, and PEI keys use the public home name and community. A rename can therefore change an ID. Registry membership, licence status and inspection outcomes cannot be inferred across sources.
+
+## Care types and coverage
+
+The [care types guide](https://coolcode.ca/carehomeatlas/care-types/) builds counts and linked filters from each capture. The Berkeley illustrates independent retirement living using its own public description. It is an example, with no separate provider feed, listing, ranking or endorsement. The build checks whether any Nova Scotia record name contains Berkeley. Review the links, admission guidance and care descriptions in `scripts/care_types.py` and the province hints in `web/app.mjs` when categories or official guidance change. The provincial source and provider descriptions are linked separately.
 
 ## Expand or customize
 

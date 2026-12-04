@@ -16,10 +16,39 @@ function communityOptions(selected=''){
  options('#community',[...new Set(communities)].sort((a,b)=>a.localeCompare(b)),'All communities');
  $('#community').value=communities.includes(selected)?selected:'';
 }
+function careOptions(){
+ const province=$('#province').value,directory=$('#directory').value,kind=$('#kind').value;
+ const rows=state.rows.filter(r=>(!province||r.province===province)&&(!directory||r.source_id===directory));
+ const types=[...new Set(rows.map(r=>r.kind))].sort((a,b)=>a.localeCompare(b));
+ options('#kind',types,'All types');
+ $('#kind').value=types.includes(kind)?kind:'';
+}
+function coverageHint(count){
+ const province=$('#province').value,query=$('#query').value;
+ const box=$('#care-scope');
+ box.replaceChildren();
+ if(province==='NS'){
+  const p=node('p','Nova Scotia lists nursing homes, residential care facilities and sites offering both. Independent retirement apartments may be missing. ');
+  p.append(link('See the Halifax example',new URL('care-types/#halifax',base).href));
+  box.append(p);
+ }else if(province==='ON'){
+  box.append(node('p','Ontario includes licensed retirement homes and long-term care homes. Use Care type to choose between them.'));
+ }
+ if(!count){
+  const p=node('p','No matching records with these filters. ','hint');
+  if(/\bberkeley\b/i.test(query)){
+   p.append(link('Why The Berkeley in Halifax may be outside this directory',new URL('care-types/#halifax',base).href));
+  }else{
+   p.append(link('Check which homes each province lists',new URL('care-types/',base).href));
+  }
+  box.append(p);
+ }
+}
 function regionOptions(selected=''){
  const province=$('#province').value;
  $('#directory-field').hidden=province!=='BC';
  if(province!=='BC')$('#directory').value='';
+ careOptions();
  const regions=[...new Set(state.rows.filter(row=>(!province||row.province===province)&&(!$('#directory').value||row.source_id===$('#directory').value)).map(row=>row.region).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
  options('#region',regions,'All published regions');
  $('#region').value=regions.includes(selected)?selected:'';
@@ -47,11 +76,11 @@ function card(r){
 function controls(){return {query:$('#query').value,region:$('#region').value,community:$('#community').value,province:$('#province').value,directory:$('#directory').value,kind:$('#kind').value,tag:$('#tag').value,saved:state.onlySaved?state.saved:null}}
 function filtered(){return filterRows(state.rows,controls())}
 async function render(){
- const id=++state.request,rows=filtered();$('#result-count').textContent=rows.length.toLocaleString()+' matching '+(rows.length===1?'care record':config.noun);$('#shortlist').textContent='Shortlist ('+state.saved.size+')';$('#shortlist').setAttribute('aria-pressed',String(state.onlySaved));$('#more').hidden=rows.length<=state.shown;$('#compare').disabled=state.saved.size===0;if(!$('#comparison').hidden)$('#comparison').hidden=true;
+ const id=++state.request,rows=filtered();coverageHint(rows.length);$('#result-count').textContent=rows.length.toLocaleString()+' matching '+(rows.length===1?'care record':config.noun);$('#shortlist').textContent='Shortlist ('+state.saved.size+')';$('#shortlist').setAttribute('aria-pressed',String(state.onlySaved));$('#more').hidden=rows.length<=state.shown;$('#compare').disabled=state.saved.size===0;if(!$('#comparison').hidden)$('#comparison').hidden=true;
  const params=new URLSearchParams();for(const [k,v] of Object.entries(controls()))if(v&&k!=='saved')params.set(k,v);if(!params.size)params.set('query','');if(state.onlySaved)params.set('shortlist','1');history.replaceState({suggested:state.suggested},'',location.pathname+(params.size?'?'+params:'')+location.hash);
  $('#results').setAttribute('aria-busy','true');
  if(rows.slice(0,state.shown).some(r=>!chunks.has(r.chunk)))$('#results').replaceChildren(node('p','Loading matching records…'));
- try {const records=await Promise.all(rows.slice(0,state.shown).map(detail));if(id!==state.request)return;$('#results').replaceChildren(...records.map(card));if(!rows.length)$('#results').append(node('p',config.id==='tradelicence'?'No match in this active-licence snapshot. Try the licence number without spaces, a different legal name, or the official registry. A missing result does not establish licence status.':'No matches in this capture. Try another community or clear the filters.'));}
+ try {const records=await Promise.all(rows.slice(0,state.shown).map(detail));if(id!==state.request)return;$('#results').replaceChildren(...records.map(card));if(!rows.length)$('#results').append(node('p',config.id==='tradelicence'?'No match in this active-licence snapshot. Try the licence number without spaces, a different legal name, or the official registry. A missing result does not establish licence status.':'No matches in this capture. Try another community or clear the filters.'));if(!rows.length)$('#results').append(link('Compare care types and see why a retirement home may be missing',new URL('care-types/',base).href));}
  catch(e){if(id===state.request)$('#results').replaceChildren(node('p',e.message+' Reload to retry.','warning'))}finally{if(id===state.request)$('#results').setAttribute('aria-busy','false')}
 }
 function reset(){state.suggested=false;state.onlySaved=false;$('#query').value='';$('#community').value='';$('#province').value='';regionOptions();$('#kind').value='';$('#tag').value='';state.shown=config.page_size;render()}
@@ -59,8 +88,14 @@ async function download(rows){$('#message').textContent='Preparing '+rows.length
 async function start(){
  try{
   const data=await getJSON('data/search.json');state.rows=data.records;state.sources=data.sources;state.saved=new Set([...state.saved].filter(id=>state.rows.some(r=>r.id===id))); 
-  options('#province',values('province'),config.id==='tradelicence'?'All covered jurisdictions':'All covered provinces');options('#kind',values('kind'),'All types');options('#tag',values('programs'),'All services');
-  const params=new URLSearchParams(location.search);state.onlySaved=params.get('shortlist')==='1';$('#query').value=params.get('query')??(params.size?'':config.default_query);$('#province').value=params.get('province')??(params.size?'':config.default_province);$('#directory').value=params.get('directory')||'';regionOptions(params.get('region'));communityOptions(params.get('community'));$('#kind').value=params.get('kind')||'';$('#tag').value=params.get('tag')||'';
+  options('#province',values('province'),config.id==='tradelicence'?'All covered jurisdictions':'All covered provinces');options('#tag',values('programs'),'All services');
+  const params=new URLSearchParams(location.search);state.onlySaved=params.get('shortlist')==='1';$('#query').value=params.get('query')??(params.size?'':config.default_query);$('#province').value=params.get('province')??(params.size?'':config.default_province);$('#directory').value=params.get('directory')||'';regionOptions(params.get('region'));communityOptions(params.get('community'));if(params.get('kind')){
+   // Keep older shared searches exact even when that category is absent today.
+   const kind=params.get('kind'),select=$('#kind');
+   if(![...select.options].some(o=>o.value===kind))select.add(new Option(kind+' (outside this selection)',kind));
+   select.value=kind;
+  }
+  $('#tag').value=params.get('tag')||'';
   // Only clear a suggested place when a different location is chosen.
   // A visitor's own search (such as an operator name) should survive.
   state.suggested=!params.size||history.state?.suggested===true;

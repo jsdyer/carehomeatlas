@@ -40,6 +40,24 @@ class DirectoryTests(unittest.TestCase):
   for loc in ET.parse(out/'sitemap.xml').findall('.//s:loc',ns):
    url=loc.text;self.assertNotIn('?',url);p=out/url.split(tool['url'],1)[1]/'index.html';self.assertTrue(p.is_file());self.assertIn('rel="canonical" href="'+url+'"',p.read_text())
   for row in index['records'][::max(1,len(index['records'])//10)]:self.assertTrue(any(r['id']==row['id'] for r in json.loads((out/'data/chunks'/(row['chunk']+'.json')).read_text())))
+ def test_guide_links_match_the_snapshot(self):
+  from care_types import province_card
+  from html import unescape
+  from urllib.parse import parse_qs
+  import re
+  records=json.loads((ROOT/'web/data/latest.json').read_text())['records']
+  for code in {r['province'] for r in records}:
+   rows=[r for r in records if r['province']==code]
+   html=province_card(code,code,rows)
+   total=0
+   for query,count in re.findall(r'href="../[?]([^#]+)#result-count">[^<]*[(]([0-9,]+)[)]<',html):
+    filters=parse_qs(unescape(query))
+    self.assertEqual(filters['province'],[code])
+    matches=[r for r in rows if r['kind']==filters['kind'][0] and ('directory' not in filters or r['source_id']==filters['directory'][0])]
+    self.assertEqual(len(matches),int(count.replace(',','')))
+    total+=len(matches)
+   self.assertEqual(total,len(rows))
+  self.assertIn('New &amp; expanded',province_card('XX','Sample',[{'kind':'New & expanded'}]))
  def test_nullable_licence_fields_preserve_searchable_number(self):
   fixture={'Numéro de licence':'1234-5678-90',"Nom de l'intervenant":None,'Municipalité':'Montréal','Type de licence':'Entrepreneur','Adresse':'1 Test','Numéro de téléphone':None,'Statut de la licence':'Active','Restriction':None,'Date de début de la restriction':None,'Date de fin de la restriction':None,'Date de délivrance':None,'Date du paiement annuel':None,'Catégories et sous-catégories':None,'NEQ':None,'Région administrative':None,'Autre nom':None}
   rows=parse({'id':'test','kind':'qc_trade'},json.dumps({'Liste Licence':[{'Licence':fixture}]}).encode())

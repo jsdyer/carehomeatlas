@@ -6,6 +6,7 @@ from urllib.parse import urlencode
 from collections import Counter
 import base_build
 import inspection_pages
+import care_types
 from ontario_directories import valid_matches
 from search_metadata import add_search_metadata
 ROOT=Path(__file__).resolve().parents[1]
@@ -71,6 +72,7 @@ def build(root=ROOT):
   seen.add(name);rows=[r for r in records if r['province']==p and slug(r['community'])==slug(q)]
   if rows:guides.append((name,q+', '+('Manitoba' if p=='MB' else p),rows,{'province':p,'community':rows[0]['community'],'query':''}))
  urls=['https://coolcode.ca'+tool['url']]+inspection_pages.publish(out,tool,matched,inspection_snapshot,directories,records);directory=[]
+ urls.append(care_types.publish(out,tool,records,capture['checked_at'],names))
  for name,label,rows,params in guides:
   route=tool['url']+'communities/'+name+'/';directory.append((name,label,len(rows)));folder=out/'communities'/name;folder.mkdir(parents=True)
   title=config['noun'].capitalize()+' in '+label;url='https://coolcode.ca'+route
@@ -89,6 +91,7 @@ def build(root=ROOT):
     for region,homes in sorted(manitoba_regions.items()) if region!=params.get('region'))+'</ul>'
   body='<h1>'+h(title)+'</h1><p>'+h(str(len(rows))+' '+config['noun']+' in the selected source snapshots. Browse published types and follow the original records before making a decision.')+'</p><p class="notice">'+h(note)+'</p>'+region_nav+'<ul>'+''.join('<li>'+h(k)+': '+str(v)+'</li>' for k,v in sorted(counts.items()))+'</ul><div class="actions"><a class="button primary" href="../../?'+h(urlencode(params))+'#search">Search these records</a><a class="button" href="records.csv">Download all '+str(len(rows))+' records as CSV</a></div><p>Showing '+str(min(40,len(rows)))+' of '+str(len(rows))+' records. Historical entries follow newer directories. Search or download for the complete selection.</p><div class="results">'+''.join(record_html(r,source_map[r['source_id']],'../../') for r in rows[:40])+'</div><h2>Questions to take to the source</h2><ul>'+''.join('<li>'+h(q)+'</li>' for q in config['questions'])+'</ul><h2>Sources and dates</h2>'+sources_html(used,config.get('source_credits',{}))+related
   page='<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+h(title)+' · CoolCode</title><meta name="description" content="'+h(str(len(rows))+' '+config['noun']+' in '+label+'. Search official snapshots, compare records and export sources.',quote=True)+'"><link rel="stylesheet" href="../../style.css"><link rel="icon" href="../../favicon.svg"><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script></head><body data-tool-id="'+tool['id']+'"><header><a href="../../">'+h(tool['title'])+'</a><a href="../">All community guides</a><a href="https://coolcode.ca/">CoolCode</a></header><main><p data-coolcode-commitments>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></p>'+body+'</main><footer><a href="https://coolcode.ca/report/?tool='+tool['id']+'">Report an issue</a></footer></body></html>'
+  page=page.replace('<p class="notice">','<p><a href="../../care-types/">Retirement home or nursing home? Compare provincial care types</a></p><p class="notice">',1)
   page=add_search_metadata(page,dict(tool,url=route,title=title,description=str(len(rows))+' source records in '+label));(folder/'index.html').write_text(page);write_csv(folder/'records.csv',rows,source_map);urls.append(url)
  nav='<ul class="guide-list">'+''.join('<li><a href="'+name+'/">'+h(label)+'</a> · '+str(count)+'</li>' for name,label,count in directory)+'</ul>'
  dirpage='<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+h(tool['title'])+' community guides · CoolCode</title><meta name="description" content="Browse source-backed community directories, dated results and CSV downloads."><link rel="stylesheet" href="../style.css"></head><body><header><a href="../">'+h(tool['title'])+'</a><a href="https://coolcode.ca/">CoolCode</a></header><main><h1>Browse community guides</h1><p>These pages contain results from the same snapshots as the searchable directory. All other covered communities remain searchable in the tool.</p>'+nav+'<p class="notice">'+h(config['caution'])+'</p>'+related+'</main></body></html>'

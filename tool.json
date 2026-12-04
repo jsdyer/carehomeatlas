@@ -1,7 +1,7 @@
 {
   "id": "carehomeatlas",
   "title": "CareHomeAtlas",
-  "description": "Find and compare care homes in BC, Manitoba, Ontario, Québec, New Brunswick, Nova Scotia and PEI. Check dated directories and selected inspection reports.",
+  "description": "Compare care homes and selected inspection reports across seven provinces. See which directories include retirement residences, assisted living and nursing homes.",
   "category": "places",
   "tags": [
     "care homes",
@@ -17,7 +17,9 @@
     "Québec",
     "Prince Edward Island",
     "CHSLD",
-    "nursing homes"
+    "nursing homes",
+    "independent living",
+    "residential care facilities"
   ],
   "icon": "landmark",
   "url": "/carehomeatlas/",

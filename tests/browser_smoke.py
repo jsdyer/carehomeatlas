@@ -19,6 +19,7 @@ def main():
     page.click('#shortlist');page.reload();page.wait_for_selector('#results[aria-busy="false"]')
     assert page.get_attribute('#shortlist','aria-pressed')=='true'
     assert page.locator('#results .record').count()==1
+    assert page.inner_text('#result-count')=='1 matching care location'
     page.locator('#presets button').first.click();page.reload();page.wait_for_selector('#results[aria-busy="false"]');page.select_option('#province','ON')
     assert page.input_value('#query')==''
     assert 'Halifax' not in page.inner_text('#community')

@@ -5,14 +5,14 @@ Find personal care homes across Manitoba, search Ontario and Nova Scotia care ho
 Live: https://coolcode.ca/carehomeatlas/
 
 <!-- coolcode:guide -->
-Start with Halifax, change the province or search any name, and add up to six records to a comparison shortlist. Exported CSVs retain source links, editions and retrieval times. Assisted living, retirement residences and long-term care provide different services. Published beds or units are capacity, not vacancies. These directories do not measure care quality or establish eligibility. BC entries come from an older 2022 download; verify every BC record in the current registry.
+Start with Halifax or choose a province to browse its communities. Changing location clears the suggested city and keeps text you typed yourself. Add up to six records to compare. Reopening the shortlist uses the homes saved in that browser. Exported CSVs retain source links, editions and retrieval times. Assisted living, retirement residences and long-term care provide different services. Published beds or units are capacity, not vacancies. These directories do not measure care quality or establish eligibility. BC entries come from an older 2022 download; verify every BC record in the current registry.
 Use the Manitoba region filter to include every published community within a health authority, including Winnipeg neighbourhoods. Compare reported beds, language and licence status, and consult Manitoba Health for standards reviews.
 Browse individual provincial inspection reports linked to a verified facility record. Nova Scotia report months, publication dates, and Ontario report dates are identified separately.
 <!-- /coolcode:guide -->
 
 ## Use the tool
 
-Search freely within the imported records by name, community, postal code or record number. Filter care types and services; accents are optional. Examples are editable. Compare up to six entries, export the complete filtered selection, print, or copy a search URL. Shortlist identifiers remain in namespaced browser storage; the URL contains filters but not the shortlist. Source links open official websites. There are no accounts, paid rankings or ads.
+Search freely within the imported records by name, community, postal code or record number. Postal codes work with or without a space. Select a linked phone number to call a home. Filter care types and services; accents are optional. Examples are editable. Compare up to six entries, export the complete filtered selection, print, or copy a search URL. Shortlist identifiers remain in namespaced browser storage; the URL contains filters but not the shortlist. Source links open official websites. There are no accounts, paid rankings or ads.
 
 ## Sources and meanings
 

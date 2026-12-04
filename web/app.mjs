@@ -1,6 +1,6 @@
 import {filterRows,exportCsv,safeLink} from './model.mjs';
 const $=s=>document.querySelector(s),config=JSON.parse($('#app-config').textContent),base=new URL('./',import.meta.url);
-const state={rows:[],sources:[],shown:config.page_size,request:0,saved:new Set(),onlySaved:false};
+const state={rows:[],sources:[],shown:config.page_size,request:0,saved:new Set(),onlySaved:false,suggested:false};
 const key='coolcode:'+config.id+':shortlist';
 try{const saved=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(saved))state.saved=new Set(saved.filter(x=>typeof x==='string').slice(0,config.max_shortlist))}catch{}
 const chunks=new Map();
@@ -10,12 +10,18 @@ function node(tag,text,cls){const el=document.createElement(tag);if(text!==undef
 function link(text,url){const a=node('a',text);a.href=safeLink(url)||'#';a.rel='noopener noreferrer';return a}
 function values(field){return [...new Set(state.rows.flatMap(r=>Array.isArray(r[field])?r[field]:[r[field]]).filter(Boolean))].sort((a,b)=>a.localeCompare(b))}
 function options(selector,items,label){const select=$(selector);select.replaceChildren(new Option(label,''),...items.map(x=>new Option(selector==='#tag'&&config.tag_labels?.[x]?x+' · '+config.tag_labels[x]:x,x)))}
+function communityOptions(selected=''){
+ const province=$('#province').value,region=$('#region').value;
+ const communities=state.rows.filter(r=>(!province||r.province===province)&&(!region||r.region===region)).map(r=>r.community).filter(Boolean);
+ options('#community',[...new Set(communities)].sort((a,b)=>a.localeCompare(b)),'All communities');
+ $('#community').value=communities.includes(selected)?selected:'';
+}
 function regionOptions(selected=''){
  const province=$('#province').value;
  const regions=[...new Set(state.rows.filter(row=>!province||row.province===province).map(row=>row.region).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
  options('#region',regions,'All published regions');
  $('#region').value=regions.includes(selected)?selected:'';
- $('#region').disabled=regions.length===0;
+ $('#region').disabled=regions.length===0;communityOptions($('#community').value);
 }
 function source(r){return state.sources.find(s=>s.id===r.source_id)}
 function card(r){
@@ -23,7 +29,13 @@ function card(r){
  if(r.aliases)article.append(node('p','Also listed as '+r.aliases));
  if(r.address)article.append(node('p',r.address+(r.postal?' · '+r.postal:''),'address'));
  if(r.operator)article.append(node('p',r.operator));
- if(r.phone)article.append(node('p','Telephone: '+r.phone));
+ if(r.phone){
+  const phone=node('p','Telephone: '),digits=r.phone.replace(/[^0-9]/g,'');
+  if(/^[+()0-9 .-]+$/.test(r.phone)&&/^1?[2-9]\d{9}$/.test(digits)){
+   const call=node('a',r.phone);call.href='tel:+1'+digits.slice(-10);phone.append(call);
+  }else phone.append(r.phone);
+  article.append(phone);
+ }
  const facts=node('dl');for(const [k,v] of Object.entries(r.details)){facts.append(node('dt',k),node('dd',v))}article.append(facts);
  const links=node('div',undefined,'links');links.append(link('Official lookup',r.record_url||s.page));if(r.inspection_path)links.append(link('Inspection reports for this home',new URL(r.inspection_path,base).href));else if(r.inspection_directory)links.append(link('Official inspection directory for this home',r.inspection_directory));if(r.latitude!==null&&r.longitude!==null)links.append(link('View published location on OpenStreetMap','https://www.openstreetmap.org/?mlat='+r.latitude+'&mlon='+r.longitude+'#map=16/'+r.latitude+'/'+r.longitude));article.append(links);
  article.append(node('p',s.edition+' · Retrieved '+s.retrieved_at.slice(0,10),'source-date'));
@@ -34,21 +46,33 @@ function controls(){return {query:$('#query').value,region:$('#region').value,co
 function filtered(){return filterRows(state.rows,controls())}
 async function render(){
  const id=++state.request,rows=filtered();$('#result-count').textContent=rows.length.toLocaleString()+' matching '+config.noun;$('#shortlist').textContent='Shortlist ('+state.saved.size+')';$('#shortlist').setAttribute('aria-pressed',String(state.onlySaved));$('#more').hidden=rows.length<=state.shown;$('#compare').disabled=state.saved.size===0;if(!$('#comparison').hidden)$('#comparison').hidden=true;
- const params=new URLSearchParams();for(const [k,v] of Object.entries(controls()))if(v&&k!=='saved')params.set(k,v);if(!params.size)params.set('query','');if(state.onlySaved)params.set('shortlist','1');history.replaceState(null,'',location.pathname+(params.size?'?'+params:'')+location.hash);
+ const params=new URLSearchParams();for(const [k,v] of Object.entries(controls()))if(v&&k!=='saved')params.set(k,v);if(!params.size)params.set('query','');if(state.onlySaved)params.set('shortlist','1');history.replaceState({suggested:state.suggested},'',location.pathname+(params.size?'?'+params:'')+location.hash);
  $('#results').setAttribute('aria-busy','true');
+ if(rows.slice(0,state.shown).some(r=>!chunks.has(r.chunk)))$('#results').replaceChildren(node('p','Loading matching records…'));
  try {const records=await Promise.all(rows.slice(0,state.shown).map(detail));if(id!==state.request)return;$('#results').replaceChildren(...records.map(card));if(!rows.length)$('#results').append(node('p',config.id==='tradelicence'?'No match in this active-licence snapshot. Try the licence number without spaces, a different legal name, or the official registry. A missing result does not establish licence status.':'No matches in this capture. Try another community or clear the filters.'));}
  catch(e){if(id===state.request)$('#results').replaceChildren(node('p',e.message+' Reload to retry.','warning'))}finally{if(id===state.request)$('#results').setAttribute('aria-busy','false')}
 }
-function reset(){state.onlySaved=false;$('#query').value='';$('#community').value='';$('#province').value='';regionOptions();$('#kind').value='';$('#tag').value='';state.shown=config.page_size;render()}
+function reset(){state.suggested=false;state.onlySaved=false;$('#query').value='';$('#community').value='';$('#province').value='';regionOptions();$('#kind').value='';$('#tag').value='';state.shown=config.page_size;render()}
 async function download(rows){$('#message').textContent='Preparing '+rows.length+' records…';try{const full=[];for(let i=0;i<rows.length;i+=50)full.push(...await Promise.all(rows.slice(i,i+50).map(detail)));const url=URL.createObjectURL(new Blob([exportCsv(full,state.sources)],{type:'text/csv;charset=utf-8'}));const a=node('a');a.href=url;a.download=config.id+'-'+new Date().toISOString().slice(0,10)+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$('#message').textContent='CSV includes source editions, retrieval dates and source links.'}catch(e){$('#message').textContent=e.message}}
 async function start(){
  try{
   const data=await getJSON('data/search.json');state.rows=data.records;state.sources=data.sources;state.saved=new Set([...state.saved].filter(id=>state.rows.some(r=>r.id===id))); 
-  options('#community',values('community'),'All communities');options('#province',values('province'),config.id==='tradelicence'?'All covered jurisdictions':'All covered provinces');options('#kind',values('kind'),'All types');options('#tag',values('programs'),'All services');
-  const params=new URLSearchParams(location.search);$('#community').value=params.get('community')||'';$('#query').value=params.get('query')??(params.size?'':config.default_query);$('#province').value=params.get('province')??(params.size?'':config.default_province);regionOptions(params.get('region'));$('#kind').value=params.get('kind')||'';$('#tag').value=params.get('tag')||'';
-  for(const selector of ['#query','#province','#region','#kind','#tag','#community'])$(selector).addEventListener(selector==='#query'?'input':'change',()=>{if(selector==='#province')regionOptions($('#region').value);state.shown=config.page_size;render()});
-  for(const [label,query,province,region] of config.presets){const b=node('button',label);b.type='button';b.onclick=()=>{state.onlySaved=false;$('#query').value=query;$('#community').value='';$('#province').value=province;regionOptions(region);$('#kind').value='';$('#tag').value='';state.shown=config.page_size;render()};$('#presets').append(b)}
-  $('#reset').onclick=reset;$('#more').onclick=()=>{state.shown+=config.page_size;render()};$('#shortlist').onclick=()=>{state.onlySaved=!state.onlySaved;if(state.onlySaved){$('#query').value='';$('#community').value='';$('#province').value='';regionOptions();$('#kind').value='';$('#tag').value=''}render()};
+  options('#province',values('province'),config.id==='tradelicence'?'All covered jurisdictions':'All covered provinces');options('#kind',values('kind'),'All types');options('#tag',values('programs'),'All services');
+  const params=new URLSearchParams(location.search);state.onlySaved=params.get('shortlist')==='1';$('#query').value=params.get('query')??(params.size?'':config.default_query);$('#province').value=params.get('province')??(params.size?'':config.default_province);regionOptions(params.get('region'));communityOptions(params.get('community'));$('#kind').value=params.get('kind')||'';$('#tag').value=params.get('tag')||'';
+  // Only clear a suggested place when a different location is chosen.
+  // A visitor's own search (such as an operator name) should survive.
+  state.suggested=!params.size||history.state?.suggested===true;
+  for(const selector of ['#query','#province','#region','#kind','#tag','#community'])$(selector).addEventListener(selector==='#query'?'input':'change',()=>{
+   if(selector==='#query')state.suggested=false;
+   if(selector==='#province')regionOptions();
+   if(selector==='#region')communityOptions($('#community').value);
+   if(state.suggested&&['#province','#region','#community'].includes(selector)){
+    $('#query').value='';state.suggested=false;
+   }
+   state.shown=config.page_size;render()
+  });
+  for(const [label,query,province,region] of config.presets){const b=node('button',label);b.type='button';b.onclick=()=>{state.suggested=true;state.onlySaved=false;$('#query').value=query;$('#community').value='';$('#province').value=province;regionOptions(region);$('#kind').value='';$('#tag').value='';state.shown=config.page_size;render()};$('#presets').append(b)}
+  $('#reset').onclick=reset;$('#more').onclick=()=>{state.shown+=config.page_size;render()};$('#shortlist').onclick=()=>{state.onlySaved=!state.onlySaved;if(state.onlySaved){state.suggested=false;$('#query').value='';$('#community').value='';$('#province').value='';regionOptions();$('#kind').value='';$('#tag').value=''}render()};
   $('#export').onclick=()=>download(filtered());$('#compare').onclick=async()=>{const selected=state.rows.filter(r=>state.saved.has(r.id));try{const rows=await Promise.all(selected.map(detail));const container=$('#comparison');container.replaceChildren(node('h2','Compare your shortlist'));const table=node('table'),head=node('tr');head.append(node('th','Published field'));rows.forEach(r=>head.append(node('th',r.name)));table.append(head);for(const k of ['Province','Community','Type','Address','Operator / board',...new Set(rows.flatMap(r=>Object.keys(r.details))),'Source edition','Retrieved']){const tr=node('tr');tr.append(node('th',k));for(const r of rows){const s=source(r);const v={'Province':r.province,'Community':r.community,'Type':r.kind,'Address':r.address,'Operator / board':r.operator,'Source edition':s.edition,'Retrieved':s.retrieved_at.slice(0,10)}[k]??r.details[k]??'Not supplied';tr.append(node('td',v||'Not supplied'))}table.append(tr)}container.append(table);container.hidden=false;container.scrollIntoView({behavior:'smooth'})}catch(e){$('#message').textContent=e.message}};
   $('#share').onclick=async()=>{const u=new URL(location.href);u.searchParams.delete('shortlist');try{await navigator.clipboard.writeText(u.href);$('#message').textContent='Search link copied. Saved shortlist stays on this device.'}catch{$('#message').textContent=u.href}};
   $('#print').onclick=()=>window.print();$('#loading').hidden=true;await render();

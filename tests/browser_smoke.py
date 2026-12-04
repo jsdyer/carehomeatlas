@@ -16,6 +16,14 @@ def main():
     kwargs={'executable_path':os.environ['CHROMIUM_PATH']} if os.environ.get('CHROMIUM_PATH') else {}
     browser=p.chromium.launch(**kwargs);page=browser.new_page(viewport={'width':1280,'height':900});errors=[];page.on('pageerror',lambda e:errors.append(str(e)));page.goto(f'http://127.0.0.1:{server.server_port}/{name}/');page.wait_for_selector('#loading',state='hidden',timeout=60000);page.wait_for_selector('#results[aria-busy="false"]');assert page.locator('#results .record').count()>0
     page.get_by_role('button',name='Add to shortlist').first.click();page.get_by_role('button',name='Compare shortlist').click();assert page.locator('#comparison table').count()==1
+    page.click('#shortlist');page.reload();page.wait_for_selector('#results[aria-busy="false"]')
+    assert page.get_attribute('#shortlist','aria-pressed')=='true'
+    assert page.locator('#results .record').count()==1
+    page.locator('#presets button').first.click();page.reload();page.wait_for_selector('#results[aria-busy="false"]');page.select_option('#province','ON')
+    assert page.input_value('#query')==''
+    assert 'Halifax' not in page.inner_text('#community')
+    page.fill('#query','Manor');page.select_option('#province','MB')
+    assert page.input_value('#query')=='Manor'
     page.locator('#query').fill('no-match-zzzzzzzzz');page.wait_for_selector('#results[aria-busy="false"]');assert '0 matching' in page.locator('#result-count').inner_text()
     page.locator('#presets button').first.click();page.wait_for_selector('#results[aria-busy="false"]');assert page.locator('#results .record').count()>0
     # A region spans named communities; its guide, browser result and export agree.

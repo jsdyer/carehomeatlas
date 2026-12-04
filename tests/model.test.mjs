@@ -7,3 +7,4 @@ test('CSV prevents spreadsheet formulas and preserves quotes and source dates',(
 test('untrusted URLs never become script or credential links',()=>{assert.equal(safeLink('javascript:alert(1)'),'');assert.equal(safeLink('https://person:password@example.org'),'');assert.equal(safeLink('https://example.org'),'https://example.org/')});
 
 test('exact community links exclude similarly named places',()=>{const extra={...rows[1],id:'bc-2',community:'Fort Langley'};assert.equal(filterRows([...rows,extra],{province:'BC',community:'Langley'}).length,1);assert.equal(filterRows([...rows,extra],{query:'Langley'}).length,2)});
+test('postal searches work without the published space',()=>{assert.equal(filterRows([{...rows[0],postal:'H1A 1A1'}],{query:'h1a1a1'}).length,1)});

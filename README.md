@@ -1,11 +1,11 @@
 # CareHomeAtlas
 
-Find personal care homes across Manitoba, search Ontario and Nova Scotia care homes, and explore a dated BC assisted-living directory.
+Search care directories across seven provinces and compare homes by community, care type and published services.
 
 Live: https://coolcode.ca/carehomeatlas/
 
 <!-- coolcode:guide -->
-Start with Halifax or choose a province to browse its communities. Changing location clears the suggested city and keeps text you typed yourself. Add up to six records to compare. Reopening the shortlist uses the homes saved in that browser. Exported CSVs retain source links, editions and retrieval times. Assisted living, retirement residences and long-term care provide different services. Published beds or units are capacity, not vacancies. These directories do not measure care quality or establish eligibility. BC entries come from an older 2022 download; verify every BC record in the current registry.
+Start with Halifax or choose a province to browse its communities. Changing location clears the suggested city and keeps text you typed yourself. Add up to six records to compare. Reopening the shortlist uses the homes saved in that browser. Exported CSVs retain source links, editions and retrieval times. Assisted living, retirement residences and long-term care provide different services. Published beds or units are capacity, not vacancies. These directories do not measure care quality or establish eligibility. In BC, use the directory filter to open newer Seniors Advocate profiles or browse the separate historical 2022 registry. Counts include separate records for overlapping homes. Try Montréal for Québec facilities with a CHSLD long-term care mission, Moncton for licensed nursing homes or Charlottetown for public nursing homes. PEI excludes private homes.
 Use the Manitoba region filter to include every published community within a health authority, including Winnipeg neighbourhoods. Compare reported beds, language and licence status, and consult Manitoba Health for standards reviews.
 Browse individual provincial inspection reports linked to a verified facility record. Nova Scotia report months, publication dates, and Ontario report dates are identified separately.
 <!-- /coolcode:guide -->
@@ -16,18 +16,24 @@ Search freely within the imported records by name, community, postal code or rec
 
 ## Sources and meanings
 
+- **BC Office of the Seniors Advocate** — [Directory and reporting periods](https://www.seniorsadvocatebc.ca/long-term-care-directory/). The factual index links to each provincial profile. It covers publicly subsidized long-term care and assisted living. Profile text and indicators stay on the publisher’s site. The office retains its rights. The separate 2022 registry includes private residences. The same home can occur under multiple care types or in both sources.
+- **Québec** — © Gouvernement du Québec, Ministère de la Santé et des Services sociaux. [M02 installations](https://www.donneesquebec.ca/recherche/dataset/fichiers-cartographiques-m02-des-installations-et-etablissements), adapted under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). CoolCode selects the CHSLD mission, reformats fields and groups results by municipality and health region. A facility can have multiple missions. Names remain in French.
+- **New Brunswick** — Contains information from the Nursing Home Services Branch [licensed nursing home directory](https://gnb.socrata.com/datasets/efvh-czff), under the Open Government Licence – New Brunswick. Reported language, beds, telephone and region refer to that edition.
+- **Prince Edward Island** — Contains information from [Health PEI OD0050](https://data.princeedwardisland.ca/datasets/0f90d991469e40ed8fcba35ee0ec62da/about) under the [Open Government Licence – Prince Edward Island](https://www.princeedwardisland.ca/en/information/finance/open-government-licence-prince-edward-island). Only public nursing homes are included. The layer’s edit date can be much older than the daily check.
 - **Assisted Living Residences** — https://catalogue.data.gov.bc.ca/dataset/assisted-living-residences — Open Government Licence - British Columbia. August 2022 CSV — historical. This downloadable CSV has not changed since 2022-08-05. It is an older reference directory, not proof of current registration. Use the current BC register before relying on a record.
 - **Nova Scotia long-term care and residential care facilities** — https://data.novascotia.ca/Health-and-Wellness/Long-term-Care-and-Residential-Care-Facilities/x76a-axw2 — Nova Scotia Open Government Licence. Publisher-maintained directory. Beds and respite beds are reported separately; they do not describe current vacancies or waiting times.
 - **Ontario Ministry of Health service provider locations** — https://geohub.lio.gov.on.ca/datasets/e1e5983c59ff497baddf75f1d2bb4add_26/explore — Open Government Licence – Ontario. Planning directory; individual source effective dates retained. Long-term care homes and licensed retirement homes only. Locations are for planning, not navigation. The source does not include inspection findings, beds, vacancies or operator names. Follow the official directories for current reports.
 - **Manitoba licensed personal care homes** — Manitoba Health’s [facility layer](https://geoportal.gov.mb.ca/datasets/manitoba::manitoba-licence-personal-care-homes) supplies names, facility keys, communities, health regions, addresses, telephone numbers, operators, language, beds and licence status. Beds describe recorded capacity. Use the [province’s standards review index](https://www.gov.mb.ca/health/pchinfo.html) for review records. Names of Winnipeg communities follow the source. Contains public sector information licensed under the [Manitoba Open Data Licence](https://www.gov.mb.ca/legal/copyright.html).
 
-The source files are normalized with their provenance. Original raw binaries are not redistributed. The JSON/CSV downloads are derivative public-data products under each source's licence; data licences do not confer rights to third-party names, logos or endorsements. This service is independent of the publishers and is not endorsed by them. No inspection findings, enrolment availability, waiting times, rankings or expiry dates are inferred from absent fields.
+The source files are normalized with their provenance. Original raw binaries are not redistributed. Source-specific rights and attribution apply to individual JSON and CSV entries; data licences do not confer rights to third-party names, logos or endorsements. This service is independent of the publishers and is not endorsed by them. No inspection findings, enrolment availability, waiting times, rankings or expiry dates are inferred from absent fields.
 
 ## Refresh and publish
 
-Python 3.12+ and Node 24+; no runtime package installation is needed.
+Use Python 3.12+ and Node 24+. The offline build needs no additional packages. Refreshing the BC public directory and Ontario inspection links uses Playwright and Chromium.
 
 ```sh
+python3 -m pip install -r tests/browser-requirements.txt
+python3 -m playwright install chromium
 python3 scripts/refresh.py
 node --test tests/*.test.mjs
 python3 -m unittest discover -s tests -v
@@ -37,6 +43,8 @@ python3 scripts/build.py
 The build is offline and uses `web/data/latest.json`. `pages.yml` imports daily and on main pushes or manual dispatch, validates completeness and checks count drops before replacing the capture. Any source failure stops publication; the last successful deployment retains its original dates. A successful refresh records the validated normalized snapshot with the GitHub Actions bot identity. Git history retains older captures; builds derive coverage from the chosen capture rather than the present source list.
 
 Enable GitHub Pages with GitHub Actions as its source. Publish only `dist/`; no CNAME belongs here. The scheduled workflow is covered by the generated separate schedule guard and the hub's independently operated watchdog.
+
+The directory collector keeps the two BC sources separate. The Seniors Advocate index uses the public profile number as its key and checks the displayed total. The older file keeps its original IDs for saved shortlists. Québec uses the installation code. New Brunswick keys combine name, street and municipality, and PEI keys use the public home name and community. A rename can therefore change an ID. Registry membership, licence status and inspection outcomes cannot be inferred across sources.
 
 ## Expand or customize
 

@@ -19,7 +19,7 @@ def main():
     page.click('#shortlist');page.reload();page.wait_for_selector('#results[aria-busy="false"]')
     assert page.get_attribute('#shortlist','aria-pressed')=='true'
     assert page.locator('#results .record').count()==1
-    assert page.inner_text('#result-count')=='1 matching care location'
+    assert page.inner_text('#result-count')=='1 matching care record'
     page.locator('#presets button').first.click();page.reload();page.wait_for_selector('#results[aria-busy="false"]');page.select_option('#province','ON')
     assert page.input_value('#query')==''
     assert 'Halifax' not in page.inner_text('#community')
@@ -46,6 +46,18 @@ def main():
      page.get_by_role('button',name='Winnipeg health region').click()
      page.wait_for_selector('#results[aria-busy="false"]')
      assert page.locator('#result-count').inner_text()==expected
+    for province,example in [('QC','Montréal CHSLDs'),('NB','Moncton nursing homes'),('PE','Charlottetown public homes')]:
+     page.get_by_role('button',name=example).click()
+     page.wait_for_selector('#results[aria-busy="false"] .record')
+     assert page.input_value('#province')==province
+     assert province+' ·' in page.locator('#results .record').first.inner_text()
+    page.get_by_role('button',name='Victoria care records').click()
+    page.wait_for_selector('#results[aria-busy="false"] .record')
+    assert 'Seniors Advocate' in page.locator('#results .record').first.inner_text()
+    page.select_option('#directory','bc-care')
+    page.reload()
+    page.wait_for_selector('#results[aria-busy="false"] .record')
+    assert 'Historical 2022' in page.locator('#results .record').first.inner_text()
     with page.expect_download():page.locator('#export').click()
     page.locator('#query').fill('<img src=x onerror=alert(1)>');assert page.locator('#results img').count()==0
     page.locator('#presets button').first.click();page.wait_for_selector('#results[aria-busy="false"]');page.screenshot(path=str(shots/'desktop.png'),full_page=True)

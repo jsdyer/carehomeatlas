@@ -1,5 +1,5 @@
 {
-  "noun": "care locations",
+  "noun": "care records",
   "accent": "#854532",
   "eyebrow": "A practical starting point for families",
   "task": "Find care homes by community.",
@@ -24,7 +24,7 @@
       "ON"
     ],
     [
-      "Victoria assisted living",
+      "Victoria care records",
       "Victoria",
       "BC"
     ],
@@ -33,9 +33,24 @@
       "",
       "MB",
       "Winnipeg"
+    ],
+    [
+      "Montréal CHSLDs",
+      "Montreal",
+      "QC"
+    ],
+    [
+      "Moncton nursing homes",
+      "Moncton",
+      "NB"
+    ],
+    [
+      "Charlottetown public homes",
+      "Charlottetown",
+      "PE"
     ]
   ],
-  "caution": "Assisted living, retirement residences and long-term care provide different services. Published beds or units are capacity, not vacancies. These directories do not measure care quality or establish eligibility. BC entries come from an older 2022 download; verify every BC record in the current registry.",
+  "caution": "A home can appear in more than one directory or care type. Use the directory filter to separate the BC Seniors Advocate listings from the historical 2022 registry. PEI includes public nursing homes only. Confirm services and availability with the home. Bed counts describe capacity.",
   "questions": [
     "What level of care is offered, and who determines eligibility?",
     "What are the current fees, wait-list process and services included?",
@@ -87,6 +102,52 @@
       "edition": "Provincial personal care home directory",
       "note": "Manitoba Health publishes the community, regional health authority, bed count, language and licence status for each facility. Beds describe capacity. Check the province for current licence details and standards reviews. Winnipeg communities follow the neighbourhood names used by the province.",
       "minimum": 95
+    },
+    {
+      "id": "qc-care",
+      "kind": "qc_care",
+      "title": "Québec · Ministère de la Santé et des Services sociaux, M02 installations",
+      "page": "https://www.donneesquebec.ca/recherche/dataset/fichiers-cartographiques-m02-des-installations-et-etablissements",
+      "api": "https://www.donneesquebec.ca/recherche/api/3/action/package_show?id=fichiers-cartographiques-m02-des-installations-et-etablissements",
+      "resource_id": "2aa06e66-c1d0-4e2f-bf3c-c2e413c3f84d",
+      "licence": "© Gouvernement du Québec, MSSS · CC BY 4.0 · filtered and reformatted by CoolCode",
+      "edition": "M02 facilities",
+      "note": "Only facilities marked Oui for the CHSLD long-term care mission are included. A site may provide other services. The health region and French names follow the ministry file.",
+      "minimum": 400
+    },
+    {
+      "id": "nb-care",
+      "kind": "nb_care",
+      "title": "New Brunswick · Licensed nursing homes",
+      "page": "https://gnb.socrata.com/datasets/efvh-czff",
+      "url": "https://gnb.socrata.com/resource/efvh-czff.json?$limit=5000",
+      "metadata_url": "https://gnb.socrata.com/api/views/efvh-czff.json",
+      "licence": "Open Government Licence – New Brunswick",
+      "edition": "Licensed nursing home directory",
+      "note": "The Nursing Home Services Branch lists licensed homes, region, language and beds. Contact the home about admission and availability.",
+      "minimum": 60
+    },
+    {
+      "id": "pe-care",
+      "kind": "pe_care",
+      "title": "Health PEI · Public nursing homes",
+      "page": "https://data.princeedwardisland.ca/datasets/0f90d991469e40ed8fcba35ee0ec62da/about",
+      "url": "https://services9.arcgis.com/zow9Ot3ujGSyJI3C/arcgis/rest/services/OD0050_Health_PEI_Facility_Locations/FeatureServer/0",
+      "licence": "Open Government Licence – Prince Edward Island",
+      "edition": "Health PEI facility locations",
+      "note": "Only public nursing homes in this dated facility list are included. Private homes and unrelated health services are outside its scope. Verify the address with Health PEI.",
+      "minimum": 8
+    },
+    {
+      "id": "bc-advocate",
+      "kind": "bc_advocate",
+      "title": "BC Office of the Seniors Advocate · Long-term care and assisted living directory",
+      "page": "https://www.seniorsadvocatebc.ca/long-term-care-directory/",
+      "url": "https://www.seniorsadvocatebc.ca/quickfacts/location/",
+      "licence": "Factual index linking to the Office of the Seniors Advocate BC. The publisher retains its rights in the profiles.",
+      "edition": "BC Seniors Advocate directory",
+      "note": "Open a home’s profile for reporting periods and facility details. This directory covers publicly subsidized care. A home may appear under both types. The separate 2022 registry file also includes private residences.",
+      "minimum": 350
     }
   ],
   "page_size": 24,
@@ -123,6 +184,10 @@
     {
       "title": "Manitoba personal care home standards reviews",
       "url": "https://www.gov.mb.ca/health/pchinfo.html"
+    },
+    {
+      "title": "BC Office of the Seniors Advocate · Long-term care and assisted living directory",
+      "url": "https://www.seniorsadvocatebc.ca/quickfacts/location/"
     }
   ],
   "guide_places": [
@@ -169,6 +234,38 @@
     [
       "MB",
       "Selkirk"
+    ],
+    [
+      "QC",
+      "Montréal"
+    ],
+    [
+      "QC",
+      "Québec"
+    ],
+    [
+      "QC",
+      "Gatineau"
+    ],
+    [
+      "NB",
+      "Moncton"
+    ],
+    [
+      "NB",
+      "Fredericton"
+    ],
+    [
+      "NB",
+      "Saint John"
+    ],
+    [
+      "PE",
+      "Charlottetown"
+    ],
+    [
+      "PE",
+      "Summerside"
     ]
   ],
   "ontario_report_homes": {
@@ -203,6 +300,10 @@
     "mb-care": {
       "label": "Contains information from the Manitoba government, licensed under the OpenMB Information and Data Use Licence.",
       "url": "https://www.gov.mb.ca/legal/copyright.html"
+    },
+    "qc-care": {
+      "label": "Adapted from the Québec MSSS M02 facilities file under Creative Commons Attribution 4.0.",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
     }
   }
 }

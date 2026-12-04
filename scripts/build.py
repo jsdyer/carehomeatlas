@@ -17,25 +17,25 @@ def sources_html(sources,credits):
   credit=credits.get(source['id'])
   return f'<p><a href="{h(credit["url"],quote=True)}">{h(credit["label"])}</a></p>' if credit else ''
 
- return ''.join('<article class="source"><h3>'+h(s['title'])+'</h3><p>'+h(s['edition'])+'</p><p>'+h(s['note'])+'</p><p>Retrieved '+h(s['retrieved_at'])+' · Publisher resource date: '+h(date(s))+'</p><p>'+h(s['licence'])+' · '+str(s['records'])+' records</p><a href="'+h(s['page'],quote=True)+'">Publisher and licence</a> · <a href="'+h(s['download_url'],quote=True)+'">Original source</a>'+attribution(s)+'</article>' for s in sources)
+ return ''.join('<article class="source"><h3>'+h(s['title'])+'</h3><p>'+h(s['edition'])+'</p><p>'+h(s['note'])+'</p><p>Retrieved '+h(s['retrieved_at'])+' · Publisher resource date: '+h(date(s))+'</p><p>'+h(s['licence'])+' · '+str(s['records'])+' records</p><a href="'+h(s['page'],quote=True)+'">Publisher</a> · <a href="'+h(s['download_url'],quote=True)+'">Original source</a>'+attribution(s)+'</article>' for s in sources)
 def record_html(r,s,prefix=''):
  reports=(f'<p><a href="{prefix}{h(r["inspection_path"])}">Inspection reports for this home</a></p>' if r.get('inspection_path') else '')
  if not reports and r.get('inspection_directory'):reports=f'<p><a href="{h(r["inspection_directory"],quote=True)}">Official inspection directory for this home</a></p>'
  facts=''.join('<dt>'+h(k)+'</dt><dd>'+h(v)+'</dd>' for k,v in r['details'].items())
- return '<article class="record"><p class="eyebrow">'+h(r['province']+' · '+r['community'])+'</p><h3>'+h(r['name'])+'</h3><p>'+h(r['kind'])+'</p><p>'+h(' · '.join(filter(None,[r['address'],r['postal']])))+'</p><p>'+h(r['phone'])+'</p><p>'+h(r['operator'])+'</p><dl>'+facts+'</dl><p class="source-date">'+h(s['edition'])+' · Retrieved '+h(s['retrieved_at'][:10])+'</p><a href="'+h(r['record_url'] or s['page'],quote=True)+'">Official lookup</a>'+reports+'</article>'
+ return '<article class="record"><p class="eyebrow">'+h(r['province']+' · '+r['community']+(' · Historical 2022' if r['source_id']=='bc-care' else ' · Seniors Advocate' if r['source_id']=='bc-advocate' else ''))+'</p><h3>'+h(r['name'])+'</h3><p>'+h(r['kind'])+'</p><p>'+h(' · '.join(filter(None,[r['address'],r['postal']])))+'</p><p>'+h(r['phone'])+'</p><p>'+h(r['operator'])+'</p><dl>'+facts+'</dl><p class="source-date">'+h(s['edition'])+' · Retrieved '+h(s['retrieved_at'][:10])+'</p><a href="'+h(r['record_url'] or s['page'],quote=True)+'">Official lookup</a>'+reports+'</article>'
 def write_csv(path,rows,sources):
- out=io.StringIO();w=csv.writer(out);w.writerow(['name','province','community','type','address','operator','id','source_url','source_edition','retrieved_at','details','postal','telephone','official_lookup'])
+ out=io.StringIO();w=csv.writer(out);w.writerow(['name','province','community','type','address','operator','id','source_url','source_edition','retrieved_at','details','postal','telephone','official_lookup','source_title','licence'])
  for r in rows:
-  s=sources[r['source_id']];vals=[r['name'],r['province'],r['community'],r['kind'],r['address'],r['operator'],r['id'],s['page'],s['edition'],s['retrieved_at'],json.dumps(r['details'],ensure_ascii=False),r['postal'],r['phone'],r['record_url']]
+  s=sources[r['source_id']];vals=[r['name'],r['province'],r['community'],r['kind'],r['address'],r['operator'],r['id'],s['page'],s['edition'],s['retrieved_at'],json.dumps(r['details'],ensure_ascii=False),r['postal'],r['phone'],r['record_url'],s['title'],s['licence']]
   w.writerow(["'"+v if re.match(r'^\s*[=+@-]',v) else v for v in vals])
  path.write_text('\ufeff'+out.getvalue())
 def health_region(record):
- key={'MB':'Regional health authority','BC':'Health authority','NS':'Zone'}.get(record['province'])
+ key={'MB':'Regional health authority','BC':'Health authority','NS':'Zone','QC':'Health region','NB':'Region'}.get(record['province'])
  value=record['details'].get(key)
  return value if value and value!='Not reported' else ''
 
 def build(root=ROOT):
- tool=base_build.metadata(root);config=json.loads((root/'config.json').read_text());capture=json.loads((root/'web/data/latest.json').read_text());records=sorted(capture['records'],key=lambda r:(r['name'].casefold(),r['id']));sources=capture['sources'];source_map={s['id']:s for s in sources}
+ tool=base_build.metadata(root);config=json.loads((root/'config.json').read_text());capture=json.loads((root/'web/data/latest.json').read_text());records=sorted(capture['records'],key=lambda r:(r['source_id']=='bc-care',r['name'].casefold(),r['id']));sources=capture['sources'];source_map={s['id']:s for s in sources}
  if not records or len({r['id'] for r in records})!=len(records):raise ValueError('Missing or duplicate snapshot records')
  inspection_snapshot=json.loads((root/'web/data/inspections.json').read_text());matched=inspection_pages.attach(records,inspection_snapshot)
  bridge=json.loads((root/'web/data/ontario-report-directories.json').read_text())
@@ -44,7 +44,7 @@ def build(root=ROOT):
  base_build.build(root);out=root/'dist';chunks=out/'data/chunks';chunks.mkdir();index=[]
  for i in range(0,len(records),config['chunk_size']):
   group=records[i:i+config['chunk_size']];payload=js(group);name=hashlib.sha256(payload.encode()).hexdigest()[:20];(chunks/(name+'.json')).write_text(payload)
-  for r in group:index.append({k:r[k] for k in ['id','name','province','community','kind','programs','postal','aliases','operator']}|{'region':health_region(r),'chunk':name})
+  for r in group:index.append({k:r[k] for k in ['id','name','province','community','kind','programs','postal','aliases','operator','source_id']}|{'region':health_region(r),'chunk':name})
  (out/'data/search.json').write_text(js({'sources':sources,'records':index}));(out/'data/config.json').write_text(js(config))
  # Exports and static results use the same capture as the browser search.
  write_csv(out/'data/records.csv',records,source_map)
@@ -54,7 +54,8 @@ def build(root=ROOT):
  main=(out/'index.html').read_text();main=main.replace('<!-- summary -->',summary).replace('<!-- caution -->',h(config['caution'])).replace('<!-- sources -->',sources_html(sources,config.get('source_credits',{}))).replace('<!-- official-links -->',links).replace('<!-- related -->',related).replace('<!-- questions -->',''.join('<li>'+h(q)+'</li>' for q in config['questions'])).replace('<!-- app-config -->','<script id="app-config" type="application/json">'+js(config|{'id':tool['id']})+'</script>')
  # Publish source-backed regions, configured communities and one guide per province.
  places=config.get('guide_places',[[preset[2],preset[1]] for preset in config['presets'] if preset[1]]);guides=[]
- for p in sorted(provinces):guides.append((p.lower(),'Manitoba' if p=='MB' else p,[r for r in records if r['province']==p],{'province':p,'query':''}))
+ names={'BC':'British Columbia','MB':'Manitoba','ON':'Ontario','QC':'Québec','NB':'New Brunswick','PE':'Prince Edward Island','NS':'Nova Scotia'}
+ for p in sorted(provinces):guides.append((p.lower(),names.get(p,p),[r for r in records if r['province']==p],{'province':p,'query':''}))
  manitoba_regions={}
  for record in records:
   region=health_region(record)
@@ -74,7 +75,11 @@ def build(root=ROOT):
   route=tool['url']+'communities/'+name+'/';directory.append((name,label,len(rows)));folder=out/'communities'/name;folder.mkdir(parents=True)
   title=config['noun'].capitalize()+' in '+label;url='https://coolcode.ca'+route
   counts=Counter(r['kind'] for r in rows);used=[s for s in sources if any(r['source_id']==s['id'] for r in rows)]
-  note=config['caution']
+  note=' '.join(s['note'] for s in used)
+  if params['province']=='BC':note='The Seniors Advocate directory appears first. The separate August 2022 registry can include the same home. Verify current registration.'
+  if params['province']=='QC':title='Long-term care facilities (CHSLDs) in '+label
+  if params['province']=='NB':title='Licensed nursing homes in '+label
+  if params['province']=='PE':title='Public nursing homes in '+label
   region_nav=''
   if params['province']=='MB':
    title='Personal care homes in '+label
@@ -82,7 +87,7 @@ def build(root=ROOT):
    region_nav='<h2>Manitoba health regions</h2><ul>'+''.join(
     f'<li><a href="../mb-region-{slug(region)}/">{h(region)}</a> · {len(homes)} homes</li>'
     for region,homes in sorted(manitoba_regions.items()) if region!=params.get('region'))+'</ul>'
-  body='<h1>'+h(title)+'</h1><p>'+h(str(len(rows))+' '+config['noun']+' in the selected source snapshots. Browse published types and follow the original records before making a decision.')+'</p><p class="notice">'+h(note)+'</p>'+region_nav+'<ul>'+''.join('<li>'+h(k)+': '+str(v)+'</li>' for k,v in sorted(counts.items()))+'</ul><div class="actions"><a class="button primary" href="../../?'+h(urlencode(params))+'#search">Search these records</a><a class="button" href="records.csv">Download all '+str(len(rows))+' records as CSV</a></div><p>Showing '+str(min(40,len(rows)))+' of '+str(len(rows))+' records, alphabetically. Search or download for the complete selection.</p><div class="results">'+''.join(record_html(r,source_map[r['source_id']],'../../') for r in rows[:40])+'</div><h2>Questions to take to the source</h2><ul>'+''.join('<li>'+h(q)+'</li>' for q in config['questions'])+'</ul><h2>Sources and dates</h2>'+sources_html(used,config.get('source_credits',{}))+related
+  body='<h1>'+h(title)+'</h1><p>'+h(str(len(rows))+' '+config['noun']+' in the selected source snapshots. Browse published types and follow the original records before making a decision.')+'</p><p class="notice">'+h(note)+'</p>'+region_nav+'<ul>'+''.join('<li>'+h(k)+': '+str(v)+'</li>' for k,v in sorted(counts.items()))+'</ul><div class="actions"><a class="button primary" href="../../?'+h(urlencode(params))+'#search">Search these records</a><a class="button" href="records.csv">Download all '+str(len(rows))+' records as CSV</a></div><p>Showing '+str(min(40,len(rows)))+' of '+str(len(rows))+' records. Historical entries follow newer directories. Search or download for the complete selection.</p><div class="results">'+''.join(record_html(r,source_map[r['source_id']],'../../') for r in rows[:40])+'</div><h2>Questions to take to the source</h2><ul>'+''.join('<li>'+h(q)+'</li>' for q in config['questions'])+'</ul><h2>Sources and dates</h2>'+sources_html(used,config.get('source_credits',{}))+related
   page='<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+h(title)+' · CoolCode</title><meta name="description" content="'+h(str(len(rows))+' '+config['noun']+' in '+label+'. Search official snapshots, compare records and export sources.',quote=True)+'"><link rel="stylesheet" href="../../style.css"><link rel="icon" href="../../favicon.svg"><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script></head><body data-tool-id="'+tool['id']+'"><header><a href="../../">'+h(tool['title'])+'</a><a href="../">All community guides</a><a href="https://coolcode.ca/">CoolCode</a></header><main><p data-coolcode-commitments>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></p>'+body+'</main><footer><a href="https://coolcode.ca/report/?tool='+tool['id']+'">Report an issue</a></footer></body></html>'
   page=add_search_metadata(page,dict(tool,url=route,title=title,description=str(len(rows))+' source records in '+label));(folder/'index.html').write_text(page);write_csv(folder/'records.csv',rows,source_map);urls.append(url)
  nav='<ul class="guide-list">'+''.join('<li><a href="'+name+'/">'+h(label)+'</a> · '+str(count)+'</li>' for name,label,count in directory)+'</ul>'

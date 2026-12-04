@@ -12,20 +12,22 @@ function values(field){return [...new Set(state.rows.flatMap(r=>Array.isArray(r[
 function options(selector,items,label){const select=$(selector);select.replaceChildren(new Option(label,''),...items.map(x=>new Option(selector==='#tag'&&config.tag_labels?.[x]?x+' · '+config.tag_labels[x]:x,x)))}
 function communityOptions(selected=''){
  const province=$('#province').value,region=$('#region').value;
- const communities=state.rows.filter(r=>(!province||r.province===province)&&(!region||r.region===region)).map(r=>r.community).filter(Boolean);
+ const communities=state.rows.filter(r=>(!$('#directory').value||r.source_id===$('#directory').value)&&(!province||r.province===province)&&(!region||r.region===region)).map(r=>r.community).filter(Boolean);
  options('#community',[...new Set(communities)].sort((a,b)=>a.localeCompare(b)),'All communities');
  $('#community').value=communities.includes(selected)?selected:'';
 }
 function regionOptions(selected=''){
  const province=$('#province').value;
- const regions=[...new Set(state.rows.filter(row=>!province||row.province===province).map(row=>row.region).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
+ $('#directory-field').hidden=province!=='BC';
+ if(province!=='BC')$('#directory').value='';
+ const regions=[...new Set(state.rows.filter(row=>(!province||row.province===province)&&(!$('#directory').value||row.source_id===$('#directory').value)).map(row=>row.region).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
  options('#region',regions,'All published regions');
  $('#region').value=regions.includes(selected)?selected:'';
  $('#region').disabled=regions.length===0;communityOptions($('#community').value);
 }
 function source(r){return state.sources.find(s=>s.id===r.source_id)}
 function card(r){
- const s=source(r),article=node('article',undefined,'record');article.append(node('p',r.province+' · '+r.community,'eyebrow'),node('h3',r.name),node('p',r.kind,'type'));
+ const s=source(r),article=node('article',undefined,'record');article.append(node('p',r.province+' · '+r.community+(r.source_id==='bc-care'?' · Historical 2022':r.source_id==='bc-advocate'?' · Seniors Advocate':''),'eyebrow'),node('h3',r.name),node('p',r.kind,'type'));
  if(r.aliases)article.append(node('p','Also listed as '+r.aliases));
  if(r.address)article.append(node('p',r.address+(r.postal?' · '+r.postal:''),'address'));
  if(r.operator)article.append(node('p',r.operator));
@@ -37,15 +39,15 @@ function card(r){
   article.append(phone);
  }
  const facts=node('dl');for(const [k,v] of Object.entries(r.details)){facts.append(node('dt',k),node('dd',v))}article.append(facts);
- const links=node('div',undefined,'links');links.append(link('Official lookup',r.record_url||s.page));if(r.inspection_path)links.append(link('Inspection reports for this home',new URL(r.inspection_path,base).href));else if(r.inspection_directory)links.append(link('Official inspection directory for this home',r.inspection_directory));if(r.latitude!==null&&r.longitude!==null)links.append(link('View published location on OpenStreetMap','https://www.openstreetmap.org/?mlat='+r.latitude+'&mlon='+r.longitude+'#map=16/'+r.latitude+'/'+r.longitude));article.append(links);
+ const links=node('div',undefined,'links');links.append(link(r.source_id==='bc-advocate'?'Open this home’s provincial profile':'Official lookup',r.record_url||s.page));if(r.inspection_path)links.append(link('Inspection reports for this home',new URL(r.inspection_path,base).href));else if(r.inspection_directory)links.append(link('Official inspection directory for this home',r.inspection_directory));if(r.latitude!==null&&r.longitude!==null)links.append(link('View published location on OpenStreetMap','https://www.openstreetmap.org/?mlat='+r.latitude+'&mlon='+r.longitude+'#map=16/'+r.latitude+'/'+r.longitude));article.append(links);
  article.append(node('p',s.edition+' · Retrieved '+s.retrieved_at.slice(0,10),'source-date'));
- if(r.province==='BC'&&config.id==='carehomeatlas')article.append(node('p','Historical 2022 directory — verify current registration.','warning'));
- const foot=node('div',undefined,'links');foot.append(link('Source & licence',s.page));const save=node('button',state.saved.has(r.id)?'Remove from shortlist':'Add to shortlist');save.type='button';save.setAttribute('aria-pressed',String(state.saved.has(r.id)));save.onclick=()=>{if(state.saved.has(r.id))state.saved.delete(r.id);else if(state.saved.size<config.max_shortlist)state.saved.add(r.id);else{$('#message').textContent='Compare up to '+config.max_shortlist+' records. Remove one to add another.';return}try{localStorage.setItem(key,JSON.stringify([...state.saved]))}catch{$('#message').textContent='Browser storage is unavailable. Your shortlist will last for this tab.'}render()};foot.append(save);article.append(foot);return article;
+ if(r.source_id==='bc-care')article.append(node('p','Historical 2022 directory — verify current registration.','warning'));
+ const foot=node('div',undefined,'links');foot.append(link('Source',s.page));const save=node('button',state.saved.has(r.id)?'Remove from shortlist':'Add to shortlist');save.type='button';save.setAttribute('aria-pressed',String(state.saved.has(r.id)));save.onclick=()=>{if(state.saved.has(r.id))state.saved.delete(r.id);else if(state.saved.size<config.max_shortlist)state.saved.add(r.id);else{$('#message').textContent='Compare up to '+config.max_shortlist+' records. Remove one to add another.';return}try{localStorage.setItem(key,JSON.stringify([...state.saved]))}catch{$('#message').textContent='Browser storage is unavailable. Your shortlist will last for this tab.'}render()};foot.append(save);article.append(foot);return article;
 }
-function controls(){return {query:$('#query').value,region:$('#region').value,community:$('#community').value,province:$('#province').value,kind:$('#kind').value,tag:$('#tag').value,saved:state.onlySaved?state.saved:null}}
+function controls(){return {query:$('#query').value,region:$('#region').value,community:$('#community').value,province:$('#province').value,directory:$('#directory').value,kind:$('#kind').value,tag:$('#tag').value,saved:state.onlySaved?state.saved:null}}
 function filtered(){return filterRows(state.rows,controls())}
 async function render(){
- const id=++state.request,rows=filtered();$('#result-count').textContent=rows.length.toLocaleString()+' matching '+(rows.length===1?'care location':config.noun);$('#shortlist').textContent='Shortlist ('+state.saved.size+')';$('#shortlist').setAttribute('aria-pressed',String(state.onlySaved));$('#more').hidden=rows.length<=state.shown;$('#compare').disabled=state.saved.size===0;if(!$('#comparison').hidden)$('#comparison').hidden=true;
+ const id=++state.request,rows=filtered();$('#result-count').textContent=rows.length.toLocaleString()+' matching '+(rows.length===1?'care record':config.noun);$('#shortlist').textContent='Shortlist ('+state.saved.size+')';$('#shortlist').setAttribute('aria-pressed',String(state.onlySaved));$('#more').hidden=rows.length<=state.shown;$('#compare').disabled=state.saved.size===0;if(!$('#comparison').hidden)$('#comparison').hidden=true;
  const params=new URLSearchParams();for(const [k,v] of Object.entries(controls()))if(v&&k!=='saved')params.set(k,v);if(!params.size)params.set('query','');if(state.onlySaved)params.set('shortlist','1');history.replaceState({suggested:state.suggested},'',location.pathname+(params.size?'?'+params:'')+location.hash);
  $('#results').setAttribute('aria-busy','true');
  if(rows.slice(0,state.shown).some(r=>!chunks.has(r.chunk)))$('#results').replaceChildren(node('p','Loading matching records…'));
@@ -58,20 +60,21 @@ async function start(){
  try{
   const data=await getJSON('data/search.json');state.rows=data.records;state.sources=data.sources;state.saved=new Set([...state.saved].filter(id=>state.rows.some(r=>r.id===id))); 
   options('#province',values('province'),config.id==='tradelicence'?'All covered jurisdictions':'All covered provinces');options('#kind',values('kind'),'All types');options('#tag',values('programs'),'All services');
-  const params=new URLSearchParams(location.search);state.onlySaved=params.get('shortlist')==='1';$('#query').value=params.get('query')??(params.size?'':config.default_query);$('#province').value=params.get('province')??(params.size?'':config.default_province);regionOptions(params.get('region'));communityOptions(params.get('community'));$('#kind').value=params.get('kind')||'';$('#tag').value=params.get('tag')||'';
+  const params=new URLSearchParams(location.search);state.onlySaved=params.get('shortlist')==='1';$('#query').value=params.get('query')??(params.size?'':config.default_query);$('#province').value=params.get('province')??(params.size?'':config.default_province);$('#directory').value=params.get('directory')||'';regionOptions(params.get('region'));communityOptions(params.get('community'));$('#kind').value=params.get('kind')||'';$('#tag').value=params.get('tag')||'';
   // Only clear a suggested place when a different location is chosen.
   // A visitor's own search (such as an operator name) should survive.
   state.suggested=!params.size||history.state?.suggested===true;
-  for(const selector of ['#query','#province','#region','#kind','#tag','#community'])$(selector).addEventListener(selector==='#query'?'input':'change',()=>{
+  for(const selector of ['#query','#province','#directory','#region','#kind','#tag','#community'])$(selector).addEventListener(selector==='#query'?'input':'change',()=>{
    if(selector==='#query')state.suggested=false;
    if(selector==='#province')regionOptions();
+   if(selector==='#directory'){const community=$('#community').value;regionOptions($('#region').value);communityOptions(community)}
    if(selector==='#region')communityOptions($('#community').value);
    if(state.suggested&&['#province','#region','#community'].includes(selector)){
     $('#query').value='';state.suggested=false;
    }
    state.shown=config.page_size;render()
   });
-  for(const [label,query,province,region] of config.presets){const b=node('button',label);b.type='button';b.onclick=()=>{state.suggested=true;state.onlySaved=false;$('#query').value=query;$('#community').value='';$('#province').value=province;regionOptions(region);$('#kind').value='';$('#tag').value='';state.shown=config.page_size;render()};$('#presets').append(b)}
+  for(const [label,query,province,region] of config.presets){const b=node('button',label);b.type='button';b.onclick=()=>{state.suggested=true;state.onlySaved=false;$('#query').value=query;$('#community').value='';$('#province').value=province;$('#directory').value=province==='BC'?'bc-advocate':'';regionOptions(region);$('#kind').value='';$('#tag').value='';state.shown=config.page_size;render()};$('#presets').append(b)}
   $('#reset').onclick=reset;$('#more').onclick=()=>{state.shown+=config.page_size;render()};$('#shortlist').onclick=()=>{state.onlySaved=!state.onlySaved;if(state.onlySaved){state.suggested=false;$('#query').value='';$('#community').value='';$('#province').value='';regionOptions();$('#kind').value='';$('#tag').value=''}render()};
   $('#export').onclick=()=>download(filtered());$('#compare').onclick=async()=>{const selected=state.rows.filter(r=>state.saved.has(r.id));try{const rows=await Promise.all(selected.map(detail));const container=$('#comparison');container.replaceChildren(node('h2','Compare your shortlist'));const table=node('table'),head=node('tr');head.append(node('th','Published field'));rows.forEach(r=>head.append(node('th',r.name)));table.append(head);for(const k of ['Province','Community','Type','Address','Operator / board',...new Set(rows.flatMap(r=>Object.keys(r.details))),'Source edition','Retrieved']){const tr=node('tr');tr.append(node('th',k));for(const r of rows){const s=source(r);const v={'Province':r.province,'Community':r.community,'Type':r.kind,'Address':r.address,'Operator / board':r.operator,'Source edition':s.edition,'Retrieved':s.retrieved_at.slice(0,10)}[k]??r.details[k]??'Not supplied';tr.append(node('td',v||'Not supplied'))}table.append(tr)}container.append(table);container.hidden=false;container.scrollIntoView({behavior:'smooth'})}catch(e){$('#message').textContent=e.message}};
   $('#share').onclick=async()=>{const u=new URL(location.href);u.searchParams.delete('shortlist');try{await navigator.clipboard.writeText(u.href);$('#message').textContent='Search link copied. Saved shortlist stays on this device.'}catch{$('#message').textContent=u.href}};

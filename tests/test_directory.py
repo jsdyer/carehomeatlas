@@ -48,4 +48,32 @@ class DirectoryTests(unittest.TestCase):
   record=parse({'id':'test','kind':'qc_trade'},json.dumps({'Liste Licence':[{'Licence':fixture}]}).encode())[0]
   self.assertEqual(record['programs'],['16']);self.assertEqual(record['details']['Other published qualification codes'],'GPC')
  def test_slug_handles_new_places_and_accents(self):self.assertEqual(slug('QC-Trois-Rivières'),'qc-trois-rivieres');self.assertEqual(slug('BC-Kelowna'),'bc-kelowna')
+
+class AddedDirectoryTests(unittest.TestCase):
+ def test_bc_profile_id_and_no_automatic_join_to_historical_registry(self):
+  s={'id':'bc-advocate','kind':'bc_advocate'}
+  data={'name':'Same Home','city':'Victoria','region':'Island','url':'https://www.seniorsadvocatebc.ca/quickfacts/location/4521/','type':'AL'}
+  row=parse(s,json.dumps([data]).encode())[0]
+  self.assertEqual(row['id'],'bc-advocate-4521')
+  self.assertEqual(row['kind'],'Assisted living')
+  self.assertEqual(health_region(row),'Island')
+  with self.assertRaises(ValueError):parse(s,json.dumps([dict(data,url='https://example.org/')]).encode())
+
+ def test_quebec_filters_by_mission_and_keeps_leading_zero(self):
+  data='INSTAL_COD,INSTAL_NOM,INSTAL_N_1,RSS_NOM,ETAB_NOM,DATE_MAJ,CHSLD,MUN_NOM,ADRESSE,CODE_POSTA,LATITUDE,LONGITUDE\n001,Maison,Maison,Est,Institution,2030-01-01,Oui,Québec,A,B,46,-71\n002,Other,,,,,Non,,,,,'
+  rows=parse({'id':'qc-care','kind':'qc_care','page':'https://example.org'},data.encode())
+  self.assertEqual([r['id'] for r in rows],['qc-care-001'])
+  self.assertEqual(health_region(rows[0]),'Est')
+
+ def test_island_excludes_hospitals(self):
+  attrs=dict(Facility_Type='Public Nursing Home',Facility_Name='Home',Community='Town',Street_Address='A',Postal_Code='B',Location_1='(46.2, -63.1)')
+  data={'features':[{'attributes':attrs},{'attributes':dict(Facility_Type='Community Hospital')}]}
+  rows=parse({'id':'pe-care','kind':'pe_care','page':'https://example.org'},json.dumps(data).encode())
+  self.assertEqual([(r['name'],r['longitude']) for r in rows],[('Home',-63.1)])
+
+ def test_new_brunswick_missing_capacity_remains_unknown(self):
+  row=dict(name_nom='Home',municipality_municipalit='Moncton',addresse_adresse='A',region_r_gion='1')
+  rows=parse({'id':'nb-care','kind':'nb_care','page':'https://example.org'},json.dumps([row]).encode())
+  self.assertEqual(rows[0]['details']['Published beds'],'Not reported')
+  self.assertIsNone(rows[0]['latitude'])
 if __name__=='__main__':unittest.main()

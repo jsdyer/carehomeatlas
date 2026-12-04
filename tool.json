@@ -1,7 +1,7 @@
 {
   "id": "carehomeatlas",
   "title": "CareHomeAtlas",
-  "description": "Find personal care homes in Manitoba, explore Ontario and Nova Scotia care homes and inspection reports, and search BC’s dated assisted-living directory.",
+  "description": "Find and compare care homes in BC, Manitoba, Ontario, Québec, New Brunswick, Nova Scotia and PEI. Check dated directories and selected inspection reports.",
   "category": "places",
   "tags": [
     "care homes",
@@ -12,7 +12,12 @@
     "Nova Scotia",
     "British Columbia",
     "Manitoba",
-    "personal care homes"
+    "personal care homes",
+    "New Brunswick",
+    "Québec",
+    "Prince Edward Island",
+    "CHSLD",
+    "nursing homes"
   ],
   "icon": "landmark",
   "url": "/carehomeatlas/",
@@ -21,7 +26,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "Official directories for Manitoba, Ontario, Nova Scotia and BC include source dates, coverage notes and regulator links.",
+    "detail": "Search seven provinces by community and care type. Follow BC facility profiles or browse selected inspection reports in Nova Scotia and Ontario.",
     "cadence": "Daily",
     "probes": [
       {
@@ -35,7 +40,7 @@
           "path": [
             "records"
           ],
-          "unit": "care locations"
+          "unit": "care records"
         }
       },
       {

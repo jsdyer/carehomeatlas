@@ -8,3 +8,8 @@ test('untrusted URLs never become script or credential links',()=>{assert.equal(
 
 test('exact community links exclude similarly named places',()=>{const extra={...rows[1],id:'bc-2',community:'Fort Langley'};assert.equal(filterRows([...rows,extra],{province:'BC',community:'Langley'}).length,1);assert.equal(filterRows([...rows,extra],{query:'Langley'}).length,2)});
 test('postal searches work without the published space',()=>{assert.equal(filterRows([{...rows[0],postal:'H1A 1A1'}],{query:'h1a1a1'}).length,1)});
+test('BC directory editions stay distinct even for the same name and town',()=>{
+ const records=['bc-care','bc-advocate'].map(source_id=>({...rows[1],source_id}));
+ assert.equal(filterRows(records,{province:'BC'}).length,2);
+ assert.deepEqual(filterRows(records,{directory:'bc-advocate'}),[records[1]]);
+});

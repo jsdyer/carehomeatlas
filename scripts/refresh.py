@@ -48,6 +48,30 @@ def base(s,key,name,province,city,kind,address='',postal='',operator='',phone=''
  if not text(key) or not text(name):raise ValueError('Missing source ID or name')
  return dict(id=s['id']+'-'+text(key),name=text(name),province=province,community=text(city) or 'Not reported',kind=text(kind) or 'Not reported',address=text(address),postal=text(postal),operator=text(operator),phone=text(phone),record_url=safe_url(url),programs=programs or [],details={k:text(v) or 'Not reported' for k,v in (details or {}).items()},latitude=number(lat),longitude=number(lon),aliases=text(aliases),source_id=s['id'])
 
+def directory_key(*parts):
+ return hashlib.sha256('|'.join(text(x).casefold() for x in parts).encode()).hexdigest()[:16]
+
+def advocate_index(url):
+ # Read the public directory as displayed. No profile text or ratings are collected.
+ import os
+ from playwright.sync_api import sync_playwright
+ with sync_playwright() as p:
+  browser=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH'))
+  try:
+   page=browser.new_page()
+   page.goto(url,wait_until='domcontentloaded',timeout=90000)
+   entries=page.locator('.quickfacts-search-results a.facility')
+   entries.first.wait_for(timeout=90000)
+   heading=page.locator('.quickfacts-list-heading').inner_text()
+   count=int(re.fullmatch(r'Facilities \(([0-9]+)\)',heading.strip())[1])
+   rows=entries.evaluate_all("""links=>links.map(a=>({
+    name:a.innerText.trim(),city:a.dataset.city,type:a.nextElementSibling.innerText.trim(),
+    url:a.dataset.url,region:a.dataset.hlthAuth,address:a.dataset.streetAddress,phone:a.dataset.phone
+   }))""")
+   if len(rows)!=count:raise ValueError('BC directory count mismatch')
+   return json.dumps(rows,ensure_ascii=False).encode()
+  finally:browser.close()
+
 def parse(s,b):
  kind=s['kind'];out=[]
  if kind=='bc_school':
@@ -65,6 +89,32 @@ def parse(s,b):
    key=hashlib.sha256((r['BUSINESS_NAME']+'|'+r['STREET_ADDRESS']+'|'+r['CITY']).encode()).hexdigest()[:16]
    details={'Source edition':'August 2022 — verify current registration','Health authority':r['HEALTH_AUTHORITY'],'Services':', '.join(services),'Senior public units':r['SENIOR_PUBLIC_UNITS'],'Senior private-pay units':r['SENIOR_PRIVATE_PAY_UNITS'],'Mental-health public units':r['MENTAL_HEALTH_PUBLIC_UNITS'],'Mental-health private-pay units':r['MENTAL_HEALTH_PRIVATE_PAY_UNITS'],'Recovery public units':r['SUPPORTIVE_RECOVERY_PUBLIC_UNITS'],'Recovery private-pay units':r['SUPPORTIVE_RECOVERY_PRIVATE_PAY_UNITS']}
    out.append(base(s,key,r['BUSINESS_NAME'],'BC',r['CITY'],r['TYPE'],r['STREET_ADDRESS'],r['POSTAL_CODE'],r['OPERATOR_NAME'],r['BUSINESS_PHONE'],'https://connect.health.gov.bc.ca/assisted-living',services,details,r['LATITUDE'],r['LONGITUDE']))
+ elif kind=='bc_advocate':
+  for r in json.loads(b):
+   match=re.fullmatch(r'https://www[.]seniorsadvocatebc[.]ca/quickfacts/location/(\d+)/',r['url'])
+   if not match or not r['city']:raise ValueError('Unexpected BC profile URL or missing municipality')
+   care={'AL':'Assisted living','LTC':'Long-term care'}[r['type']]
+   out.append(base(s,match[1],r['name'],'BC',r['city'],care,r.get('address'),phone=r.get('phone'),url=r['url'],details={'Health authority':r['region']}))
+ elif kind=='qc_care':
+  for r in csv_rows(b):
+   if r['CHSLD'] not in ('Oui','Non'):raise ValueError('Unexpected Québec mission flag')
+   if r['CHSLD']!='Oui':continue
+   details={'Health region':r['RSS_NOM'],'Institution in M02':r['ETAB_NOM'],'Facility code':r['INSTAL_COD'],'File date':r['DATE_MAJ']}
+   out.append(base(s,r['INSTAL_COD'],r['INSTAL_NOM'],'QC',r['MUN_NOM'],'Long-term care (CHSLD)',r['ADRESSE'],r['CODE_POSTA'],url=s['page'],details=details,lat=r['LATITUDE'],lon=r['LONGITUDE'],aliases=r['INSTAL_N_1'] if r['INSTAL_N_1']!=r['INSTAL_NOM'] else ''))
+ elif kind=='nb_care':
+  rows=json.loads(b)
+  if len(rows)>=5000:raise ValueError('New Brunswick reached the download limit')
+  for r in rows:
+   city=r['municipality_municipalit'];address=r['addresse_adresse'];name=r['name_nom']
+   coords=(r.get('geo') or {}).get('coordinates') or [None,None]
+   details={'Region':r['region_r_gion'],'Published language':r.get('language_langue'),'Published beds':r.get('number_of_beds_nombre_de_lits')}
+   out.append(base(s,directory_key(name,address,city),name,'NB',city,'Licensed nursing home',address,r.get('postal_code_code_postal'),phone=r.get('telephone_number_no_de_t_l_phone'),url=s['page'],details=details,lat=coords[1],lon=coords[0]))
+ elif kind=='pe_care':
+  for feature in json.loads(b)['features']:
+   r=feature['attributes']
+   if r['Facility_Type']!='Public Nursing Home':continue
+   point=re.fullmatch(r'\((-?[0-9.]+), *(-?[0-9.]+)\)',text(r.get('Location_1')))
+   out.append(base(s,directory_key(r['Facility_Name'],r['Community']),r['Facility_Name'],'PE',r['Community'],r['Facility_Type'],r['Street_Address'],r['Postal_Code'],url=s['page'],lat=point[1] if point else None,lon=point[2] if point else None))
  elif kind=='ns_care':
   for r in json.loads(b):
    out.append(base(s,r.get('facility_id') or hashlib.sha256((r['facility_name']+r['address']).encode()).hexdigest()[:16],r['facility_name'],'NS',r['town'],r['facility_type'],r['address'],r['postal_code'],url=s['page'],details={'Nursing-home beds':r.get('nursing_homes_nh_no_of_beds'),'Nursing-home respite beds':r.get('nursing_homes_nh_no_of_respite_beds'),'Residential-care beds':r.get('residential_care_facilities_rcf_no_of_beds'),'Residential-care respite beds':r.get('rcf_respite_beds'),'Single Entry Access participation':r.get('single_entry_access_sea_participating'),'Zone':r.get('zone')},lat=r.get('y_coordinate'),lon=r.get('x_coordinate')))
@@ -105,9 +155,18 @@ def retrieve(s):
  meta=dict(s);meta.pop('minimum',None)
  if s.get('api'):
   d=json.loads(fetch(s['api'])[0])['result'];r=next(x for x in d['resources'] if x['id']==s['resource_id']);url=r['url'];meta['resource_modified']=r.get('last_modified');meta['licence']=d.get('license_title') or s['licence']
- elif s['kind'] in ('on_care','mb_care'):
+ elif s['kind']=='bc_advocate':
+  page=fetch(s['page'])[0].decode()
+  date=re.search(r'latest update, published on ([A-Za-z]+ [0-9]+, [0-9]{4})',page)
+  if date:
+   meta['resource_modified']=datetime.strptime(date[1],'%B %d, %Y').date().isoformat()
+   meta['edition']+=' · published '+meta['resource_modified']
+  b=advocate_index(s['url'])
+  return parse(s,b),dict(meta,download_url=s['url'],retrieved_at=datetime.now(timezone.utc).isoformat(timespec='seconds'),sha256=hashlib.sha256(b).hexdigest())
+ elif s['kind'] in ('on_care','mb_care','pe_care'):
   where="SERVICE_TYPE IN ('Long-Term Care Home','Licensed Retirement Home')" if s['kind']=='on_care' else '1=1'
   params={'f':'json','where':where,'outFields':'*','returnGeometry':'true','outSR':4326,'orderByFields':'OBJECTID','resultRecordCount':1000}
+  if s['kind']=='pe_care':params={'f':'json','where':where,'outFields':'*','orderByFields':'ObjectId','resultRecordCount':1000}
   features=[];offset=0
   count=json.loads(fetch(s['url']+'/query?'+urlencode({'f':'json','where':params['where'],'returnCountOnly':'true'}))[0])['count']
   while True:
@@ -119,16 +178,25 @@ def retrieve(s):
    offset+=len(batch)
   if len(features)!=count:raise ValueError('ArcGIS completeness count changed or truncated')
   b=json.dumps({'features':features}).encode();meta['download_url']=s['url']+'/query?'+urlencode(dict(params,resultOffset=0));meta['source_modified']=None
-  if s['kind']=='mb_care':
+  if s['kind'] in ('mb_care','pe_care'):
    layer=json.loads(fetch(s['url']+'?f=json')[0])
    edited=layer.get('editingInfo',{}).get('dataLastEditDate')
    if edited:meta['resource_modified']=datetime.fromtimestamp(edited/1000,timezone.utc).isoformat(timespec='seconds')
+  if s['kind']=='pe_care' and meta.get('resource_modified'):meta['edition']+=' · file edited '+meta['resource_modified'][:10]
   return parse(s,b),dict(meta,retrieved_at=datetime.now(timezone.utc).isoformat(timespec='seconds'),sha256=hashlib.sha256(b).hexdigest())
  else:url=s['url']
  b,h=fetch(url);meta['download_url']=url;meta['http_last_modified']=h.get('Last-Modified');meta['retrieved_at']=datetime.now(timezone.utc).isoformat(timespec='seconds');meta['sha256']=hashlib.sha256(b).hexdigest()
  if s.get('metadata_url'):
   d=json.loads(fetch(s['metadata_url'])[0]);meta['resource_modified']=datetime.fromtimestamp(d['rowsUpdatedAt'],timezone.utc).isoformat(timespec='seconds')
- return parse(s,b),meta
+ rows=parse(s,b)
+ if s['kind']=='qc_care':
+  if 'CC-BY 4.0' not in meta['licence']:raise ValueError('Review Québec reuse terms')
+  meta['licence']=s['licence']+' · https://creativecommons.org/licenses/by/4.0/'
+  dates={r['details']['File date'] for r in rows}
+  if len(dates)!=1:raise ValueError('Expected one Québec file date')
+  meta['edition']+=' · '+datetime.strptime(dates.pop(),'%Y-%m-%d').date().isoformat()
+ if s['kind']=='nb_care':meta['edition']+=' · data updated '+meta['resource_modified'][:10]
+ return rows,meta
 
 def validate(records,sources,config,previous=None):
  ids=[r['id'] for r in records]

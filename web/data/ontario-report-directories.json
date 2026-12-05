@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-04T05:57:59+00:00",
+ "checked_at": "2026-12-05T07:26:15+00:00",
  "source": "https://data.ontario.ca/dataset/42df36df-04a0-43a9-8ad4-fac5e0e22244/resource/f8c54e4a-62b6-4efa-9ce6-a0de42a3867b/download/ltc_immunization_data.csv",
  "candidate_codes": 628,
  "checks": {
@@ -3588,6 +3588,278 @@
     "community": "Vaughan",
     "postal": "L0J1C0"
    }
+  },
+  "2972": {
+   "checked": "2026-12-05",
+   "id": "on-care-321789864",
+   "identity": {
+    "name": "Riverside Place",
+    "address": "3181 Meadowbrook Lane",
+    "community": "Windsor",
+    "postal": "N8T0A4"
+   }
+  },
+  "2971": {
+   "checked": "2026-12-05"
+  },
+  "2973": {
+   "checked": "2026-12-05",
+   "id": "on-care-321789977",
+   "identity": {
+    "name": "Fairview Manor",
+    "address": "75 Spring Street",
+    "community": "Almonte",
+    "postal": "K0A1A0"
+   }
+  },
+  "2974": {
+   "checked": "2026-12-05"
+  },
+  "2975": {
+   "checked": "2026-12-05",
+   "id": "on-care-321789882",
+   "identity": {
+    "name": "St. Joseph's Villa, Dundas",
+    "address": "56 Governor's Road",
+    "community": "Dundas",
+    "postal": "L9H5G7"
+   }
+  },
+  "2976": {
+   "checked": "2026-12-05",
+   "id": "on-care-321789881",
+   "identity": {
+    "name": "St. Joseph's Lifecare Centre",
+    "address": "99 Wayne Gretzky Parkway",
+    "community": "Brantford",
+    "postal": "N3S6T6"
+   }
+  },
+  "2977": {
+   "checked": "2026-12-05"
+  },
+  "2979": {
+   "checked": "2026-12-05",
+   "id": "on-care-321789904",
+   "identity": {
+    "name": "The Village of Glendale Crossing",
+    "address": "3030 Singleton Avenue",
+    "community": "London",
+    "postal": "N6L0B6"
+   }
+  },
+  "2980": {
+   "checked": "2026-12-05",
+   "id": "on-care-321789850",
+   "identity": {
+    "name": "peopleCare Oakcrossing London",
+    "address": "1242 Oakcrossing Road",
+    "community": "London",
+    "postal": "N6H0G2"
+   }
+  },
+  "2981": {
+   "checked": "2026-12-05",
+   "id": "on-care-321790187",
+   "identity": {
+    "name": "Mill Creek Care Centre",
+    "address": "286 Hurst Drive",
+    "community": "Barrie",
+    "postal": "L4N0Z3"
+   }
+  },
+  "2982": {
+   "checked": "2026-12-05",
+   "id": "on-care-321789935",
+   "identity": {
+    "name": "Arbour Heights",
+    "address": "564 Tanner Drive",
+    "community": "Kingston",
+    "postal": "K7M0C3"
+   }
+  },
+  "2983": {
+   "checked": "2026-12-05",
+   "id": "on-care-321789709",
+   "identity": {
+    "name": "Albright Gardens Homes, Incorporated",
+    "address": "5050 Hillside Drive",
+    "community": "Beamsville",
+    "postal": "L0R1B2"
+   }
+  },
+  "2985": {
+   "checked": "2026-12-05",
+   "id": "on-care-321790239",
+   "identity": {
+    "name": "Belmont House",
+    "address": "55 Belmont Street",
+    "community": "Toronto",
+    "postal": "M5R1R1"
+   }
+  },
+  "2986": {
+   "checked": "2026-12-05",
+   "id": "on-care-321790144",
+   "identity": {
+    "name": "Bethany Lodge",
+    "address": "23 Second Street",
+    "community": "Markham",
+    "postal": "L3R2C2"
+   }
+  },
+  "2987": {
+   "checked": "2026-12-05"
+  },
+  "2988": {
+   "checked": "2026-12-05",
+   "id": "on-care-321789953",
+   "identity": {
+    "name": "Centre d'Accueil Roger Seguin",
+    "address": "435 Lemay Street",
+    "community": "Clarence Creek",
+    "postal": "K0A1N0"
+   }
+  },
+  "2990": {
+   "checked": "2026-12-05",
+   "id": "on-care-321789847",
+   "identity": {
+    "name": "peopleCare A.R. Goudie Kitchener",
+    "address": "369 Frederick Street",
+    "community": "Kitchener",
+    "postal": "N2H2P1"
+   }
+  },
+  "2991": {
+   "checked": "2026-12-05",
+   "id": "on-care-321789857",
+   "identity": {
+    "name": "R. H. Lawson Eventide Home",
+    "address": "5050 Jepson Street",
+    "community": "Niagara Falls",
+    "postal": "L2E1K5"
+   }
+  },
+  "2992": {
+   "checked": "2026-12-05",
+   "id": "on-care-321789779",
+   "identity": {
+    "name": "Fairview Mennonite Home",
+    "address": "515 Langs Drive",
+    "community": "Cambridge",
+    "postal": "N3H5E4"
+   }
+  },
+  "2993": {
+   "checked": "2026-12-05",
+   "id": "on-care-321790175",
+   "identity": {
+    "name": "IOOF Seniors Home",
+    "address": "10 Brooks Street",
+    "community": "Barrie",
+    "postal": "L4N5L3"
+   }
+  },
+  "2994": {
+   "checked": "2026-12-05",
+   "id": "on-care-321789835",
+   "identity": {
+    "name": "Niagara Ina Grafton Gage Village",
+    "address": "413 Linwell Road",
+    "community": "St Catherines",
+    "postal": "L2M7Y2"
+   }
+  },
+  "2996": {
+   "checked": "2026-12-05",
+   "id": "on-care-321789813",
+   "identity": {
+    "name": "Knollcrest Lodge",
+    "address": "50 William Street",
+    "community": "Milverton",
+    "postal": "N0K1M0"
+   }
+  },
+  "2997": {
+   "checked": "2026-12-05",
+   "id": "on-care-321790178",
+   "identity": {
+    "name": "Kristus Darzs Latvian Home",
+    "address": "11290 Pine Valley Drive",
+    "community": "Woodbridge",
+    "postal": "L4L1A6"
+   }
+  },
+  "3000": {
+   "checked": "2026-12-05",
+   "id": "on-care-321790017",
+   "identity": {
+    "name": "Maxville Manor",
+    "address": "80 Mechanic Street West",
+    "community": "Maxville",
+    "postal": "K0C1T0"
+   }
+  },
+  "3001": {
+   "checked": "2026-12-05",
+   "id": "on-care-321790304",
+   "identity": {
+    "name": "Tony Stacey Centre for Veterans' Care",
+    "address": "59 Lawson Road",
+    "community": "Toronto",
+    "postal": "M1C2J1"
+   }
+  },
+  "3002": {
+   "checked": "2026-12-05",
+   "id": "on-care-321790282",
+   "identity": {
+    "name": "Mon Sheong Home for the Aged",
+    "address": "36 D'Arcy Street",
+    "community": "Toronto",
+    "postal": "M5T1J7"
+   }
+  },
+  "3003": {
+   "checked": "2026-12-05",
+   "id": "on-care-321790284",
+   "identity": {
+    "name": "Nisbet Lodge",
+    "address": "740 Pape Avenue",
+    "community": "Toronto",
+    "postal": "M4K3S7"
+   }
+  },
+  "3004": {
+   "checked": "2026-12-05",
+   "id": "on-care-321789837",
+   "identity": {
+    "name": "Nithview Home",
+    "address": "200 Boullee Street",
+    "community": "New Hamburg",
+    "postal": "N3A2K4"
+   }
+  },
+  "3005": {
+   "checked": "2026-12-05",
+   "id": "on-care-321790031",
+   "identity": {
+    "name": "Providence Manor",
+    "address": "275 Sydenham Street",
+    "community": "Kingston",
+    "postal": "K7K1G7"
+   }
+  },
+  "3006": {
+   "checked": "2026-12-05",
+   "id": "on-care-321790287",
+   "identity": {
+    "name": "Providence Healthcare",
+    "address": "3276 St. Clair Avenue East",
+    "community": "Scarborough",
+    "postal": "M1L1W1"
+   }
   }
  },
  "attempted": {
@@ -4037,7 +4309,37 @@
   "2967": "2026-12-04",
   "2968": "2026-12-04",
   "2969": "2026-12-04",
-  "2970": "2026-12-04"
+  "2970": "2026-12-04",
+  "2971": "2026-12-05",
+  "2972": "2026-12-05",
+  "2973": "2026-12-05",
+  "2974": "2026-12-05",
+  "2975": "2026-12-05",
+  "2976": "2026-12-05",
+  "2977": "2026-12-05",
+  "2979": "2026-12-05",
+  "2980": "2026-12-05",
+  "2981": "2026-12-05",
+  "2982": "2026-12-05",
+  "2983": "2026-12-05",
+  "2985": "2026-12-05",
+  "2986": "2026-12-05",
+  "2987": "2026-12-05",
+  "2988": "2026-12-05",
+  "2990": "2026-12-05",
+  "2991": "2026-12-05",
+  "2992": "2026-12-05",
+  "2993": "2026-12-05",
+  "2994": "2026-12-05",
+  "2996": "2026-12-05",
+  "2997": "2026-12-05",
+  "3000": "2026-12-05",
+  "3001": "2026-12-05",
+  "3002": "2026-12-05",
+  "3003": "2026-12-05",
+  "3004": "2026-12-05",
+  "3005": "2026-12-05",
+  "3006": "2026-12-05"
  },
  "batch_checked": 30,
  "batch_unavailable": 0,

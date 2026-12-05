@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-05T07:26:15+00:00",
+ "checked_at": "2026-12-05T14:22:21+00:00",
  "source": "https://data.ontario.ca/dataset/42df36df-04a0-43a9-8ad4-fac5e0e22244/resource/f8c54e4a-62b6-4efa-9ce6-a0de42a3867b/download/ltc_immunization_data.csv",
  "candidate_codes": 628,
  "checks": {
@@ -3860,6 +3860,271 @@
     "community": "Scarborough",
     "postal": "M1L1W1"
    }
+  },
+  "3009": {
+   "checked": "2026-12-05",
+   "id": "on-care-321789872",
+   "identity": {
+    "name": "Shalom Manor Long Term Care Home",
+    "address": "12 Bartlett Avenue",
+    "community": "Grimsby",
+    "postal": "L3M4N5"
+   }
+  },
+  "3007": {
+   "checked": "2026-12-05"
+  },
+  "3012": {
+   "checked": "2026-12-05",
+   "id": "on-care-321790046",
+   "identity": {
+    "name": "St. Joseph's Continuing Care Centre",
+    "address": "14 York Street",
+    "community": "Cornwall",
+    "postal": "K6J5T2"
+   }
+  },
+  "3011": {
+   "checked": "2026-12-05",
+   "id": "on-care-321789880",
+   "identity": {
+    "name": "St. Joseph's Health Centre, Guelph",
+    "address": "100 Westmount Road",
+    "community": "Guelph",
+    "postal": "N1H5H8"
+   }
+  },
+  "3013": {
+   "checked": "2026-12-05"
+  },
+  "3014": {
+   "checked": "2026-12-05",
+   "id": "on-care-321789869",
+   "identity": {
+    "name": "Saint Luke's Place",
+    "address": "1624 Franklin Boulevard",
+    "community": "Cambridge",
+    "postal": "N3C3P4"
+   }
+  },
+  "3015": {
+   "checked": "2026-12-05",
+   "id": "on-care-321790048",
+   "identity": {
+    "name": "St. Patrick's Home",
+    "address": "2865 Riverside Drive",
+    "community": "Ottawa",
+    "postal": "K1V8N5"
+   }
+  },
+  "3016": {
+   "checked": "2026-12-05",
+   "id": "on-care-321789829",
+   "identity": {
+    "name": "Mennonite Brethren Senior Citizens Home",
+    "address": "1 Tabor Drive",
+    "community": "St Catherines",
+    "postal": "L2N1V9"
+   }
+  },
+  "3017": {
+   "checked": "2026-12-05",
+   "id": "on-care-321790241",
+   "identity": {
+    "name": "Better Living at Thompson House",
+    "address": "1 Overland Drive",
+    "community": "North York",
+    "postal": "M3C2C3"
+   }
+  },
+  "3018": {
+   "checked": "2026-12-05",
+   "id": "on-care-321790221",
+   "identity": {
+    "name": "Union Villa",
+    "address": "4300 Highway 7",
+    "community": "Unionville",
+    "postal": "L3R1L8"
+   }
+  },
+  "3020": {
+   "checked": "2026-12-05",
+   "id": "on-care-321790308",
+   "identity": {
+    "name": "Villa Colombo Homes for the Aged",
+    "address": "40 Playfair Avenue",
+    "community": "Toronto",
+    "postal": "M6B2P9"
+   }
+  },
+  "3021": {
+   "checked": "2026-12-05",
+   "id": "on-care-321790303",
+   "identity": {
+    "name": "The Wexford",
+    "address": "1860 Lawrence Avenue East",
+    "community": "Scarborough",
+    "postal": "M1R5B1"
+   }
+  },
+  "3022": {
+   "checked": "2026-12-05",
+   "id": "on-care-321789783",
+   "identity": {
+    "name": "Foyer Richelieu Welland",
+    "address": "655 Tanguay Avenue",
+    "community": "Welland",
+    "postal": "L3B6A1"
+   }
+  },
+  "3023": {
+   "checked": "2026-12-05",
+   "id": "on-care-321789793",
+   "identity": {
+    "name": "Greenwood Court",
+    "address": "90 Greenwood Drive",
+    "community": "Stratford",
+    "postal": "N5A7W5"
+   }
+  },
+  "3025": {
+   "checked": "2026-12-05",
+   "id": "on-care-321790056",
+   "identity": {
+    "name": "The Perley and Rideau Veterans' Health Centre",
+    "address": "1750 Russell Road",
+    "community": "Ottawa",
+    "postal": "K1G5Z6"
+   }
+  },
+  "3027": {
+   "checked": "2026-12-05",
+   "id": "on-care-321790102",
+   "identity": {
+    "name": "North Centennial Manor",
+    "address": "2 Kimberly Drive",
+    "community": "Kapuskasing",
+    "postal": "P5N1L5"
+   }
+  },
+  "3028": {
+   "checked": "2026-12-05",
+   "id": "on-care-321790109",
+   "identity": {
+    "name": "South Centennial Manor",
+    "address": "240 Fyfe Street",
+    "community": "Iroquois Falls",
+    "postal": "P0K1E0"
+   }
+  },
+  "3029": {
+   "checked": "2026-12-05",
+   "id": "on-care-321790000",
+   "identity": {
+    "name": "Hillel Lodge",
+    "address": "10 Nadolny Sachs Private",
+    "community": "Ottawa",
+    "postal": "K2A4G7"
+   }
+  },
+  "3030": {
+   "checked": "2026-12-05"
+  },
+  "3031": {
+   "checked": "2026-12-05",
+   "id": "on-care-321790272",
+   "identity": {
+    "name": "Isabel and Arthur Meighen Manor",
+    "address": "155 Millwood Road",
+    "community": "Toronto",
+    "postal": "M4S1J6"
+   }
+  },
+  "3033": {
+   "checked": "2026-12-05",
+   "id": "on-care-321790132",
+   "identity": {
+    "name": "Rainycrest",
+    "address": "550 Osborne Street",
+    "community": "Fort Frances",
+    "postal": "P9A3T2"
+   }
+  },
+  "3034": {
+   "checked": "2026-12-05",
+   "id": "on-care-321790271",
+   "identity": {
+    "name": "Ina Grafton Gage Home",
+    "address": "40 Bell Estate Road",
+    "community": "Scarborough",
+    "postal": "M1L0E2"
+   }
+  },
+  "3035": {
+   "checked": "2026-12-05",
+   "id": "on-care-321789816",
+   "identity": {
+    "name": "Leamington Mennonite Home Long Term Care Residence",
+    "address": "35 Pickwick Drive",
+    "community": "Leamington",
+    "postal": "N8H4T5"
+   }
+  },
+  "3036": {
+   "checked": "2026-12-05"
+  },
+  "3037": {
+   "checked": "2026-12-05",
+   "id": "on-care-321789903",
+   "identity": {
+    "name": "The Village of Aspen Lake",
+    "address": "9855 McHugh Street",
+    "community": "Windsor",
+    "postal": "N8P0A6"
+   }
+  },
+  "3038": {
+   "checked": "2026-12-05",
+   "id": "on-care-321790289",
+   "identity": {
+    "name": "Arirang Korean Long Term Care",
+    "address": "17 Maplewood Avenue",
+    "community": "Toronto",
+    "postal": "M6C4B3"
+   }
+  },
+  "3039": {
+   "checked": "2026-12-05",
+   "id": "on-care-321790110",
+   "identity": {
+    "name": "St. Gabriel's Villa of Sudbury",
+    "address": "4690 Municipal Road 15",
+    "community": "Chelmsford",
+    "postal": "P0M1L0"
+   }
+  },
+  "3040": {
+   "checked": "2026-12-05",
+   "id": "on-care-321790138",
+   "identity": {
+    "name": "Wilkes Terrace",
+    "address": "20B Cartier Road",
+    "community": "Terrace Bay",
+    "postal": "P0T2W0"
+   }
+  },
+  "3041": {
+   "checked": "2026-12-05",
+   "id": "on-care-321790074",
+   "identity": {
+    "name": "Algoma Manor Nursing Home",
+    "address": "145 Dawson Street",
+    "community": "Thessalon",
+    "postal": "P0R1L0"
+   }
+  },
+  "3042": {
+   "checked": "2026-12-05"
   }
  },
  "attempted": {
@@ -4339,7 +4604,37 @@
   "3003": "2026-12-05",
   "3004": "2026-12-05",
   "3005": "2026-12-05",
-  "3006": "2026-12-05"
+  "3006": "2026-12-05",
+  "3007": "2026-12-05",
+  "3009": "2026-12-05",
+  "3011": "2026-12-05",
+  "3012": "2026-12-05",
+  "3013": "2026-12-05",
+  "3014": "2026-12-05",
+  "3015": "2026-12-05",
+  "3016": "2026-12-05",
+  "3017": "2026-12-05",
+  "3018": "2026-12-05",
+  "3020": "2026-12-05",
+  "3021": "2026-12-05",
+  "3022": "2026-12-05",
+  "3023": "2026-12-05",
+  "3025": "2026-12-05",
+  "3027": "2026-12-05",
+  "3028": "2026-12-05",
+  "3029": "2026-12-05",
+  "3030": "2026-12-05",
+  "3031": "2026-12-05",
+  "3033": "2026-12-05",
+  "3034": "2026-12-05",
+  "3035": "2026-12-05",
+  "3036": "2026-12-05",
+  "3037": "2026-12-05",
+  "3038": "2026-12-05",
+  "3039": "2026-12-05",
+  "3040": "2026-12-05",
+  "3041": "2026-12-05",
+  "3042": "2026-12-05"
  },
  "batch_checked": 30,
  "batch_unavailable": 0,

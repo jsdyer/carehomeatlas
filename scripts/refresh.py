@@ -1,4 +1,5 @@
 """Retrieve reviewed public sources, validate complete captures, then replace atomically."""
+import provincial
 import csv,io,json,hashlib,re,time,zipfile
 from datetime import datetime,timezone,timedelta
 from pathlib import Path
@@ -7,10 +8,12 @@ from urllib.parse import urlencode,urlsplit
 import xml.etree.ElementTree as ET
 
 ROOT=Path(__file__).resolve().parents[1]
-def fetch(url):
+def fetch(url,payload=None):
+ headers={'User-Agent':'CoolCode directory importer (+https://coolcode.ca/)'}
+ if payload is not None:headers['Content-Type']='application/json'
  for attempt in range(3):
   try:
-   with urlopen(Request(url,headers={'User-Agent':'CoolCode directory importer (+https://coolcode.ca/)'}),timeout=60) as r:
+   with urlopen(Request(url,data=payload,headers=headers),timeout=60) as r:
     b=r.read(150_000_001)
     if len(b)>150_000_000:raise ValueError('Source exceeds reviewed size limit')
     return b,dict(r.headers)
@@ -74,6 +77,9 @@ def advocate_index(url):
 
 def parse(s,b):
  kind=s['kind'];out=[]
+ if kind=='sk_care':return provincial.saskatchewan(s,b,base,directory_key)
+ if kind=='nl_care':return provincial.newfoundland(s,b,base,directory_key)
+ if kind=='ab_care':return provincial.alberta(s,b,base)
  if kind=='bc_school':
   for r in csv_rows(b):
    programs=[label for key,label in [('HAS_CORE_FRENCH','Core French'),('HAS_EARLY_FRENCH_IMMERSION','Early French immersion'),('HAS_LATE_FRENCH_IMMERSION','Late French immersion'),('HAS_PROG_FRANCOPHONE','Francophone program')] if r[key]=='YES']
@@ -185,10 +191,15 @@ def retrieve(s):
   if s['kind']=='pe_care' and meta.get('resource_modified'):meta['edition']+=' · file edited '+meta['resource_modified'][:10]
   return parse(s,b),dict(meta,retrieved_at=datetime.now(timezone.utc).isoformat(timespec='seconds'),sha256=hashlib.sha256(b).hexdigest())
  else:url=s['url']
- b,h=fetch(url);meta['download_url']=url;meta['http_last_modified']=h.get('Last-Modified');meta['retrieved_at']=datetime.now(timezone.utc).isoformat(timespec='seconds');meta['sha256']=hashlib.sha256(b).hexdigest()
+ if s['kind']=='ab_care':
+  b,h=fetch(url,json.dumps(provincial.alberta_request()).encode())
+  url=s['page']
+ else:b,h=fetch(url)
+ meta['download_url']=url;meta['http_last_modified']=h.get('Last-Modified');meta['retrieved_at']=datetime.now(timezone.utc).isoformat(timespec='seconds');meta['sha256']=hashlib.sha256(b).hexdigest()
  if s.get('metadata_url'):
   d=json.loads(fetch(s['metadata_url'])[0]);meta['resource_modified']=datetime.fromtimestamp(d['rowsUpdatedAt'],timezone.utc).isoformat(timespec='seconds')
  rows=parse(s,b)
+ if s['kind']=='nl_care':meta['edition']+=' · '+rows[0]['details']['Directory edition']
  if s['kind']=='qc_care':
   if 'CC-BY 4.0' not in meta['licence']:raise ValueError('Review Québec reuse terms')
   meta['licence']=s['licence']+' · https://creativecommons.org/licenses/by/4.0/'

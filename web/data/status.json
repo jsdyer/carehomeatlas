@@ -1,6 +1,6 @@
 {
   "checked_at": "2026-12-06T18:46:57+00:00",
-  "records": 3034,
+  "records": 3837,
   "sources": [
     {
       "id": "bc-care",
@@ -57,6 +57,27 @@
       "retrieved_at": "2026-12-06T18:47:06+00:00",
       "resource_modified": "2026-01-27",
       "edition": "BC Seniors Advocate directory · published 2026-01-27"
+    },
+    {
+      "id": "ab-care",
+      "records": 599,
+      "retrieved_at": "2026-12-06T19:56:24+00:00",
+      "resource_modified": null,
+      "edition": "Provincial map listings"
+    },
+    {
+      "id": "sk-care",
+      "records": 162,
+      "retrieved_at": "2026-12-06T19:56:28+00:00",
+      "resource_modified": null,
+      "edition": "Provincial inspection index"
+    },
+    {
+      "id": "nl-care",
+      "records": 42,
+      "retrieved_at": "2026-12-06T19:56:32+00:00",
+      "resource_modified": null,
+      "edition": "Provincial PDF · Updated January 2025"
     }
   ]
 }

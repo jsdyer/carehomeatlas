@@ -1,7 +1,7 @@
 {
   "id": "carehomeatlas",
   "title": "CareHomeAtlas",
-  "description": "Compare care homes and selected inspection reports across seven provinces. See which directories include retirement residences, assisted living and nursing homes.",
+  "description": "Search care homes in all ten provinces by community and care type. Compare published services, check directory dates and follow selected inspection reports.",
   "category": "places",
   "tags": [
     "care homes",
@@ -19,7 +19,12 @@
     "CHSLD",
     "nursing homes",
     "independent living",
-    "residential care facilities"
+    "residential care facilities",
+    "Alberta",
+    "Saskatchewan",
+    "Newfoundland and Labrador",
+    "special care homes",
+    "seniors lodges"
   ],
   "icon": "landmark",
   "url": "/carehomeatlas/",
@@ -28,7 +33,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "Search seven provinces by community and care type. Follow BC facility profiles or browse selected inspection reports in Nova Scotia and Ontario.",
+    "detail": "Ten provincial directories and indexes with different coverage, dates and care categories. Follow BC profiles, the Saskatchewan inspection index and selected Nova Scotia and Ontario reports.",
     "cadence": "Daily",
     "probes": [
       {

@@ -61,7 +61,7 @@ def main():
     assert 'Licensed Retirement Home' in page.locator('#results .record').first.inner_text()
     page.select_option('#province','NS')
     assert page.input_value('#kind')==''
-    for province,example in [('QC','Montréal CHSLDs'),('NB','Moncton nursing homes'),('PE','Charlottetown public homes')]:
+    for province,example in [('AB','Edmonton care homes'),('SK','Regina special care homes'),('NL',"St. John's long-term care"),('QC','Montréal CHSLDs'),('NB','Moncton nursing homes'),('PE','Charlottetown public homes')]:
      page.get_by_role('button',name=example).click()
      page.wait_for_selector('#results[aria-busy="false"] .record')
      assert page.input_value('#province')==province

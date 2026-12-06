@@ -1,4 +1,4 @@
-export const fold = value => String(value ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase();
+export const fold = value => String(value ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[.’']/g,'').toLocaleLowerCase();
 export function filterRows(rows, {query='',community='',province='',directory='',region='',kind='',tag='',saved=null}={}) {
   const terms=fold(query).trim().split(/\s+/).filter(Boolean);
   const numeric=/^[\d\s-]+$/.test(query) ? query.replace(/\D/g,'') : '';

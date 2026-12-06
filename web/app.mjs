@@ -9,7 +9,7 @@ async function detail(row){if(!chunks.has(row.chunk))chunks.set(row.chunk,getJSO
 function node(tag,text,cls){const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(cls)el.className=cls;return el}
 function link(text,url){const a=node('a',text);a.href=safeLink(url)||'#';a.rel='noopener noreferrer';return a}
 function values(field){return [...new Set(state.rows.flatMap(r=>Array.isArray(r[field])?r[field]:[r[field]]).filter(Boolean))].sort((a,b)=>a.localeCompare(b))}
-function options(selector,items,label){const select=$(selector);select.replaceChildren(new Option(label,''),...items.map(x=>new Option(selector==='#tag'&&config.tag_labels?.[x]?x+' · '+config.tag_labels[x]:x,x)))}
+function options(selector,items,label){const select=$(selector);select.replaceChildren(new Option(label,''),...items.map(x=>new Option(selector==='#province' ? (config.province_names?.[x]||x) : selector==='#tag'&&config.tag_labels?.[x]?x+' · '+config.tag_labels[x]:x,x)))}
 function communityOptions(selected=''){
  const province=$('#province').value,region=$('#region').value;
  const communities=state.rows.filter(r=>(!$('#directory').value||r.source_id===$('#directory').value)&&(!province||r.province===province)&&(!region||r.region===region)).map(r=>r.community).filter(Boolean);
@@ -27,7 +27,10 @@ function coverageHint(count){
  const province=$('#province').value,query=$('#query').value;
  const box=$('#care-scope');
  box.replaceChildren();
- if(province==='NS'){
+ if(['AB','SK','NL'].includes(province)){
+  const s=state.sources.find(item=>item.id===province.toLowerCase()+'-care');
+  if(s)box.append(node('p',s.edition+'. '+s.note));
+ }else if(province==='NS'){
   const p=node('p','Nova Scotia lists nursing homes, residential care facilities and sites offering both. Independent retirement apartments may be missing. ');
   p.append(link('See the Halifax example',new URL('care-types/#halifax',base).href));
   box.append(p);
@@ -68,7 +71,7 @@ function card(r){
   article.append(phone);
  }
  const facts=node('dl');for(const [k,v] of Object.entries(r.details)){facts.append(node('dt',k),node('dd',v))}article.append(facts);
- const links=node('div',undefined,'links');links.append(link(r.source_id==='bc-advocate'?'Open this home’s provincial profile':'Official lookup',r.record_url||s.page));if(r.inspection_path)links.append(link('Inspection reports for this home',new URL(r.inspection_path,base).href));else if(r.inspection_directory)links.append(link('Official inspection directory for this home',r.inspection_directory));if(r.latitude!==null&&r.longitude!==null)links.append(link('View published location on OpenStreetMap','https://www.openstreetmap.org/?mlat='+r.latitude+'&mlon='+r.longitude+'#map=16/'+r.latitude+'/'+r.longitude));article.append(links);
+ const links=node('div',undefined,'links');links.append(link(r.source_id==='bc-advocate'?'Open this home’s provincial profile':({'sk-care':'Search the provincial inspection index','nl-care':'Open the provincial directory PDF','ab-care':'Search Alberta’s navigator by name'})[r.source_id]||'Official lookup',r.record_url||s.page));if(r.inspection_path)links.append(link('Inspection reports for this home',new URL(r.inspection_path,base).href));else if(r.inspection_directory)links.append(link('Official inspection directory for this home',r.inspection_directory));if(r.latitude!==null&&r.longitude!==null)links.append(link('View published location on OpenStreetMap','https://www.openstreetmap.org/?mlat='+r.latitude+'&mlon='+r.longitude+'#map=16/'+r.latitude+'/'+r.longitude));article.append(links);
  article.append(node('p',s.edition+' · Retrieved '+s.retrieved_at.slice(0,10),'source-date'));
  if(r.source_id==='bc-care')article.append(node('p','Historical 2022 directory — verify current registration.','warning'));
  const foot=node('div',undefined,'links');foot.append(link('Source',s.page));const save=node('button',state.saved.has(r.id)?'Remove from shortlist':'Add to shortlist');save.type='button';save.setAttribute('aria-pressed',String(state.saved.has(r.id)));save.onclick=()=>{if(state.saved.has(r.id))state.saved.delete(r.id);else if(state.saved.size<config.max_shortlist)state.saved.add(r.id);else{$('#message').textContent='Compare up to '+config.max_shortlist+' records. Remove one to add another.';return}try{localStorage.setItem(key,JSON.stringify([...state.saved]))}catch{$('#message').textContent='Browser storage is unavailable. Your shortlist will last for this tab.'}render()};foot.append(save);article.append(foot);return article;

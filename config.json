@@ -56,9 +56,44 @@
       "PE",
       "",
       "Charlottetown"
+    ],
+    [
+      "Edmonton care homes",
+      "",
+      "AB",
+      "",
+      "Edmonton"
+    ],
+    [
+      "Calgary care homes",
+      "",
+      "AB",
+      "",
+      "Calgary"
+    ],
+    [
+      "Regina special care homes",
+      "",
+      "SK",
+      "",
+      "Regina"
+    ],
+    [
+      "Saskatoon special care homes",
+      "",
+      "SK",
+      "",
+      "Saskatoon"
+    ],
+    [
+      "St. John's long-term care",
+      "",
+      "NL",
+      "",
+      "St. John's"
     ]
   ],
-  "caution": "A home can appear in more than one directory or care type. Use the directory filter to separate the BC Seniors Advocate listings from the historical 2022 registry. PEI includes public nursing homes only. Confirm services and availability with the home. Bed counts describe capacity.",
+  "caution": "A home can appear in more than one directory or care type. Use the directory filter to separate the BC Seniors Advocate listings from the historical 2022 registry. PEI includes public nursing homes only. Confirm services and availability with the home. Bed counts describe capacity. Alberta includes selected continuing care and lodge listings, Saskatchewan covers the special care home inspection index and Newfoundland and Labrador uses a dated provincial PDF.",
   "questions": [
     "What level of care is offered, and who determines eligibility?",
     "What are the current fees, wait-list process and services included?",
@@ -156,6 +191,39 @@
       "edition": "BC Seniors Advocate directory",
       "note": "Open a home’s profile for reporting periods and facility details. This directory covers publicly subsidized care. A home may appear under both types. The separate 2022 registry file also includes private residences.",
       "minimum": 350
+    },
+    {
+      "id": "ab-care",
+      "kind": "ab_care",
+      "title": "Alberta Assisted Living Navigation Portal",
+      "page": "https://alnavigator.alberta.ca/",
+      "url": "https://alacapacity.api.alberta.ca/graphql",
+      "edition": "Provincial map listings",
+      "note": "Includes map entries reporting a positive Type A, B, B secure, C or seniors lodge bed count. Supportive living alone does not qualify. Search the portal by home name. Counts can overlap and do not indicate vacancies.",
+      "minimum": 500,
+      "licence": "Factual index of provincial listings. The publisher retains rights in source pages and reports."
+    },
+    {
+      "id": "sk-care",
+      "kind": "sk_care",
+      "title": "Saskatchewan Ministry of Health special care home inspection index",
+      "page": "https://www.saskatchewan.ca/government/government-structure/ministries/health/other-reports/special-care-home-inspections",
+      "url": "https://www.saskatchewan.ca/government/government-structure/ministries/health/other-reports/special-care-home-inspections",
+      "edition": "Provincial inspection index",
+      "note": "The Ministry of Health lists special care homes here. Search the index by name for posted report links. Some downloads may be unavailable. A missing link tells you nothing about inspection history or care quality. Personal care homes are a separate category.",
+      "minimum": 135,
+      "licence": "Factual index of provincial listings. The publisher retains rights in source pages and reports."
+    },
+    {
+      "id": "nl-care",
+      "kind": "nl_care",
+      "title": "Newfoundland and Labrador long-term care facilities",
+      "page": "https://www.gov.nl.ca/seniors/seniors-health-care/long-term-care-services/",
+      "url": "https://www.gov.nl.ca/seniors/files/Long-Term-Care-Facilities-Listings.pdf",
+      "edition": "Provincial PDF",
+      "note": "Includes health centres and grouped residences as listed. Check the PDF edition date and confirm contact information with the province. A single listing can describe several residences.",
+      "minimum": 35,
+      "licence": "Factual index of provincial listings. The publisher retains rights in source pages and reports."
     }
   ],
   "page_size": 24,
@@ -196,6 +264,22 @@
     {
       "title": "BC Office of the Seniors Advocate · Long-term care and assisted living directory",
       "url": "https://www.seniorsadvocatebc.ca/quickfacts/location/"
+    },
+    {
+      "title": "Alberta Assisted Living Navigation Portal",
+      "url": "https://alnavigator.alberta.ca/"
+    },
+    {
+      "title": "Saskatchewan Ministry of Health special care home inspection index",
+      "url": "https://www.saskatchewan.ca/government/government-structure/ministries/health/other-reports/special-care-home-inspections"
+    },
+    {
+      "title": "Newfoundland and Labrador long-term care facilities",
+      "url": "https://www.gov.nl.ca/seniors/seniors-health-care/long-term-care-services/"
+    },
+    {
+      "title": "Alberta continuing care types explained",
+      "url": "https://www.assistedlivingalberta.ca/page14274.aspx"
     }
   ],
   "guide_places": [
@@ -274,6 +358,46 @@
     [
       "PE",
       "Summerside"
+    ],
+    [
+      "AB",
+      "Edmonton"
+    ],
+    [
+      "AB",
+      "Calgary"
+    ],
+    [
+      "SK",
+      "Regina"
+    ],
+    [
+      "SK",
+      "Saskatoon"
+    ],
+    [
+      "NL",
+      "St. John's"
+    ],
+    [
+      "NL",
+      "Corner Brook"
+    ],
+    [
+      "NL",
+      "Labrador City"
+    ],
+    [
+      "AB",
+      "Red Deer"
+    ],
+    [
+      "AB",
+      "Lethbridge"
+    ],
+    [
+      "SK",
+      "Moose Jaw"
     ]
   ],
   "ontario_report_homes": {
@@ -313,5 +437,17 @@
       "label": "Adapted from the Québec MSSS M02 facilities file under Creative Commons Attribution 4.0.",
       "url": "https://creativecommons.org/licenses/by/4.0/"
     }
+  },
+  "province_names": {
+    "AB": "Alberta",
+    "BC": "British Columbia",
+    "MB": "Manitoba",
+    "NB": "New Brunswick",
+    "NL": "Newfoundland and Labrador",
+    "NS": "Nova Scotia",
+    "ON": "Ontario",
+    "PE": "Prince Edward Island",
+    "QC": "Québec",
+    "SK": "Saskatchewan"
   }
 }

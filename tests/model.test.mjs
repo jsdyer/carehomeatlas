@@ -13,3 +13,7 @@ test('BC directory editions stay distinct even for the same name and town',()=>{
  assert.equal(filterRows(records,{province:'BC'}).length,2);
  assert.deepEqual(filterRows(records,{directory:'bc-advocate'}),[records[1]]);
 });
+test('St Johns finds the published punctuation in St. John’s',()=>{
+  const home={...rows[0],province:'NL',community:'St. John’s'};
+  assert.deepEqual(filterRows([home],{query:'St Johns'}),[home]);
+});

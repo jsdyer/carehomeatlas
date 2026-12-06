@@ -31,7 +31,7 @@ def write_csv(path,rows,sources):
   w.writerow(["'"+v if re.match(r'^\s*[=+@-]',v) else v for v in vals])
  path.write_text('\ufeff'+out.getvalue())
 def health_region(record):
- key={'MB':'Regional health authority','BC':'Health authority','NS':'Zone','QC':'Health region','NB':'Region'}.get(record['province'])
+ key={'NL':'Zone','MB':'Regional health authority','BC':'Health authority','NS':'Zone','QC':'Health region','NB':'Region'}.get(record['province'])
  value=record['details'].get(key)
  return value if value and value!='Not reported' else ''
 
@@ -55,7 +55,7 @@ def build(root=ROOT):
  main=(out/'index.html').read_text();main=main.replace('<!-- summary -->',summary).replace('<!-- caution -->',h(config['caution'])).replace('<!-- sources -->',sources_html(sources,config.get('source_credits',{}))).replace('<!-- official-links -->',links).replace('<!-- related -->',related).replace('<!-- questions -->',''.join('<li>'+h(q)+'</li>' for q in config['questions'])).replace('<!-- app-config -->','<script id="app-config" type="application/json">'+js(config|{'id':tool['id']})+'</script>')
  # Publish source-backed regions, configured communities and one guide per province.
  places=config.get('guide_places',[[preset[2],preset[1]] for preset in config['presets'] if preset[1]]);guides=[]
- names={'BC':'British Columbia','MB':'Manitoba','ON':'Ontario','QC':'Québec','NB':'New Brunswick','PE':'Prince Edward Island','NS':'Nova Scotia'}
+ names=config['province_names']
  for p in sorted(provinces):guides.append((p.lower(),names.get(p,p),[r for r in records if r['province']==p],{'province':p,'query':''}))
  manitoba_regions={}
  for record in records:
@@ -82,6 +82,9 @@ def build(root=ROOT):
   if params['province']=='QC':title='Long-term care facilities (CHSLDs) in '+label
   if params['province']=='NB':title='Licensed nursing homes in '+label
   if params['province']=='PE':title='Public nursing homes in '+label
+  if params['province']=='AB':title='Continuing care homes and seniors lodges in '+label
+  if params['province']=='SK':title='Special care homes in '+label
+  if params['province']=='NL':title='Long-term care listings in '+label
   region_nav=''
   if params['province']=='MB':
    title='Personal care homes in '+label

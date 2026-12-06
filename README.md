@@ -1,10 +1,11 @@
 # CareHomeAtlas
 
-Search care directories across seven provinces and compare homes by community, care type and published services.
+Search care directories across all ten provinces and compare homes by community, care type and published services.
 
 Live: https://coolcode.ca/carehomeatlas/
 
 <!-- coolcode:guide -->
+Try Edmonton for Alberta continuing care and seniors lodge listings, Regina for Saskatchewan special care homes, or St. John’s for Newfoundland and Labrador’s dated directory. Check the province-specific coverage note beside the filters. The Saskatchewan index identifies posted report links, whose availability can change.
 Open the care types guide to see why a Halifax retirement residence such as The Berkeley can fall outside the Nova Scotia directory. Choose a province and care category to see the matching records. Start with Halifax or choose a province to browse its communities. Changing location clears the suggested city and keeps text you typed yourself. Add up to six records to compare. Reopening the shortlist uses the homes saved in that browser. Exported CSVs retain source links, editions and retrieval times. Assisted living, retirement residences and long-term care provide different services. Published beds or units are capacity, not vacancies. These directories do not measure care quality or establish eligibility. In BC, use the directory filter to open newer Seniors Advocate profiles or browse the separate historical 2022 registry. Counts include separate records for overlapping homes. Try Montréal for Québec facilities with a CHSLD long-term care mission, Moncton for licensed nursing homes or Charlottetown for public nursing homes. PEI excludes private homes.
 Use the Manitoba region filter to include every published community within a health authority, including Winnipeg neighbourhoods. Compare reported beds, language and licence status, and consult Manitoba Health for standards reviews.
 Browse individual provincial inspection reports linked to a verified facility record. Nova Scotia report months, publication dates, and Ontario report dates are identified separately.
@@ -15,6 +16,12 @@ Browse individual provincial inspection reports linked to a verified facility re
 Search freely within the imported records by name, community, postal code or record number. Postal codes work with or without a space. Select a linked phone number to call a home. Filter care types and services; accents are optional. Examples are editable. Compare up to six entries, export the complete filtered selection, print, or copy a search URL. Shortlist identifiers remain in namespaced browser storage; the URL contains filters but not the shortlist. Source links open official websites. There are no accounts, paid rankings or ads.
 
 ## Sources and meanings
+
+- **Alberta** — [Assisted Living Navigation Portal](https://alnavigator.alberta.ca/). The public map query covers the province. This index keeps entries with positive Type A, B, B secure, C or seniors lodge capacity. The source also includes other supportive living arrangements. These alone do not qualify for this selection. A site can offer more than one category. Search the provincial portal by home name and consult [Assisted Living Alberta](https://www.assistedlivingalberta.ca/page14274.aspx) for care definitions. Vacancy counts are excluded.
+- **Saskatchewan** — [Ministry of Health special care home inspection index](https://www.saskatchewan.ca/government/government-structure/ministries/health/other-reports/special-care-home-inspections). Name, community, address and whether the index lists a report link. Download availability varies. Search the provincial index by name. Personal care homes have a separate register.
+- **Newfoundland and Labrador** — [Provincial long-term care listings](https://www.gov.nl.ca/seniors/seniors-health-care/long-term-care-services/). The edition printed in the PDF is shown with each listing. Some health centres offer multiple services and a listing can group several residences. A fresh download can still describe an older directory.
+
+These three additions index factual fields and link to the public directories. Their publishers retain rights to the source material. No report text, photographs or facility descriptions are reproduced.
 
 - **BC Office of the Seniors Advocate** — [Directory and reporting periods](https://www.seniorsadvocatebc.ca/long-term-care-directory/). The factual index links to each provincial profile. It covers publicly subsidized long-term care and assisted living. Profile text and indicators stay on the publisher’s site. The office retains its rights. The separate 2022 registry includes private residences. The same home can occur under multiple care types or in both sources.
 - **Québec** — © Gouvernement du Québec, Ministère de la Santé et des Services sociaux. [M02 installations](https://www.donneesquebec.ca/recherche/dataset/fichiers-cartographiques-m02-des-installations-et-etablissements), adapted under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). CoolCode selects the CHSLD mission, reformats fields and groups results by municipality and health region. A facility can have multiple missions. Names remain in French.
@@ -29,7 +36,7 @@ The source files are normalized with their provenance. Original raw binaries are
 
 ## Refresh and publish
 
-Use Python 3.12+ and Node 24+. The offline build needs no additional packages. Refreshing the BC public directory and Ontario inspection links uses Playwright and Chromium.
+Use Python 3.12+ and Node 24+. The offline build needs no additional packages. Refreshing the BC public directory and Ontario inspection links uses Playwright and Chromium. The Newfoundland and Labrador import uses pypdf to read the provincial PDF. Both are in the refresh requirements.
 
 ```sh
 python3 -m pip install -r tests/browser-requirements.txt
@@ -53,6 +60,8 @@ The [care types guide](https://coolcode.ca/carehomeatlas/care-types/) builds cou
 ## Expand or customize
 
 Edit `config.json`: `presets` accepts `[label, query, province, optional health region, optional exact community]`; `guide_places` accepts `[province, exact source community]`. For example add `["BC", "Kelowna"]` for an imported BC directory. Extra guide places need only an offline rebuild; unknown places generate no empty pages. `page_size`, `chunk_size` and `max_shortlist` control the interface and data downloads. Filters and counts come from the capture, not the example list.
+
+The Alberta importer uses the public map’s bounding-box query in scripts/provincial.py, selecting factual fields only. The Saskatchewan importer checks its count against the page and flags ambiguous addresses for review. The Newfoundland and Labrador importer requires a dated edition, a zone and a readable location for each listing. A changed source layout must pass validation before replacing saved data.
 
 To add a province, review its licence and schema, add a source entry (`id`, `kind`, URL or CKAN API/resource ID, title, licence, edition, note, minimum), implement that `kind` in `scripts/refresh.py`, and add parser fixtures. Run the refresh command above and review the resulting coverage before pushing. When changing a source resource, update its edition and notes. A deliberate large registry change requires reviewing `minimum_retained_fraction` rather than bypassing failed validation.
 

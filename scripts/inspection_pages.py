@@ -53,7 +53,7 @@ def publish(out, tool, homes, snapshot, directories, records):
         folder.mkdir(parents=True, exist_ok=True)
         html = (f'<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
                 f'<title>{h(title)} · CareHomeAtlas</title><meta name="description" content="{h(description,quote=True)}">'
-                f'<link rel="stylesheet" href="{prefix}style.css"></head><body data-tool-id="carehomeatlas"><header>'
+                f'<link rel="icon" type="image/svg+xml" href="{prefix}favicon.svg"><link rel="stylesheet" href="{prefix}style.css"><script defer src="/assets/tool-finder.js" referrerpolicy="no-referrer"></script></head><body data-tool-id="carehomeatlas"><header>'
                 f'<a href="{prefix}">CareHomeAtlas</a><a href="https://coolcode.ca/">CoolCode</a></header><main>'
                 f'<h1>{h(title)}</h1><p>{h(description)}</p>{body}{related}</main></body></html>')
         (folder/'index.html').write_text(add_search_metadata(html,dict(tool,title=title,description=description,url=route)))

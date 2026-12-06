@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-05T14:22:21+00:00",
+ "checked_at": "2026-12-06T07:21:16+00:00",
  "source": "https://data.ontario.ca/dataset/42df36df-04a0-43a9-8ad4-fac5e0e22244/resource/f8c54e4a-62b6-4efa-9ce6-a0de42a3867b/download/ltc_immunization_data.csv",
  "candidate_codes": 628,
  "checks": {
@@ -4125,6 +4125,236 @@
   },
   "3042": {
    "checked": "2026-12-05"
+  },
+  "3043": {
+   "checked": "2026-12-06",
+   "id": "on-care-321790085",
+   "identity": {
+    "name": "Extendicare Maple View of Sault Ste. Marie",
+    "address": "650 Northern Avenue",
+    "community": "Sault Ste. Marie",
+    "postal": "P6B6G3"
+   }
+  },
+  "3044": {
+   "checked": "2026-12-06",
+   "id": "on-care-321790086",
+   "identity": {
+    "name": "Extendicare Timmins",
+    "address": "62 St-Jean Avenue",
+    "community": "Timmins",
+    "postal": "P4R0A6"
+   }
+  },
+  "3045": {
+   "checked": "2026-12-06",
+   "id": "on-care-321789800",
+   "identity": {
+    "name": "Henley Place",
+    "address": "1961 Cedarhollow Boulevard",
+    "community": "London",
+    "postal": "N5X0K2"
+   }
+  },
+  "3046": {
+   "checked": "2026-12-06",
+   "id": "on-care-321789901",
+   "identity": {
+    "name": "The Village at St. Clair",
+    "address": "1800 Talbot Road",
+    "community": "Windsor",
+    "postal": "N9H0E3"
+   }
+  },
+  "3047": {
+   "checked": "2026-12-06",
+   "id": "on-care-321789765",
+   "identity": {
+    "name": "Earls Court Village",
+    "address": "1390 Highbury Avenue North",
+    "community": "London",
+    "postal": "N5Y0B6"
+   }
+  },
+  "3048": {
+   "checked": "2026-12-06",
+   "id": "on-care-321789902",
+   "identity": {
+    "name": "The Village at University Gates",
+    "address": "250 Laurelwood Drive",
+    "community": "Waterloo",
+    "postal": "N2J0E2"
+   }
+  },
+  "3049": {
+   "checked": "2026-12-06",
+   "id": "on-care-321789867",
+   "identity": {
+    "name": "Royal Rose Place",
+    "address": "635 Prince Charles Drive North",
+    "community": "Welland",
+    "postal": "L3C0C7"
+   }
+  },
+  "3050": {
+   "checked": "2026-12-06"
+  },
+  "3052": {
+   "checked": "2026-12-06"
+  },
+  "3051": {
+   "checked": "2026-12-06",
+   "id": "on-care-321789885",
+   "identity": {
+    "name": "Strathcona Long Term Care",
+    "address": "720 Princess Street",
+    "community": "Mount Forest",
+    "postal": "N0G2L3"
+   }
+  },
+  "3053": {
+   "checked": "2026-12-06",
+   "id": "on-care-321789988",
+   "identity": {
+    "name": "Glen Hill Terrace",
+    "address": "80 Glen Hill Drive",
+    "community": "Whitby",
+    "postal": "L1N7A3"
+   }
+  },
+  "3054": {
+   "checked": "2026-12-06",
+   "id": "on-care-321789769",
+   "identity": {
+    "name": "Elmwood Place",
+    "address": "3400 Morgan Avenue",
+    "community": "London",
+    "postal": "N6L0G7"
+   }
+  },
+  "3055": {
+   "checked": "2026-12-06"
+  },
+  "3083": {
+   "checked": "2026-12-06",
+   "id": "on-care-321790319",
+   "identity": {
+    "name": "Runnymede Long-Term Care Home",
+    "address": "621 Runnymede Road",
+    "community": "Toronto",
+    "postal": "M6S3A3"
+   }
+  },
+  "7069": {
+   "checked": "2026-12-06",
+   "id": "on-care-321790116",
+   "identity": {
+    "name": "The West Nipissing General Hospital",
+    "address": "725 chemin Coursol Road",
+    "community": "Sturgeon Falls",
+    "postal": "P2B2Y6"
+   }
+  },
+  "7073": {
+   "checked": "2026-12-06"
+  },
+  "7086": {
+   "checked": "2026-12-06"
+  },
+  "7089": {
+   "checked": "2026-12-06",
+   "id": "on-care-321790011",
+   "identity": {
+    "name": "Lennox and Addington County General Hospital",
+    "address": "8 Richmond Park Drive",
+    "community": "Napanee",
+    "postal": "K7R2Z4"
+   }
+  },
+  "7093": {
+   "checked": "2026-12-06"
+  },
+  "C530": {
+   "checked": "2026-12-06"
+  },
+  "M502": {
+   "checked": "2026-12-06",
+   "id": "on-care-321790076",
+   "identity": {
+    "name": "Au Chateau",
+    "address": "100 Michaud Street",
+    "community": "Sturgeon Falls",
+    "postal": "P2B2Z4"
+   }
+  },
+  "C596": {
+   "checked": "2026-12-06"
+  },
+  "M503": {
+   "checked": "2026-12-06",
+   "id": "on-care-321790077",
+   "identity": {
+    "name": "Belvedere Heights",
+    "address": "21 Belvedere Avenue",
+    "community": "Parry Sound",
+    "postal": "P2A2A2"
+   }
+  },
+  "M504": {
+   "checked": "2026-12-06",
+   "id": "on-care-321790240",
+   "identity": {
+    "name": "Bendale Acres",
+    "address": "2920 Lawrence Avenue East",
+    "community": "Scarborough",
+    "postal": "M1P2T8"
+   }
+  },
+  "M506": {
+   "checked": "2026-12-06",
+   "id": "on-care-321789939",
+   "identity": {
+    "name": "Bonnechere Manor",
+    "address": "470 Albert Street",
+    "community": "Renfrew",
+    "postal": "K7V4L5"
+   }
+  },
+  "M507": {
+   "checked": "2026-12-06"
+  },
+  "M508": {
+   "checked": "2026-12-06"
+  },
+  "M509": {
+   "checked": "2026-12-06",
+   "id": "on-care-321790078",
+   "identity": {
+    "name": "Cassellholme",
+    "address": "400 Olive Street",
+    "community": "North Bay",
+    "postal": "P1B6J4"
+   }
+  },
+  "M510": {
+   "checked": "2026-12-06",
+   "id": "on-care-321790243",
+   "identity": {
+    "name": "Castleview Wychwood Towers",
+    "address": "351 Christie Street",
+    "community": "Toronto",
+    "postal": "M6G3C3"
+   }
+  },
+  "M511": {
+   "checked": "2026-12-06",
+   "id": "on-care-321789952",
+   "identity": {
+    "name": "Centre d'Accueil Champlain",
+    "address": "275 Perrier Street",
+    "community": "Vanier",
+    "postal": "K1L5C6"
+   }
   }
  },
  "attempted": {
@@ -4634,7 +4864,37 @@
   "3039": "2026-12-05",
   "3040": "2026-12-05",
   "3041": "2026-12-05",
-  "3042": "2026-12-05"
+  "3042": "2026-12-05",
+  "3043": "2026-12-06",
+  "3044": "2026-12-06",
+  "3045": "2026-12-06",
+  "3046": "2026-12-06",
+  "3047": "2026-12-06",
+  "3048": "2026-12-06",
+  "3049": "2026-12-06",
+  "3050": "2026-12-06",
+  "3051": "2026-12-06",
+  "3052": "2026-12-06",
+  "3053": "2026-12-06",
+  "3054": "2026-12-06",
+  "3055": "2026-12-06",
+  "3083": "2026-12-06",
+  "7069": "2026-12-06",
+  "7073": "2026-12-06",
+  "7086": "2026-12-06",
+  "7089": "2026-12-06",
+  "7093": "2026-12-06",
+  "C530": "2026-12-06",
+  "C596": "2026-12-06",
+  "M502": "2026-12-06",
+  "M503": "2026-12-06",
+  "M504": "2026-12-06",
+  "M506": "2026-12-06",
+  "M507": "2026-12-06",
+  "M508": "2026-12-06",
+  "M509": "2026-12-06",
+  "M510": "2026-12-06",
+  "M511": "2026-12-06"
  },
  "batch_checked": 30,
  "batch_unavailable": 0,

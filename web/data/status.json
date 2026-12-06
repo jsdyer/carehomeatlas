@@ -1,60 +1,60 @@
 {
-  "checked_at": "2026-12-05T18:51:03+00:00",
+  "checked_at": "2026-12-06T12:27:50+00:00",
   "records": 3034,
   "sources": [
     {
       "id": "bc-care",
       "records": 351,
-      "retrieved_at": "2026-12-05T18:51:03+00:00",
+      "retrieved_at": "2026-12-06T12:27:50+00:00",
       "resource_modified": "2022-08-05T22:17:59.755321",
       "edition": "August 2022 CSV — historical"
     },
     {
       "id": "ns-care",
       "records": 146,
-      "retrieved_at": "2026-12-05T18:51:03+00:00",
-      "resource_modified": "2026-12-05T12:19:51+00:00",
+      "retrieved_at": "2026-12-06T12:27:53+00:00",
+      "resource_modified": "2026-12-06T12:02:10+00:00",
       "edition": "Publisher-maintained directory"
     },
     {
       "id": "on-care",
       "records": 1390,
-      "retrieved_at": "2026-12-05T18:51:05+00:00",
+      "retrieved_at": "2026-12-06T12:27:55+00:00",
       "resource_modified": null,
       "edition": "Planning directory; individual source effective dates retained"
     },
     {
       "id": "mb-care",
       "records": 124,
-      "retrieved_at": "2026-12-05T18:51:06+00:00",
+      "retrieved_at": "2026-12-06T12:27:56+00:00",
       "resource_modified": "2026-08-25T18:11:29+00:00",
       "edition": "Provincial personal care home directory"
     },
     {
       "id": "qc-care",
       "records": 502,
-      "retrieved_at": "2026-12-05T18:51:07+00:00",
+      "retrieved_at": "2026-12-06T12:27:57+00:00",
       "resource_modified": "2026-10-28T18:23:11.943094",
       "edition": "M02 facilities · 2026-10-26"
     },
     {
       "id": "nb-care",
       "records": 77,
-      "retrieved_at": "2026-12-05T18:51:07+00:00",
+      "retrieved_at": "2026-12-06T12:27:58+00:00",
       "resource_modified": "2026-01-23T19:48:18+00:00",
       "edition": "Licensed nursing home directory · data updated 2026-01-23"
     },
     {
       "id": "pe-care",
       "records": 10,
-      "retrieved_at": "2026-12-05T18:51:08+00:00",
+      "retrieved_at": "2026-12-06T12:27:58+00:00",
       "resource_modified": "2024-03-20T13:22:23+00:00",
       "edition": "Health PEI facility locations · file edited 2024-03-20"
     },
     {
       "id": "bc-advocate",
       "records": 434,
-      "retrieved_at": "2026-12-05T18:51:14+00:00",
+      "retrieved_at": "2026-12-06T12:28:02+00:00",
       "resource_modified": "2026-01-27",
       "edition": "BC Seniors Advocate directory · published 2026-01-27"
     }

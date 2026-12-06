@@ -10,3 +10,11 @@ select{appearance:none;padding-right:2.3rem;background-image:url("data:image/svg
 #care-scope p{margin:.4rem 0}
 #care-scope .hint{padding:.6rem .8rem;border-left:3px solid var(--accent);background:var(--pale)}
 #result-count{scroll-margin-top:1rem}
+
+.report-years{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
+.report-years a{display:inline-block;padding:.45rem .7rem;border:1px solid currentColor;border-radius:.35rem}
+.report-list ul{list-style:none;padding:0}
+.report-list li{background:white;padding:1rem;margin:.6rem 0;border-left:4px solid #24685e;overflow-wrap:anywhere}
+.report-list li a{font-weight:650}
+.report-list li p{margin:.4rem 0 0}
+.report-list section:target{outline:2px solid #24685e;outline-offset:4px}

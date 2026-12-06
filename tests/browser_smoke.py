@@ -79,7 +79,18 @@ def main():
     with page.expect_download():page.locator('#export').click()
     page.locator('#query').fill('<img src=x onerror=alert(1)>');assert page.locator('#results img').count()==0
     page.locator('#presets button').first.click();page.wait_for_selector('#results[aria-busy="false"]');page.screenshot(path=str(shots/'desktop.png'),full_page=True)
-    page.set_viewport_size({'width':390,'height':844});page.locator('#comparison').evaluate('(e)=>e.hidden=true');assert page.evaluate('document.documentElement.scrollWidth<=innerWidth');page.screenshot(path=str(shots/'mobile.png'),full_page=True);assert not errors,errors;browser.close()
+    page.set_viewport_size({'width':390,'height':844});page.locator('#comparison').evaluate('(e)=>e.hidden=true');assert page.evaluate('document.documentElement.scrollWidth<=innerWidth');page.screenshot(path=str(shots/'mobile.png'),full_page=True)
+    page.set_viewport_size({'width':320,'height':800})
+    page.goto(f'http://127.0.0.1:{server.server_port}/{name}/inspections/ns-care-hpsc/')
+    paired = all(page.locator(f'.report-list a[href$="hillside-pines-home-special-care-society-october-2022{end}.pdf"]').count() for end in ('','_0'))
+    assert ('same PDF' in page.locator('main').inner_text()) == paired
+    page.locator('.report-years a').last.click()
+    assert page.locator('.report-list section:target').count()==1
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    page.get_by_role('link',name='View this care home in the directory').click()
+    page.wait_for_selector('#results[aria-busy="false"] .record')
+    assert 'Hillside Pines' in page.locator('#results').inner_text()
+    assert not errors,errors;browser.close()
    print('Passed browser search, shortlist, comparison, CSV, safe rendering and mobile checks')
   finally:server.shutdown()
 if __name__=='__main__':main()

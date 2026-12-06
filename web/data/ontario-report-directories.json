@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-06T07:21:16+00:00",
+ "checked_at": "2026-12-06T14:25:29+00:00",
  "source": "https://data.ontario.ca/dataset/42df36df-04a0-43a9-8ad4-fac5e0e22244/resource/f8c54e4a-62b6-4efa-9ce6-a0de42a3867b/download/ltc_immunization_data.csv",
  "candidate_codes": 628,
  "checks": {
@@ -4355,6 +4355,208 @@
     "community": "Vanier",
     "postal": "K1L5C6"
    }
+  },
+  "M514": {
+   "checked": "2026-12-06",
+   "id": "on-care-321789758",
+   "identity": {
+    "name": "Dearness Home for Senior Citizens",
+    "address": "710 Southdale Road East",
+    "community": "London",
+    "postal": "N6E1R8"
+   }
+  },
+  "M512": {
+   "checked": "2026-12-06",
+   "id": "on-care-321790251",
+   "identity": {
+    "name": "Cummer Lodge",
+    "address": "205 Cummer Avenue",
+    "community": "North York",
+    "postal": "M2M2E8"
+   }
+  },
+  "M515": {
+   "checked": "2026-12-06",
+   "id": "on-care-321789899",
+   "identity": {
+    "name": "The Meadows of Dorchester",
+    "address": "6623 Kalar Road",
+    "community": "Niagara Falls",
+    "postal": "L2H2T3"
+   }
+  },
+  "M516": {
+   "checked": "2026-12-06",
+   "id": "on-care-321790160",
+   "identity": {
+    "name": "Dufferin Oaks",
+    "address": "151 Centre Street",
+    "community": "Shelburne",
+    "postal": "L9V3R7"
+   }
+  },
+  "M517": {
+   "checked": "2026-12-06"
+  },
+  "M518": {
+   "checked": "2026-12-06"
+  },
+  "M520": {
+   "checked": "2026-12-06",
+   "id": "on-care-321789974",
+   "identity": {
+    "name": "Fairhaven",
+    "address": "881 Dutton Road",
+    "community": "Peterborough",
+    "postal": "K9H7S4"
+   }
+  },
+  "M521": {
+   "checked": "2026-12-06"
+  },
+  "M522": {
+   "checked": "2026-12-06"
+  },
+  "M524": {
+   "checked": "2026-12-06",
+   "id": "on-care-321790264",
+   "identity": {
+    "name": "Fudger House",
+    "address": "439 Sherbourne Street",
+    "community": "Toronto",
+    "postal": "M4X1K6"
+   }
+  },
+  "M526": {
+   "checked": "2026-12-06"
+  },
+  "M527": {
+   "checked": "2026-12-06",
+   "id": "on-care-321790169",
+   "identity": {
+    "name": "Georgian Manor Home for the Aged",
+    "address": "101 Thompsons Road",
+    "community": "Penetanguishene",
+    "postal": "L9M0V3"
+   }
+  },
+  "M528": {
+   "checked": "2026-12-06"
+  },
+  "M529": {
+   "checked": "2026-12-06",
+   "id": "on-care-321789989",
+   "identity": {
+    "name": "Glen-Stor-Dun Lodge",
+    "address": "1900 Montreal Road",
+    "community": "Cornwall",
+    "postal": "K6H7L1"
+   }
+  },
+  "M530": {
+   "checked": "2026-12-06",
+   "id": "on-care-321790093",
+   "identity": {
+    "name": "Golden Manor",
+    "address": "481 Melrose Boulevard",
+    "community": "Timmins",
+    "postal": "P4N5H3"
+   }
+  },
+  "M531": {
+   "checked": "2026-12-06"
+  },
+  "M532": {
+   "checked": "2026-12-06",
+   "id": "on-care-321789792",
+   "identity": {
+    "name": "Grandview Lodge / Dunnville",
+    "address": "657 Lock Street West",
+    "community": "Dunnville",
+    "postal": "N1A1V9"
+   }
+  },
+  "M534": {
+   "checked": "2026-12-06",
+   "id": "on-care-321790235",
+   "identity": {
+    "name": "York Region Newmarket Health Centre",
+    "address": "194 Eagle Street",
+    "community": "Newmarket",
+    "postal": "L3Y1J6"
+   }
+  },
+  "M536": {
+   "checked": "2026-12-06",
+   "id": "on-care-321790140",
+   "identity": {
+    "name": "Allendale",
+    "address": "185 Ontario Street South",
+    "community": "Milton",
+    "postal": "L9T2M4"
+   }
+  },
+  "M537": {
+   "checked": "2026-12-06"
+  },
+  "M538": {
+   "checked": "2026-12-06"
+  },
+  "M539": {
+   "checked": "2026-12-06"
+  },
+  "M541": {
+   "checked": "2026-12-06"
+  },
+  "M544": {
+   "checked": "2026-12-06",
+   "id": "on-care-321789810",
+   "identity": {
+    "name": "John Noble Home",
+    "address": "97 Mount Pleasant Street",
+    "community": "Brantford",
+    "postal": "N3T1T5"
+   }
+  },
+  "M545": {
+   "checked": "2026-12-06",
+   "id": "on-care-321790275",
+   "identity": {
+    "name": "Kipling Acres",
+    "address": "2233 Kipling Avenue",
+    "community": "Etobicoke",
+    "postal": "M9W4L3"
+   }
+  },
+  "M546": {
+   "checked": "2026-12-06"
+  },
+  "M547": {
+   "checked": "2026-12-06"
+  },
+  "M548": {
+   "checked": "2026-12-06"
+  },
+  "M549": {
+   "checked": "2026-12-06",
+   "id": "on-care-321789817",
+   "identity": {
+    "name": "Lee Manor Home",
+    "address": "875 Sixth Street East",
+    "community": "Owen Sound",
+    "postal": "N4K5W5"
+   }
+  },
+  "M551": {
+   "checked": "2026-12-06",
+   "id": "on-care-321789818",
+   "identity": {
+    "name": "Linhaven",
+    "address": "403 Ontario Street",
+    "community": "St Catherines",
+    "postal": "L2N1L5"
+   }
   }
  },
  "attempted": {
@@ -4894,7 +5096,37 @@
   "M508": "2026-12-06",
   "M509": "2026-12-06",
   "M510": "2026-12-06",
-  "M511": "2026-12-06"
+  "M511": "2026-12-06",
+  "M512": "2026-12-06",
+  "M514": "2026-12-06",
+  "M515": "2026-12-06",
+  "M516": "2026-12-06",
+  "M517": "2026-12-06",
+  "M518": "2026-12-06",
+  "M520": "2026-12-06",
+  "M521": "2026-12-06",
+  "M522": "2026-12-06",
+  "M524": "2026-12-06",
+  "M526": "2026-12-06",
+  "M527": "2026-12-06",
+  "M528": "2026-12-06",
+  "M529": "2026-12-06",
+  "M530": "2026-12-06",
+  "M531": "2026-12-06",
+  "M532": "2026-12-06",
+  "M534": "2026-12-06",
+  "M536": "2026-12-06",
+  "M537": "2026-12-06",
+  "M538": "2026-12-06",
+  "M539": "2026-12-06",
+  "M541": "2026-12-06",
+  "M544": "2026-12-06",
+  "M545": "2026-12-06",
+  "M546": "2026-12-06",
+  "M547": "2026-12-06",
+  "M548": "2026-12-06",
+  "M549": "2026-12-06",
+  "M551": "2026-12-06"
  },
  "batch_checked": 30,
  "batch_unavailable": 0,

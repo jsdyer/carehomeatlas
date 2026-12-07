@@ -35,7 +35,7 @@ jobs:
         with:
           ref: ${{ github.event_name == 'workflow_run' && 'refs/heads/main' || '' }}
           persist-credentials: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - uses: actions/setup-node@v6

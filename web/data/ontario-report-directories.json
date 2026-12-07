@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-06T14:25:29+00:00",
+ "checked_at": "2026-12-07T07:27:08+00:00",
  "source": "https://data.ontario.ca/dataset/42df36df-04a0-43a9-8ad4-fac5e0e22244/resource/f8c54e4a-62b6-4efa-9ce6-a0de42a3867b/download/ltc_immunization_data.csv",
  "candidate_codes": 628,
  "checks": {
@@ -4557,6 +4557,236 @@
     "community": "St Catherines",
     "postal": "L2N1L5"
    }
+  },
+  "M552": {
+   "checked": "2026-12-07",
+   "id": "on-care-321789819",
+   "identity": {
+    "name": "Macassa  Lodge",
+    "address": "701 Upper Sherman Avenue",
+    "community": "Hamilton",
+    "postal": "L8V3M7"
+   }
+  },
+  "M553": {
+   "checked": "2026-12-07"
+  },
+  "M556": {
+   "checked": "2026-12-07"
+  },
+  "M554": {
+   "checked": "2026-12-07"
+  },
+  "M559": {
+   "checked": "2026-12-07"
+  },
+  "M562": {
+   "checked": "2026-12-07",
+   "id": "on-care-321790197",
+   "identity": {
+    "name": "Peel Manor",
+    "address": "525 Main Street North",
+    "community": "Brampton",
+    "postal": "L6X1N9"
+   }
+  },
+  "M563": {
+   "checked": "2026-12-07",
+   "id": "on-care-321790128",
+   "identity": {
+    "name": "Pinecrest (Kenora)",
+    "address": "1220 Valley Drive",
+    "community": "Kenora",
+    "postal": "P9N2W7"
+   }
+  },
+  "M564": {
+   "checked": "2026-12-07",
+   "id": "on-care-321790213",
+   "identity": {
+    "name": "The Pines",
+    "address": "98 Pine Street",
+    "community": "Bracebridge",
+    "postal": "P1L1N5"
+   }
+  },
+  "M566": {
+   "checked": "2026-12-07",
+   "id": "on-care-321790106",
+   "identity": {
+    "name": "Pioneer Manor",
+    "address": "960 Notre Dame Avenue",
+    "community": "Sudbury",
+    "postal": "P3A2T4"
+   }
+  },
+  "M567": {
+   "checked": "2026-12-07"
+  },
+  "M569": {
+   "checked": "2026-12-07",
+   "id": "on-care-321790036",
+   "identity": {
+    "name": "Rideaucrest Home",
+    "address": "175 Rideau Street",
+    "community": "Kingston",
+    "postal": "K7K3H6"
+   }
+  },
+  "M570": {
+   "checked": "2026-12-07"
+  },
+  "M571": {
+   "checked": "2026-12-07",
+   "id": "on-care-321790291",
+   "identity": {
+    "name": "Seven Oaks",
+    "address": "9 Neilson Road",
+    "community": "Scarborough",
+    "postal": "M1E5E1"
+   }
+  },
+  "M572": {
+   "checked": "2026-12-07",
+   "id": "on-care-321790203",
+   "identity": {
+    "name": "Sheridan Villa",
+    "address": "2460 Truscott Drive",
+    "community": "Mississauga",
+    "postal": "L5J3Z8"
+   }
+  },
+  "M573": {
+   "checked": "2026-12-07"
+  },
+  "M575": {
+   "checked": "2026-12-07",
+   "id": "on-care-321789877",
+   "identity": {
+    "name": "Spruce Lodge Home for the Aged",
+    "address": "643 West Gore Street",
+    "community": "Stratford",
+    "postal": "N5A1L4"
+   }
+  },
+  "M578": {
+   "checked": "2026-12-07",
+   "id": "on-care-321789891",
+   "identity": {
+    "name": "Sunnyside Home",
+    "address": "247 Franklin Street North",
+    "community": "Kitchener",
+    "postal": "N2A1Y5"
+   }
+  },
+  "M576": {
+   "checked": "2026-12-07"
+  },
+  "M579": {
+   "checked": "2026-12-07",
+   "id": "on-care-321789890",
+   "identity": {
+    "name": "Sun Parlor Home for Senior Citizens",
+    "address": "175 Talbot Street East",
+    "community": "Leamington",
+    "postal": "N8H1L9"
+   }
+  },
+  "M581": {
+   "checked": "2026-12-07",
+   "id": "on-care-321790211",
+   "identity": {
+    "name": "Sunset Manor Home for Senior Citizens",
+    "address": "49 Raglan Street",
+    "community": "Collingwood",
+    "postal": "L9Y4X1"
+   }
+  },
+  "M583": {
+   "checked": "2026-12-07",
+   "id": "on-care-321789893",
+   "identity": {
+    "name": "Terrace Lodge",
+    "address": "475 Talbot Street East, 49462 Talbot Line",
+    "community": "Aylmer",
+    "postal": "N5H3A5"
+   }
+  },
+  "M585": {
+   "checked": "2026-12-07",
+   "id": "on-care-321790218",
+   "identity": {
+    "name": "Trillium Manor Home for the Aged",
+    "address": "12 Grace Avenue",
+    "community": "Orillia",
+    "postal": "L3V2K2"
+   }
+  },
+  "M586": {
+   "checked": "2026-12-07",
+   "id": "on-care-321790305",
+   "identity": {
+    "name": "True Davidson Acres",
+    "address": "200 Dawes Road",
+    "community": "Toronto",
+    "postal": "M4C5M8"
+   }
+  },
+  "M587": {
+   "checked": "2026-12-07"
+  },
+  "M589": {
+   "checked": "2026-12-07",
+   "id": "on-care-321790065",
+   "identity": {
+    "name": "Victoria Manor Home for the Aged",
+    "address": "220 Angeline Street South",
+    "community": "Lindsay",
+    "postal": "K9V4R2"
+   }
+  },
+  "M592": {
+   "checked": "2026-12-07",
+   "id": "on-care-321789926",
+   "identity": {
+    "name": "Wentworth Lodge",
+    "address": "41 South Street West",
+    "community": "Dundas",
+    "postal": "L9H4C4"
+   }
+  },
+  "M595": {
+   "checked": "2026-12-07"
+  },
+  "M596": {
+   "checked": "2026-12-07",
+   "id": "on-care-321790242",
+   "identity": {
+    "name": "Carefree Lodge",
+    "address": "306 Finch Avenue East",
+    "community": "North York",
+    "postal": "M2N4S5"
+   }
+  },
+  "M599": {
+   "checked": "2026-12-07",
+   "id": "on-care-321790129",
+   "identity": {
+    "name": "Pioneer Ridge",
+    "address": "750 Tungsten Street",
+    "community": "Thunder Bay",
+    "postal": "P7A5C2"
+   }
+  },
+  "M601": {
+   "checked": "2026-12-07",
+   "id": "on-care-321789805",
+   "identity": {
+    "name": "Huronlea Home for the Aged",
+    "address": "820 Turnberry Street South",
+    "community": "Brussels",
+    "postal": "N0G1H0"
+   }
   }
  },
  "attempted": {
@@ -5126,7 +5356,37 @@
   "M547": "2026-12-06",
   "M548": "2026-12-06",
   "M549": "2026-12-06",
-  "M551": "2026-12-06"
+  "M551": "2026-12-06",
+  "M552": "2026-12-07",
+  "M553": "2026-12-07",
+  "M554": "2026-12-07",
+  "M556": "2026-12-07",
+  "M559": "2026-12-07",
+  "M562": "2026-12-07",
+  "M563": "2026-12-07",
+  "M564": "2026-12-07",
+  "M566": "2026-12-07",
+  "M567": "2026-12-07",
+  "M569": "2026-12-07",
+  "M570": "2026-12-07",
+  "M571": "2026-12-07",
+  "M572": "2026-12-07",
+  "M573": "2026-12-07",
+  "M575": "2026-12-07",
+  "M576": "2026-12-07",
+  "M578": "2026-12-07",
+  "M579": "2026-12-07",
+  "M581": "2026-12-07",
+  "M583": "2026-12-07",
+  "M585": "2026-12-07",
+  "M586": "2026-12-07",
+  "M587": "2026-12-07",
+  "M589": "2026-12-07",
+  "M592": "2026-12-07",
+  "M595": "2026-12-07",
+  "M596": "2026-12-07",
+  "M599": "2026-12-07",
+  "M601": "2026-12-07"
  },
  "batch_checked": 30,
  "batch_unavailable": 0,

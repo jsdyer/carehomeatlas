@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-07T07:27:08+00:00",
+ "checked_at": "2026-12-07T17:01:41+00:00",
  "source": "https://data.ontario.ca/dataset/42df36df-04a0-43a9-8ad4-fac5e0e22244/resource/f8c54e4a-62b6-4efa-9ce6-a0de42a3867b/download/ltc_immunization_data.csv",
  "candidate_codes": 628,
  "checks": {
@@ -4787,6 +4787,257 @@
     "community": "Brussels",
     "postal": "N0G1H0"
    }
+  },
+  "M604": {
+   "checked": "2026-12-07",
+   "id": "on-care-321789762",
+   "identity": {
+    "name": "Douglas H. Rapelje Lodge",
+    "address": "277 Plymouth Road",
+    "community": "Welland",
+    "postal": "L3B6E3"
+   }
+  },
+  "M603": {
+   "checked": "2026-12-07",
+   "id": "on-care-321789722",
+   "identity": {
+    "name": "Bobier Villa",
+    "address": "1 Bobier Lane",
+    "community": "Dutton",
+    "postal": "N0L1J0"
+   }
+  },
+  "M605": {
+   "checked": "2026-12-07",
+   "id": "on-care-321790234",
+   "identity": {
+    "name": "York Region Maple Health Centre",
+    "address": "10424 Keele Street",
+    "community": "Maple",
+    "postal": "L6A2L1"
+   }
+  },
+  "M606": {
+   "checked": "2026-12-07",
+   "id": "on-care-321789794",
+   "identity": {
+    "name": "Grey Gables Home for the Aged",
+    "address": "206 Toronto Street South",
+    "community": "Markdale",
+    "postal": "N0C1H0"
+   }
+  },
+  "M607": {
+   "checked": "2026-12-07"
+  },
+  "M608": {
+   "checked": "2026-12-07"
+  },
+  "M609": {
+   "checked": "2026-12-07",
+   "id": "on-care-321790025",
+   "identity": {
+    "name": "Peter D. Clark Centre",
+    "address": "9 Meridian Place",
+    "community": "Ottawa",
+    "postal": "K2G6P8"
+   }
+  },
+  "M610": {
+   "checked": "2026-12-07",
+   "id": "on-care-321789839",
+   "identity": {
+    "name": "Northland Pointe",
+    "address": "2 Fielden Avenue",
+    "community": "Port Colborne",
+    "postal": "L3K6G4"
+   }
+  },
+  "M611": {
+   "checked": "2026-12-07",
+   "id": "on-care-321789759",
+   "identity": {
+    "name": "Deer Park Villa",
+    "address": "150 Central Avenue",
+    "community": "Grimsby",
+    "postal": "L3M4Z3"
+   }
+  },
+  "M612": {
+   "checked": "2026-12-07",
+   "id": "on-care-321790310",
+   "identity": {
+    "name": "Wesburn Manor",
+    "address": "400 The West Mall",
+    "community": "Etobicoke",
+    "postal": "M9C5S1"
+   }
+  },
+  "M614": {
+   "checked": "2026-12-07",
+   "id": "on-care-321789931",
+   "identity": {
+    "name": "Woodingford Lodge - Ingersoll",
+    "address": "325 Thames Street South",
+    "community": "Ingersoll",
+    "postal": "N5C2T8"
+   }
+  },
+  "M613": {
+   "checked": "2026-12-07",
+   "id": "on-care-321789824",
+   "identity": {
+    "name": "Marshall Gowland Manor",
+    "address": "749 Devine Street",
+    "community": "Sarnia",
+    "postal": "N7T1X3"
+   }
+  },
+  "M615": {
+   "checked": "2026-12-07",
+   "id": "on-care-321789932",
+   "identity": {
+    "name": "Woodingford Lodge - Tillsonburg",
+    "address": "52 Venison Street West",
+    "community": "Tillsonburg",
+    "postal": "N4G1V1"
+   }
+  },
+  "M616": {
+   "checked": "2026-12-07"
+  },
+  "M617": {
+   "checked": "2026-12-07",
+   "id": "on-care-321789911",
+   "identity": {
+    "name": "The Woodlands of Sunset",
+    "address": "920 Pelham Street",
+    "community": "Welland",
+    "postal": "L3C1Y5"
+   }
+  },
+  "M618": {
+   "checked": "2026-12-07",
+   "id": "on-care-321790183",
+   "identity": {
+    "name": "Malton Village Long Term Care Centre",
+    "address": "7075 Rexwood Road",
+    "community": "Mississauga",
+    "postal": "L4T4M1"
+   }
+  },
+  "M619": {
+   "checked": "2026-12-07"
+  },
+  "M620": {
+   "checked": "2026-12-07",
+   "id": "on-care-321790198",
+   "identity": {
+    "name": "Post Inn Village",
+    "address": "203 Georgian Drive",
+    "community": "Oakville",
+    "postal": "L6H7H9"
+   }
+  },
+  "M621": {
+   "checked": "2026-12-07",
+   "id": "on-care-321790018",
+   "identity": {
+    "name": "Miramichi Lodge",
+    "address": "725 Pembroke Street West",
+    "community": "Pembroke",
+    "postal": "K8A8S6"
+   }
+  },
+  "M622": {
+   "checked": "2026-12-07",
+   "id": "on-care-321789985",
+   "identity": {
+    "name": "Garry J. Armstrong Home",
+    "address": "200 Island Lodge Road",
+    "community": "Ottawa",
+    "postal": "K1N5M2"
+   }
+  },
+  "M623": {
+   "checked": "2026-12-07",
+   "id": "on-care-321789756",
+   "identity": {
+    "name": "Creek Way Village",
+    "address": "5200 Corporate Drive",
+    "community": "Burlington",
+    "postal": "L7L7G7"
+   }
+  },
+  "M624": {
+   "checked": "2026-12-07"
+  },
+  "M626": {
+   "checked": "2026-12-07",
+   "id": "on-care-321789865",
+   "identity": {
+    "name": "Riverview Gardens",
+    "address": "519 King Street West",
+    "community": "Chatham",
+    "postal": "N7M1G8"
+   }
+  },
+  "M625": {
+   "checked": "2026-12-07",
+   "id": "on-care-321790054",
+   "identity": {
+    "name": "The John M. Parrott Centre",
+    "address": "309 Bridge Street West",
+    "community": "Napanee",
+    "postal": "K7R2G4"
+   }
+  },
+  "M628": {
+   "checked": "2026-12-07",
+   "id": "on-care-321789919",
+   "identity": {
+    "name": "Valleyview Home",
+    "address": "350 Burwell Road",
+    "community": "St Thomas",
+    "postal": "N5P0A3"
+   }
+  },
+  "M627": {
+   "checked": "2026-12-07"
+  },
+  "M630": {
+   "checked": "2026-12-07"
+  },
+  "M629": {
+   "checked": "2026-12-07",
+   "id": "on-care-321789925",
+   "identity": {
+    "name": "Wellington Terrace Long-Term Care Home",
+    "address": "474 Charles Allan Way",
+    "community": "Fergus",
+    "postal": "N1M0A1"
+   }
+  },
+  "M631": {
+   "checked": "2026-12-07",
+   "id": "on-care-321789804",
+   "identity": {
+    "name": "Huron Lodge Long Term Care Home",
+    "address": "1881 Cabana Road West",
+    "community": "Windsor",
+    "postal": "N9G1C7"
+   }
+  },
+  "M632": {
+   "checked": "2026-12-07",
+   "id": "on-care-321789933",
+   "identity": {
+    "name": "Woodingford Lodge - Woodstock",
+    "address": "300 Juliana Drive",
+    "community": "Woodstock",
+    "postal": "N4V0A1"
+   }
   }
  },
  "attempted": {
@@ -5386,7 +5637,37 @@
   "M595": "2026-12-07",
   "M596": "2026-12-07",
   "M599": "2026-12-07",
-  "M601": "2026-12-07"
+  "M601": "2026-12-07",
+  "M603": "2026-12-07",
+  "M604": "2026-12-07",
+  "M605": "2026-12-07",
+  "M606": "2026-12-07",
+  "M607": "2026-12-07",
+  "M608": "2026-12-07",
+  "M609": "2026-12-07",
+  "M610": "2026-12-07",
+  "M611": "2026-12-07",
+  "M612": "2026-12-07",
+  "M613": "2026-12-07",
+  "M614": "2026-12-07",
+  "M615": "2026-12-07",
+  "M616": "2026-12-07",
+  "M617": "2026-12-07",
+  "M618": "2026-12-07",
+  "M619": "2026-12-07",
+  "M620": "2026-12-07",
+  "M621": "2026-12-07",
+  "M622": "2026-12-07",
+  "M623": "2026-12-07",
+  "M624": "2026-12-07",
+  "M625": "2026-12-07",
+  "M626": "2026-12-07",
+  "M627": "2026-12-07",
+  "M628": "2026-12-07",
+  "M629": "2026-12-07",
+  "M630": "2026-12-07",
+  "M631": "2026-12-07",
+  "M632": "2026-12-07"
  },
  "batch_checked": 30,
  "batch_unavailable": 0,

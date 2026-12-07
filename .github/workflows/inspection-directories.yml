@@ -30,7 +30,7 @@ jobs:
         run: python scripts/ontario_directories.py
       - name: Build and validate directory pages
         run: python -m unittest discover -s tests
-      - name: Save verified links for the next Pages build
+      - name: Save verified links for Pages
         run: |
           git add web/data/ontario-report-directories.json
           if ! git diff --cached --quiet; then

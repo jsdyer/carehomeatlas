@@ -1,10 +1,10 @@
 {
- "checked_at": "2026-12-07T17:01:41+00:00",
+ "checked_at": "2026-12-08T07:22:31+00:00",
  "source": "https://data.ontario.ca/dataset/42df36df-04a0-43a9-8ad4-fac5e0e22244/resource/f8c54e4a-62b6-4efa-9ce6-a0de42a3867b/download/ltc_immunization_data.csv",
  "candidate_codes": 628,
  "checks": {
   "0891": {
-   "checked": "2026-11-30",
+   "checked": "2026-12-08",
    "id": "on-care-321789994",
    "identity": {
     "name": "Hallowell House",
@@ -14,7 +14,7 @@
    }
   },
   "0893": {
-   "checked": "2026-11-30",
+   "checked": "2026-12-08",
    "id": "on-care-321790006",
    "identity": {
     "name": "Kentwood Park",
@@ -24,7 +24,7 @@
    }
   },
   "0901": {
-   "checked": "2026-11-30",
+   "checked": "2026-12-08",
    "id": "on-care-321790177",
    "identity": {
     "name": "King Nursing Home",
@@ -34,17 +34,10 @@
    }
   },
   "0907": {
-   "checked": "2026-11-30",
-   "id": "on-care-321789753",
-   "identity": {
-    "name": "Country Terrace",
-    "address": "10072 Oxbow Drive",
-    "community": "Komoka",
-    "postal": "N0L1R0"
-   }
+   "checked": "2026-12-08"
   },
   "0920": {
-   "checked": "2026-11-30",
+   "checked": "2026-12-08",
    "id": "on-care-321790101",
    "identity": {
     "name": "Nipissing Manor Nursing Care Center",
@@ -54,7 +47,7 @@
    }
   },
   "0922": {
-   "checked": "2026-11-30",
+   "checked": "2026-12-08",
    "id": "on-care-321790247",
    "identity": {
     "name": "Cheltenham Community",
@@ -64,27 +57,13 @@
    }
   },
   "0934": {
-   "checked": "2026-11-30",
-   "id": "on-care-321789982",
-   "identity": {
-    "name": "Friendly Manor Nursing Home",
-    "address": "9756 County Road 2",
-    "community": "Deseronto",
-    "postal": "K0K1X0"
-   }
+   "checked": "2026-12-08"
   },
   "0943": {
-   "checked": "2026-11-30",
-   "id": "on-care-321790041",
-   "identity": {
-    "name": "Sarsfield Colonial Home",
-    "address": "2861 Colonial Road",
-    "community": "Sarsfield",
-    "postal": "K0A3E0"
-   }
+   "checked": "2026-12-08"
   },
   "0956": {
-   "checked": "2026-11-30",
+   "checked": "2026-12-08",
    "id": "on-care-321790238",
    "identity": {
     "name": "Glen Rouge Community",
@@ -94,27 +73,13 @@
    }
   },
   "0958": {
-   "checked": "2026-11-30",
-   "id": "on-care-321789950",
-   "identity": {
-    "name": "Case Manor Community",
-    "address": "28 Boyd Street",
-    "community": "Bobcaygeon",
-    "postal": "K0M1A0"
-   }
+   "checked": "2026-12-08"
   },
   "0962": {
-   "checked": "2026-11-30",
-   "id": "on-care-321790024",
-   "identity": {
-    "name": "Perth Community Care Centre",
-    "address": "101 Christie Lake Road",
-    "community": "Perth",
-    "postal": "K7H3C6"
-   }
+   "checked": "2026-12-08"
   },
   "0963": {
-   "checked": "2026-11-30",
+   "checked": "2026-12-08",
    "id": "on-care-321790219",
    "identity": {
     "name": "Tullamore Community",
@@ -124,7 +89,7 @@
    }
   },
   "0995": {
-   "checked": "2026-11-30",
+   "checked": "2026-12-08",
    "id": "on-care-321789895",
    "identity": {
     "name": "The Fordwich Village Nursing Home",
@@ -134,27 +99,13 @@
    }
   },
   "0997": {
-   "checked": "2026-11-30",
-   "id": "on-care-321790069",
-   "identity": {
-    "name": "West Lake Terrace",
-    "address": "1673 County Road 12",
-    "community": "Picton",
-    "postal": "K0K2T0"
-   }
+   "checked": "2026-12-08"
   },
   "1021": {
-   "checked": "2026-11-30",
-   "id": "on-care-321790199",
-   "identity": {
-    "name": "River Glen Haven Nursing Home",
-    "address": "160 High Street",
-    "community": "Sutton West",
-    "postal": "L0E1R0"
-   }
+   "checked": "2026-12-08"
   },
   "1023": {
-   "checked": "2026-11-30",
+   "checked": "2026-12-08",
    "id": "on-care-321789924",
    "identity": {
     "name": "Wellington Park Care Centre",
@@ -164,27 +115,13 @@
    }
   },
   "1030": {
-   "checked": "2026-11-30",
-   "id": "on-care-321789830",
-   "identity": {
-    "name": "Middlesex Terrace",
-    "address": "2094 Gideon Drive",
-    "community": "Delaware",
-    "postal": "N0L1E0"
-   }
+   "checked": "2026-12-08"
   },
   "1033": {
-   "checked": "2026-11-30",
-   "id": "on-care-321789790",
-   "identity": {
-    "name": "Golden Years Nursing Home",
-    "address": "704 Eagle Street North",
-    "community": "Cambridge",
-    "postal": "N3H4T3"
-   }
+   "checked": "2026-12-08"
   },
   "1041": {
-   "checked": "2026-11-30",
+   "checked": "2026-12-08",
    "id": "on-care-321790254",
    "identity": {
     "name": "Downsview Long Term Care Centre",
@@ -194,7 +131,7 @@
    }
   },
   "1049": {
-   "checked": "2026-11-30",
+   "checked": "2026-12-08",
    "id": "on-care-321789821",
    "identity": {
     "name": "Maple Manor Nursing Home",
@@ -204,14 +141,7 @@
    }
   },
   "1056": {
-   "checked": "2026-11-30",
-   "id": "on-care-321789763",
-   "identity": {
-    "name": "Dover Cliffs",
-    "address": "501 St. George Street",
-    "community": "Port Dover",
-    "postal": "N0A1N0"
-   }
+   "checked": "2026-12-08"
   },
   "1078": {
    "checked": "2026-11-30",
@@ -5038,38 +4968,72 @@
     "community": "Woodstock",
     "postal": "N4V0A1"
    }
+  },
+  "M633": {
+   "checked": "2026-12-08",
+   "id": "on-care-321789894",
+   "identity": {
+    "name": "The Elliott Long Term Care Residence",
+    "address": "170 Metcalfe Street",
+    "community": "Guelph",
+    "postal": "N1E4Y3"
+   }
+  },
+  "0909": {
+   "checked": "2026-12-08"
+  },
+  "0925": {
+   "checked": "2026-12-08"
+  },
+  "0933": {
+   "checked": "2026-12-08"
+  },
+  "0965": {
+   "checked": "2026-12-08"
+  },
+  "1013": {
+   "checked": "2026-12-08"
+  },
+  "1027": {
+   "checked": "2026-12-08"
+  },
+  "1053": {
+   "checked": "2026-12-08"
+  },
+  "1064": {
+   "checked": "2026-12-08"
   }
  },
  "attempted": {
-  "0891": "2026-11-30",
-  "0893": "2026-11-30",
-  "0901": "2026-11-30",
-  "0907": "2026-11-30",
-  "0909": "2026-11-30",
-  "0920": "2026-11-30",
-  "0922": "2026-11-30",
-  "0925": "2026-11-30",
-  "0933": "2026-11-30",
-  "0934": "2026-11-30",
-  "0943": "2026-11-30",
-  "0956": "2026-11-30",
-  "0958": "2026-11-30",
-  "0962": "2026-11-30",
-  "0963": "2026-11-30",
-  "0965": "2026-11-30",
-  "0995": "2026-11-30",
-  "0997": "2026-11-30",
-  "1013": "2026-11-30",
-  "1021": "2026-11-30",
-  "1023": "2026-11-30",
-  "1027": "2026-11-30",
-  "1030": "2026-11-30",
-  "1033": "2026-11-30",
-  "1041": "2026-11-30",
-  "1049": "2026-11-30",
-  "1053": "2026-11-30",
-  "1056": "2026-11-30",
-  "1064": "2026-11-30",
+  "0891": "2026-12-08",
+  "0893": "2026-12-08",
+  "0901": "2026-12-08",
+  "0907": "2026-12-08",
+  "0909": "2026-12-08",
+  "0920": "2026-12-08",
+  "0922": "2026-12-08",
+  "0925": "2026-12-08",
+  "0933": "2026-12-08",
+  "0934": "2026-12-08",
+  "0943": "2026-12-08",
+  "0956": "2026-12-08",
+  "0958": "2026-12-08",
+  "0962": "2026-12-08",
+  "0963": "2026-12-08",
+  "0965": "2026-12-08",
+  "0995": "2026-12-08",
+  "0997": "2026-12-08",
+  "1013": "2026-12-08",
+  "1021": "2026-12-08",
+  "1023": "2026-12-08",
+  "1027": "2026-12-08",
+  "1030": "2026-12-08",
+  "1033": "2026-12-08",
+  "1041": "2026-12-08",
+  "1049": "2026-12-08",
+  "1053": "2026-12-08",
+  "1056": "2026-12-08",
+  "1064": "2026-12-08",
   "1078": "2026-11-30",
   "1101": "2026-11-30",
   "1115": "2026-11-30",
@@ -5667,7 +5631,8 @@
   "M629": "2026-12-07",
   "M630": "2026-12-07",
   "M631": "2026-12-07",
-  "M632": "2026-12-07"
+  "M632": "2026-12-07",
+  "M633": "2026-12-08"
  },
  "batch_checked": 30,
  "batch_unavailable": 0,

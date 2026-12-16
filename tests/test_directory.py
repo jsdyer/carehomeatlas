@@ -2,10 +2,28 @@ import unittest,json,sys,tempfile,shutil
 from pathlib import Path
 from xml.etree import ElementTree as ET
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'scripts'))
-from refresh import parse,validate,base
+from unittest.mock import patch
+from refresh import parse,validate,base,retrieve
 from build import build,slug,health_region
 
 class DirectoryTests(unittest.TestCase):
+ def test_directory_count_and_edition_are_checked_for_each_province(self):
+  config=json.loads((ROOT/'config.json').read_text())
+  for kind,code,licence,field in [('nb_care','efvh-czff','NBOGL','name_nom'),('ns_care','x76a-axw2','OGL_NOVA_SCOTIA','facility_name')]:
+   with self.subTest(kind=kind):
+    source=next(s for s in config['sources'] if s['kind']==kind)
+    meta=dict(id=code,licenseId=licence,rowsUpdatedAt=123,
+              columns=[dict(fieldName=field,cachedContents=dict(count='2'))])
+    def run(rows,after):
+     calls=[(json.dumps(m).encode(),{}) for m in (meta,rows,after)]
+     with patch('refresh.fetch',side_effect=calls),patch('refresh.parse',return_value=rows):
+      return retrieve(source)[0]
+    self.assertEqual(len(run([1,2],meta)),2)
+    with self.assertRaisesRegex(ValueError,'Expected 2 homes'):run([1],meta)
+    with self.assertRaisesRegex(ValueError,'changed during download'):run([1,2],dict(meta,rowsUpdatedAt=124))
+    with self.assertRaisesRegex(ValueError,'identity'):run([1,2],dict(meta,id='other'))
+    with self.assertRaisesRegex(ValueError,'Missing provincial'):run([1,2],dict(meta,columns=[]))
+
  def test_captured_data_has_unique_ids_and_valid_provenance(self):
   c=json.loads((ROOT/'web/data/latest.json').read_text());cfg=json.loads((ROOT/'config.json').read_text());validate(c['records'],c['sources'],cfg);self.assertTrue(all(s['retrieved_at'] for s in c['sources']))
  def test_manitoba_preserves_source_community_region_and_capacity(self):

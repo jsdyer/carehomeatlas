@@ -157,6 +157,22 @@ def parse(s,b):
  else:raise ValueError('Unreviewed parser: '+kind)
  return out
 
+def directory_edition(s):
+ # Use the publisher's full directory count, independent of the limited JSON response.
+ source_id,licence,name_field={
+  'ns_care':('x76a-axw2','OGL_NOVA_SCOTIA','facility_name'),
+  'nb_care':('efvh-czff','NBOGL','name_nom'),
+ }[s['kind']]
+ data=json.loads(fetch(s['metadata_url'])[0])
+ if (data.get('id')!=source_id or data.get('licenseId')!=licence or
+     not data.get('rowsUpdatedAt') or urlsplit(s['url']).path!='/resource/'+source_id+'.json'):
+  raise ValueError('Unexpected provincial directory identity, licence or edition')
+ columns=[c for c in data['columns'] if c['fieldName']==name_field]
+ count=columns[0].get('cachedContents',{}).get('count') if len(columns)==1 else None
+ if not str(count).isdigit() or int(count)<1:
+  raise ValueError('Missing provincial directory row count')
+ return data['rowsUpdatedAt'],int(count)
+
 def retrieve(s):
  meta=dict(s);meta.pop('minimum',None)
  if s.get('api'):
@@ -191,14 +207,18 @@ def retrieve(s):
   if s['kind']=='pe_care' and meta.get('resource_modified'):meta['edition']+=' · file edited '+meta['resource_modified'][:10]
   return parse(s,b),dict(meta,retrieved_at=datetime.now(timezone.utc).isoformat(timespec='seconds'),sha256=hashlib.sha256(b).hexdigest())
  else:url=s['url']
+ edition=directory_edition(s) if s['kind'] in ('ns_care','nb_care') else None
  if s['kind']=='ab_care':
   b,h=fetch(url,json.dumps(provincial.alberta_request()).encode())
   url=s['page']
  else:b,h=fetch(url)
  meta['download_url']=url;meta['http_last_modified']=h.get('Last-Modified');meta['retrieved_at']=datetime.now(timezone.utc).isoformat(timespec='seconds');meta['sha256']=hashlib.sha256(b).hexdigest()
- if s.get('metadata_url'):
-  d=json.loads(fetch(s['metadata_url'])[0]);meta['resource_modified']=datetime.fromtimestamp(d['rowsUpdatedAt'],timezone.utc).isoformat(timespec='seconds')
+ if edition:
+  if directory_edition(s)!=edition:raise ValueError('Provincial directory changed during download')
+  meta['resource_modified']=datetime.fromtimestamp(edition[0],timezone.utc).isoformat(timespec='seconds')
  rows=parse(s,b)
+ if edition and len(rows)!=edition[1]:
+  raise ValueError(f"Expected {edition[1]} homes from {s['id']}, received {len(rows)}")
  if s['kind']=='nl_care':meta['edition']+=' · '+rows[0]['details']['Directory edition']
  if s['kind']=='qc_care':
   if 'CC-BY 4.0' not in meta['licence']:raise ValueError('Review Québec reuse terms')

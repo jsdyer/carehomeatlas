@@ -51,7 +51,7 @@ The build is offline and uses `web/data/latest.json`. `pages.yml` publishes the 
 
 Enable GitHub Pages with GitHub Actions as its source. Publish only `dist/`; no CNAME belongs here. The scheduled workflow is covered by the generated separate schedule guard and the hub's independently operated watchdog.
 
-The directory collector keeps the two BC sources separate. The Seniors Advocate index uses the public profile number as its key and checks the displayed total. The older file keeps its original IDs for saved shortlists. Québec uses the installation code. New Brunswick keys combine name, street and municipality, and PEI keys use the public home name and community. A rename can therefore change an ID. Registry membership, licence status and inspection outcomes cannot be inferred across sources.
+The directory collector verifies the Nova Scotia and New Brunswick dataset IDs, licences, edition timestamps and full row counts against provincial metadata before and after download. If a directory is incomplete or changes during collection, the previous snapshot remains available. The collector keeps the two BC sources separate. The Seniors Advocate index uses the public profile number as its key and checks the displayed total. The older file keeps its original IDs for saved shortlists. Québec uses the installation code. New Brunswick keys combine name, street and municipality, and PEI keys use the public home name and community. A rename can therefore change an ID. Registry membership, licence status and inspection outcomes cannot be inferred across sources.
 
 ## Care types and coverage
 

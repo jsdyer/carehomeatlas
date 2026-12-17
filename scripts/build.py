@@ -45,7 +45,7 @@ def build(root=ROOT):
  base_build.build(root);out=root/'dist';chunks=out/'data/chunks';chunks.mkdir();index=[]
  for i in range(0,len(records),config['chunk_size']):
   group=records[i:i+config['chunk_size']];payload=js(group);name=hashlib.sha256(payload.encode()).hexdigest()[:20];(chunks/(name+'.json')).write_text(payload)
-  for r in group:index.append({k:r[k] for k in ['id','name','province','community','kind','programs','postal','aliases','operator','source_id']}|{'region':health_region(r),'chunk':name})
+  for r in group:index.append({k:r[k] for k in ['id','name','province','community','kind','programs','postal','address','aliases','operator','source_id']}|{'region':health_region(r),'chunk':name})
  (out/'data/search.json').write_text(js({'sources':sources,'records':index}));(out/'data/config.json').write_text(js(config))
  # Exports and static results use the same capture as the browser search.
  write_csv(out/'data/records.csv',records,source_map)

@@ -15,6 +15,19 @@ def main():
    with sync_playwright() as p:
     kwargs={'executable_path':os.environ['CHROMIUM_PATH']} if os.environ.get('CHROMIUM_PATH') else {}
     browser=p.chromium.launch(**kwargs);page=browser.new_page(viewport={'width':1280,'height':900});errors=[];page.on('pageerror',lambda e:errors.append(str(e)));page.goto(f'http://127.0.0.1:{server.server_port}/{name}/');page.wait_for_selector('#loading',state='hidden',timeout=60000);page.wait_for_selector('#results[aria-busy="false"]');assert page.locator('#results .record').count()>0
+    page.fill('#query','14407 McQueen Road')
+    page.wait_for_selector('#results[aria-busy="false"] .record')
+    assert page.input_value('#province')==''
+    assert 'AB · Edmonton' in page.locator('#results .record').first.text_content()
+    page.fill('#query','T5N 3L3')
+    page.wait_for_selector('#results[aria-busy="false"] .record')
+    assert 'McQueen Road' in page.inner_text('#results')
+    page.select_option('#province','NS')
+    page.fill('#query','Edmonton')
+    page.wait_for_selector('#results[aria-busy="false"]')
+    assert page.input_value('#province')=='NS'
+    page.goto(f'http://127.0.0.1:{server.server_port}/{name}/')
+    page.wait_for_selector('#results[aria-busy="false"] .record')
     page.get_by_role('button',name='Add to shortlist').first.click();page.get_by_role('button',name='Compare shortlist').click();assert page.locator('#comparison table').count()==1
     page.click('#shortlist');page.reload();page.wait_for_selector('#results[aria-busy="false"]')
     assert page.get_attribute('#shortlist','aria-pressed')=='true'

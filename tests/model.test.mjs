@@ -17,3 +17,11 @@ test('St Johns finds the published punctuation in St. John’s',()=>{
   const home={...rows[0],province:'NL',community:'St. John’s'};
   assert.deepEqual(filterRows([home],{query:'St Johns'}),[home]);
 });
+test('street search and anchored postal code or area',()=>{
+ const home={...rows[1],address:'145 Main Street',postal:'C1A 1B1'};
+ const other={...rows[0],address:'45 Harbour Street',postal:'L0C 1A0'};
+ for(const query of ['145 main','C1A','c1a1b1','C1A 1B1']){
+   assert.deepEqual(filterRows([home,other],{query}),[home]);
+ }
+ assert.deepEqual(filterRows([home],{query:'C1A',province:'QC'}),[]);
+});

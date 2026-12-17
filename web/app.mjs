@@ -90,9 +90,22 @@ function reset(){state.suggested=false;state.onlySaved=false;$('#query').value='
 async function download(rows){$('#message').textContent='Preparing '+rows.length+' records…';try{const full=[];for(let i=0;i<rows.length;i+=50)full.push(...await Promise.all(rows.slice(i,i+50).map(detail)));const url=URL.createObjectURL(new Blob([exportCsv(full,state.sources)],{type:'text/csv;charset=utf-8'}));const a=node('a');a.href=url;a.download=config.id+'-'+new Date().toISOString().slice(0,10)+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$('#message').textContent='CSV includes source editions, retrieval dates and source links.'}catch(e){$('#message').textContent=e.message}}
 async function start(){
  try{
-  const data=await getJSON('data/search.json');state.rows=data.records;state.sources=data.sources;state.saved=new Set([...state.saved].filter(id=>state.rows.some(r=>r.id===id))); 
+  // The static form is usable before the module and index arrive. Preserve
+  // text already in the field, including a deliberate clear during loading.
+  const queryInput=$('#query');
+  let edited=false;
+  const onEarlyInput=()=>{edited=true};
+  queryInput.addEventListener('input',onEarlyInput);
+  const data=await getJSON('data/search.json').finally(()=>queryInput.removeEventListener('input',onEarlyInput));
+  const earlySearch=edited || queryInput.value!=='';
+  state.rows=data.records;state.sources=data.sources;state.saved=new Set([...state.saved].filter(id=>state.rows.some(r=>r.id===id)));
   options('#province',values('province'),config.id==='tradelicence'?'All covered jurisdictions':'All covered provinces');options('#tag',values('programs'),'All services');
-  const params=new URLSearchParams(location.search);state.onlySaved=params.get('shortlist')==='1';$('#query').value=params.get('query')??(params.size?'':config.default_query);$('#province').value=params.get('province')??(params.size?'':config.default_province);$('#directory').value=params.get('directory')||'';regionOptions(params.get('region'));communityOptions(params.get('community'));if(params.get('kind')){
+  const params=new URLSearchParams(location.search);
+  let example=!earlySearch&&!params.size;
+  state.onlySaved=params.get('shortlist')==='1';
+  if(!earlySearch)queryInput.value=params.get('query')??(example?config.default_query:'');
+  $('#province').value=params.get('province')??(example?config.default_province:'');
+  $('#directory').value=params.get('directory')||'';regionOptions(params.get('region'));communityOptions(params.get('community'));if(params.get('kind')){
    // Keep older shared searches exact even when that category is absent today.
    const kind=params.get('kind'),select=$('#kind');
    if(![...select.options].some(o=>o.value===kind))select.add(new Option(kind+' (outside this selection)',kind));
@@ -101,8 +114,7 @@ async function start(){
   $('#tag').value=params.get('tag')||'';
   // Only clear a suggested place when a different location is chosen.
   // A visitor's own search (such as an operator name) should survive.
-  let example=!params.size;
-  state.suggested=!params.size||history.state?.suggested===true;
+  state.suggested=example||(!earlySearch&&history.state?.suggested===true);
   for(const selector of ['#query','#province','#directory','#region','#kind','#tag','#community'])$(selector).addEventListener(selector==='#query'?'input':'change',()=>{
    // Replacing the initial Halifax example should also remove its implicit
    // Nova Scotia filter. Preserve explicitly chosen locations and presets.

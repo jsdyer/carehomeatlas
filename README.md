@@ -11,6 +11,8 @@ Use the Manitoba region filter to include every published community within a hea
 Browse individual provincial inspection reports linked to a verified facility record. Nova Scotia report months, publication dates, and Ontario report dates are identified separately.
 <!-- /coolcode:guide -->
 
+You can start typing while the directory loads. A search entered before the records arrive takes priority over the example and any search text in the link. A province specified in the link stays selected.
+
 ## Use the tool
 
 Search freely within the imported records by name, community, postal code or record number. Postal codes work with or without a space. Select a linked phone number to call a home. Filter care types and services; accents are optional. Examples are editable. Compare up to six entries, export the complete filtered selection, print, or copy a search URL. Shortlist identifiers remain in namespaced browser storage; the URL contains filters but not the shortlist. Source links open official websites. There are no accounts, paid rankings or ads.

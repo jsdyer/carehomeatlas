@@ -27,9 +27,13 @@ function coverageHint(count){
  const province=$('#province').value,query=$('#query').value;
  const box=$('#care-scope');
  box.replaceChildren();
- if(['AB','SK','NL'].includes(province)){
+ if(['AB','SK','NL','NB','PE','MB','QC'].includes(province)){
   const s=state.sources.find(item=>item.id===province.toLowerCase()+'-care');
   if(s)box.append(node('p',s.edition+'. '+s.note));
+ }else if(province==='BC'){
+  const directory=$('#directory').value;
+  const selected=state.sources.find(item=>item.id===directory);
+  box.append(node('p',selected?selected.note:'This search includes the historical 2022 registry. Choose a single BC directory to separate older listings from Seniors Advocate profiles.'));
  }else if(province==='NS'){
   const p=node('p','Nova Scotia lists nursing homes, residential care facilities and sites offering both. Independent retirement apartments may be missing. ');
   p.append(link('See the Halifax example',new URL('care-types/#halifax',base).href));
@@ -80,6 +84,11 @@ function controls(){return {query:$('#query').value,region:$('#region').value,co
 function filtered(){return filterRows(state.rows,controls())}
 async function render(){
  const id=++state.request,rows=filtered();coverageHint(rows.length);$('#result-count').textContent=rows.length.toLocaleString()+' matching '+(rows.length===1?'care record':config.noun);$('#shortlist').textContent='Shortlist ('+state.saved.size+')';$('#shortlist').setAttribute('aria-pressed',String(state.onlySaved));$('#more').hidden=rows.length<=state.shown;$('#compare').disabled=state.saved.size===0;if(!$('#comparison').hidden)$('#comparison').hidden=true;
+ const jump=$('#view-results');
+ if(jump){
+  jump.disabled=false;
+  jump.textContent='View '+rows.length.toLocaleString()+(rows.length===1?' result':' results');
+ }
  const params=new URLSearchParams();for(const [k,v] of Object.entries(controls()))if(v&&k!=='saved')params.set(k,v);if(!params.size)params.set('query','');if(state.onlySaved)params.set('shortlist','1');history.replaceState({suggested:state.suggested},'',location.pathname+(params.size?'?'+params:'')+location.hash);
  $('#results').setAttribute('aria-busy','true');
  if(rows.slice(0,state.shown).some(r=>!chunks.has(r.chunk)))$('#results').replaceChildren(node('p','Loading matching records…'));
@@ -88,6 +97,41 @@ async function render(){
 }
 function reset(){state.suggested=false;state.onlySaved=false;$('#query').value='';$('#community').value='';$('#province').value='';regionOptions();$('#kind').value='';$('#tag').value='';state.shown=config.page_size;render()}
 async function download(rows){$('#message').textContent='Preparing '+rows.length+' records…';try{const full=[];for(let i=0;i<rows.length;i+=50)full.push(...await Promise.all(rows.slice(i,i+50).map(detail)));const url=URL.createObjectURL(new Blob([exportCsv(full,state.sources)],{type:'text/csv;charset=utf-8'}));const a=node('a');a.href=url;a.download=config.id+'-'+new Date().toISOString().slice(0,10)+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$('#message').textContent='CSV includes source editions, retrieval dates and source links.'}catch(e){$('#message').textContent=e.message}}
+function bindNavigation(queryInput){
+  if(!$('#view-results'))return; // Older cached markup has no jump controls.
+  const showMatches=()=>{
+   const heading=$('#result-count');
+   heading.focus({preventScroll:true});
+   heading.scrollIntoView({block:'start'});
+  };
+  $('#view-results').onclick=showMatches;
+  queryInput.addEventListener('keydown',event=>{
+   if(event.key==='Enter'&&!event.isComposing){event.preventDefault();showMatches()}
+  });
+  $('#edit-search').onclick=()=>{
+   queryInput.focus({preventScroll:true});
+   $('#search').scrollIntoView({block:'start'});
+  };
+  const strip=$('#presets'),prev=$('#previous-place'),next=$('#next-place');
+  const updateArrows=()=>{
+   prev.disabled=strip.scrollLeft<=1;
+   next.disabled=strip.scrollLeft+strip.clientWidth>=strip.scrollWidth-1;
+  };
+  // Keep the next partially visible example fully readable after a step.
+  const move=direction=>{
+   const bounds=strip.getBoundingClientRect(),examples=[...strip.children];
+   if(direction<0)examples.reverse();
+   const clipped=examples.find(b=>direction>0?b.getBoundingClientRect().right>bounds.right:b.getBoundingClientRect().left<bounds.left);
+   if(!clipped){strip.scrollLeft=direction>0?strip.scrollWidth:0;return}
+   const rect=clipped.getBoundingClientRect();
+   strip.scrollBy({left:direction>0?rect.left-bounds.left-5:rect.right-bounds.right+5});
+  };
+  prev.onclick=()=>move(-1);
+  next.onclick=()=>move(1);
+  strip.addEventListener('scroll',updateArrows);
+  window.addEventListener('resize',updateArrows);
+  updateArrows();
+}
 async function start(){
  try{
   // The static form is usable before the module and index arrive. Preserve
@@ -130,6 +174,7 @@ async function start(){
    state.shown=config.page_size;render()
   });
   for(const [label,query,province,region,community] of config.presets){const b=node('button',label);b.type='button';b.onclick=()=>{example=false;state.suggested=true;state.onlySaved=false;$('#query').value=query;$('#community').value='';$('#province').value=province;$('#directory').value=province==='BC'?'bc-advocate':'';regionOptions(region);if(community)communityOptions(community);$('#kind').value='';$('#tag').value='';state.shown=config.page_size;render()};$('#presets').append(b)}
+  bindNavigation(queryInput);
   $('#reset').onclick=reset;$('#more').onclick=()=>{state.shown+=config.page_size;render()};$('#shortlist').onclick=()=>{state.onlySaved=!state.onlySaved;if(state.onlySaved){state.suggested=false;$('#query').value='';$('#community').value='';$('#province').value='';regionOptions();$('#kind').value='';$('#tag').value=''}render()};
   $('#export').onclick=()=>download(filtered());$('#compare').onclick=async()=>{const selected=state.rows.filter(r=>state.saved.has(r.id));try{const rows=await Promise.all(selected.map(detail));const container=$('#comparison');container.replaceChildren(node('h2','Compare your shortlist'));const table=node('table'),head=node('tr');head.append(node('th','Published field'));rows.forEach(r=>head.append(node('th',r.name)));table.append(head);for(const k of ['Province','Community','Type','Address','Operator / board',...new Set(rows.flatMap(r=>Object.keys(r.details))),'Source edition','Retrieved']){const tr=node('tr');tr.append(node('th',k));for(const r of rows){const s=source(r);const v={'Province':r.province,'Community':r.community,'Type':r.kind,'Address':r.address,'Operator / board':r.operator,'Source edition':s.edition,'Retrieved':s.retrieved_at.slice(0,10)}[k]??r.details[k]??'Not supplied';tr.append(node('td',v||'Not supplied'))}table.append(tr)}container.append(table);container.hidden=false;container.scrollIntoView({behavior:'smooth'})}catch(e){$('#message').textContent=e.message}};
   $('#share').onclick=async()=>{const u=new URL(location.href);u.searchParams.delete('shortlist');try{await navigator.clipboard.writeText(u.href);$('#message').textContent='Search link copied. Saved shortlist stays on this device.'}catch{$('#message').textContent=u.href}};

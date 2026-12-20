@@ -15,10 +15,34 @@ def main():
    with sync_playwright() as p:
     kwargs={'executable_path':os.environ['CHROMIUM_PATH']} if os.environ.get('CHROMIUM_PATH') else {}
     browser=p.chromium.launch(**kwargs);page=browser.new_page(viewport={'width':1280,'height':900});errors=[];page.on('pageerror',lambda e:errors.append(str(e)));page.goto(f'http://127.0.0.1:{server.server_port}/{name}/');page.wait_for_selector('#loading',state='hidden',timeout=60000);page.wait_for_selector('#results[aria-busy="false"]');assert page.locator('#results .record').count()>0
+    # Moving between filters and matches must preserve the shareable URL.
+    url=page.url
+    assert page.inner_text('#view-results').split()[1]==page.inner_text('#result-count').split()[0]
+    page.click('#view-results')
+    assert page.locator('#result-count:focus').count()==1
+    page.click('#edit-search')
+    assert page.locator('#query:focus').count()==1
+    page.press('#query','Enter')
+    assert page.locator('#result-count:focus').count()==1 and page.url==url
+    page.click('#next-place')
+    page.wait_for_function("document.querySelector('#presets').scrollLeft>0")
+    page.click('#previous-place')
+    page.wait_for_function("document.querySelector('#presets').scrollLeft===0")
+    # Outreach links lead from the dated guides to the same provincial scope.
+    for code,scope in [('PE','public nursing homes'),('NB','licensed homes')]:
+     guide=browser.new_page(viewport={'width':360,'height':800})
+     guide.goto(f'http://127.0.0.1:{server.server_port}/{name}/communities/{code.lower()}/')
+     assert guide.evaluate('document.documentElement.scrollWidth<=innerWidth')
+     guide.get_by_role('link',name='Search these records').click()
+     guide.wait_for_selector('#results[aria-busy="false"] .record')
+     assert guide.input_value('#province')==code
+     assert scope in guide.inner_text('#care-scope')
+     assert guide.evaluate('document.documentElement.scrollWidth<=innerWidth')
+     guide.close()
     # Hold the module or its index while a visitor replaces the example.
     early=browser.new_page(viewport={'width':360,'height':800})
     early.route('https://**/*',lambda route:route.abort())
-    for asset,params,province in [('app.mjs','',''),('data/search.json','',''),('data/search.json','?province=NS&query=old','NS')]:
+    for asset,params,province in [('app.mjs*','',''),('data/search.json','',''),('data/search.json','?province=NS&query=old','NS')]:
      pending=[]
      pattern='**/'+asset
      early.route(pattern,lambda route:pending.append(route))

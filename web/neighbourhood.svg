@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 288">
+  <defs>
+    <g id="window">
+      <path fill="#fff8e6" d="M0 0h16v26H0z"/>
+      <path fill="#27575a" d="M2 2h12v21H2z"/>
+      <path fill="#7ca3a1" d="M2 4l12 13v6H2z"/>
+      <path stroke="#fff8e6" stroke-width="1.7" d="M2 10h12M8 1v23"/>
+      <path stroke="#204448" stroke-width="2" d="M-1 26h18"/>
+    </g>
+    <g id="pair">
+      <use href="#window"/>
+      <use href="#window" x="23"/>
+    </g>
+    <g id="pine">
+      <path fill="#2d6966" d="M0 0l-16 44h8l-15 33h10l-16 31h58L14 77h8L8 44h8z"/>
+      <path d="M0 0v108h29L14 77h8L8 44h8z" fill="#204e4f"/>
+      <path stroke="#1e4242" stroke-width="4" d="M0 95v27"/>
+    </g>
+    <g id="elm">
+      <path fill="currentColor" d="M-5 0c-26 3-51 75-35 99 11 17 68 15 78-6C50 67 25-5-5 0"/>
+      <path fill="#fff7cd" opacity=".19" d="M-5 0c-26 3-51 75-35 99 8 12 25 12 35 10Q-19 62-5 0"/>
+      <path d="M0 136V51m0 30-12-15m12 27L17 70M0 68l9-13" stroke="#224b49" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <!-- Morning sky, distant hills and evergreens -->
+  <circle cx="388" cy="76" r="61" fill="#f6c75a"/>
+  <path fill="#f2ddc4" d="M17 110q6-12 25-11 12-28 49-12 19-8 29 6 20-2 29 17zm387-36q9-12 24-9 20-24 41-4 19-1 25 13z"/>
+  <path fill="none" stroke="#386665" stroke-linecap="round" stroke-width="2.6" d="M188 47q9-1 14 6 3-10 13-12m25-14q7-2 13 4 3-7 11-8M109 58q7-1 12 5 4-8 14-9"/>
+  <path fill="#d1e3d9" d="M12 202q125-134 312-66 95-55 192 27l7 72-488 12z"/>
+  <path fill="#99c1b1" d="M0 225q57-105 218-64 195-6 316 48l-19 37H18z"/>
+  <use href="#pine" transform="translate(117 78) scale(.87)"/>
+  <use href="#pine" transform="translate(84 104) scale(.73)"/>
+  <use href="#pine" transform="translate(399 91) scale(.78)"/>
+  <use href="#pine" transform="translate(482 116) scale(.84)"/>
+  <path fill="#85a977" d="M14 234q80-59 242-36 125-24 268 29-8 55-268 55T14 234"/>
+  <!-- Garden wing -->
+  <path fill="#f6bc79" d="M68 165h124v66H68z"/>
+  <path fill="#fbe5bd" d="M68 164l33-31 36 31v66H68z"/>
+  <path fill="#b45233" d="M62 169l38-40h72l29 40h-63l-37-32-33 32z"/>
+  <path fill="#263f47" d="M100 129h73l35 40h-69z"/>
+  <use href="#pair" x="83" y="177"/>
+  <!-- Main house with two levels and a shared porch -->
+  <path fill="#98412b" d="M321 65h20v49h-20z"/>
+  <path stroke="#253e42" stroke-width="6" d="M318 65h27"/>
+  <path fill="#edac80" d="M145 122h236v109H145z"/>
+  <path fill="#cb6b48" d="M212 124h169v107H212z"/>
+  <path fill="#ad4c32" d="M145 124h236v10H145z"/>
+  <path fill="#963f2d" d="M131 125l39-46h178l43 46z"/>
+  <path fill="#b35438" d="M131 125l39-46h178l-39 46z"/>
+  <path stroke="#793d34" stroke-width="4" d="M131 125h260"/>
+  <g>
+    <use href="#pair" x="161" y="141"/><use href="#pair" x="161" y="185"/>
+    <use href="#window" x="306" y="141"/><use href="#window" x="306" y="185"/>
+    <use href="#window" x="340" y="141"/><use href="#window" x="340" y="185"/>
+  </g>
+  <path fill="#fbe2af" d="M210 112l44-44 42 44v119h-86z"/>
+  <path d="M199 117l55-54 53 54" fill="none" stroke="#203f44" stroke-width="9" stroke-linejoin="round"/>
+  <circle cx="253" cy="109" r="13" fill="#396969" stroke="#fff6df" stroke-width="4"/>
+  <path stroke="#fff6df" stroke-width="2" d="M240 109h26m-13-13v26"/>
+  <use href="#pair" x="234" y="141"/>
+  <path fill="#184f4f" d="M238 185h31v46h-31z"/>
+  <path fill="#ffdf88" d="M243 191h9v17h-9zm12 0h9v17h-9z"/>
+  <circle cx="263" cy="216" r="1.7" fill="#ffe4b0"/>
+  <path fill="#fff7e1" d="M205 181h96v8h-96zm7 7h8v43h-8zm74 0h8v43h-8z"/>
+  <path fill="#386965" d="M197 181l14-11h84l14 11z"/>
+  <path fill="#244948" d="M205 230h96v4h-96z"/>
+  <!-- Foreground walk and planting beds -->
+  <path d="M225 234h59c0 16 74 17 104 42q-56 7-113 6c-19-15-66-23-50-48" fill="#f8e3ba"/>
+  <use href="#elm" transform="translate(53 131) scale(.87)" color="#df843d"/>
+  <use href="#elm" transform="translate(422 72) scale(1.22)" color="#82a04d"/>
+  <use href="#elm" transform="translate(481 132) scale(.77)" color="#de8043"/>
+  <path d="M10 235q-2-21 21-19 7-14 26-2 14-23 36-6 9-23 38-9 28-4 34 20 17-6 25 16zm303-1q-3-22 23-16 8-17 25-10 6-18 22-13 1 16 17 15 20-5 21 24zm121 4q3-24 20-19 7-19 28-16 23-23 39 8 16 2 15 27z" fill="#29675b"/>
+  <path fill="#204d47" d="M0 233q15-18 29-2 5-21 23-15 13-15 33-4 6 5 9 16 24-9 31 16-64 9-125-11zm376-1q3-18 27-14 13-11 28-9 24 0 26 19 17-7 28 13l-109 2z"/>
+  <path d="M99 214h3m9 8h3m-2-12h3m26 12h3m-12-9h2m212 10h2m7-6h2m9 8h3m122-3h2m-5-7h2m11-2h2m8 12h2m-53 10h2m7 6h2" stroke="#fac85d" stroke-width="5" stroke-linecap="round"/>
+  <path d="M144 235v20m42-20v20m-50-13h58" stroke="#253d40" stroke-width="5"/>
+  <path d="M137 229h56m-56 7h56m-60 9h63" stroke="#9a432d" stroke-width="5"/>
+  <path d="M44 250h42m4 8h25m241 2h43m21-10h49m-366 17h61m14-10h22m196 10h19" stroke="#44775b" stroke-width="3" stroke-linecap="round"/>
+</svg>

@@ -1,4 +1,4 @@
-import test from 'node:test';import assert from 'node:assert/strict';import {filterRows,csvCell,exportCsv,safeLink} from '../web/model.mjs';
+import test from 'node:test';import assert from 'node:assert/strict';import {filterRows,indexRows,csvCell,exportCsv,safeLink} from '../web/model.mjs';
 const rows=[{id:'qc-trade-1234-5678-90',name:'Électricité Exemple',province:'QC',community:'Montréal',kind:'Entrepreneur',programs:['16'],aliases:'Autre Société',postal:'H1A1A1'},{id:'bc-1',name:'Example School',province:'BC',community:'Langley',kind:'Elementary',programs:['Early French immersion']}];
 test('accent-insensitive multi-term search and nondefault data expansion',()=>{assert.equal(filterRows(rows,{query:'electricite montreal'}).length,1);assert.equal(filterRows(rows,{query:'autre societe'}).length,1);assert.equal(filterRows([...rows,{...rows[1],id:'new',community:'Kelowna'}],{query:'kelowna'}).length,1)});
 test('licence search accepts spacing and punctuation without treating missing hits as status',()=>{assert.equal(filterRows(rows,{query:'1234567890'}).length,1);assert.equal(filterRows(rows,{query:'1234 5678 90'}).length,1);assert.equal(filterRows(rows,{query:'9999999999'}).length,0)});
@@ -24,4 +24,17 @@ test('street search and anchored postal code or area',()=>{
    assert.deepEqual(filterRows([home,other],{query}),[home]);
  }
  assert.deepEqual(filterRows([home],{query:'C1A',province:'QC'}),[]);
+});
+
+test('named links are exact while ordinary ID and street searches stay flexible',()=>{
+ const input=[...rows,{...rows[1],id:'bc-12',address:'45 Main Street'}];
+ const indexed=indexRows(input);
+ for(const query of ['bc-1','electricite','45 main','H1A','1234 5678 90','Autre Société','']){
+  const ids=records=>filterRows(records,{query}).map(r=>r.id);
+  assert.deepEqual(ids(indexed),ids(input));
+ }
+ assert.equal(filterRows(indexed,{query:'bc-1'}).length,2);
+ assert.deepEqual(filterRows(indexed,{query:'bc-1',exact:true}),[indexed[1]]);
+ assert.equal(filterRows(indexed,{query:'bc-1',exact:true,province:'ON'}).length,0);
+ assert.equal(filterRows(indexed,{query:'bc-',exact:true}).length,0);
 });

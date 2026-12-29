@@ -1,11 +1,32 @@
 export const fold = value => String(value ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[.’']/g,'').toLocaleLowerCase();
-export function filterRows(rows, {query='',community='',province='',directory='',region='',kind='',tag='',saved=null}={}) {
+// Fold each loaded row once. A multi-word search then checks the same string
+// for every term, without reconstructing all the directory fields per key.
+function searchable(row) {
+  return fold([row.name,row.community,row.address,row.region,row.postal,
+    fold(row.postal).replace(/\s+/g,''),row.id,row.kind,row.aliases,row.operator,
+    ...(row.programs||[])].join(' '));
+}
+export function indexRows(rows) {
+  return rows.map(row=>({...row,searchText:searchable(row)}));
+}
+export function filterRows(rows, {query='',community='',province='',directory='',region='',kind='',tag='',saved=null,exact=false}={}) {
   const terms=fold(query).trim().split(/\s+/).filter(Boolean);
   // Match postal areas only at the start of the provider's published code.
   const code=query.replace(/[\s-]+/g,'').toUpperCase();
   const postal=/^[ABCEGHJKLMNPRSTVXY]\d[ABCEGHJKLMNPRSTVWXYZ](?:\d[ABCEGHJKLMNPRSTVWXYZ]\d)?$/.test(code);
   const numeric=/^[\d\s-]+$/.test(query) ? query.replace(/\D/g,'') : '';
-  return rows.filter(r=>(!directory||r.source_id===directory)&&(!community||fold(r.community)===fold(community))&&(!province||r.province===province)&&(!region||r.region===region)&&(!kind||r.kind===kind)&&(!tag||(r.programs||[]).includes(tag))&&(!saved||saved.has(r.id))&&(!terms.length||(postal ? String(r.postal||'').replace(/[\s-]+/g,'').toUpperCase().startsWith(code) : numeric ? r.id.replace(/\D/g,'').includes(numeric) : terms.every(t=>fold([r.name,r.community,r.address,r.region,r.postal,fold(r.postal).replace(/\s+/g,''),r.id,r.kind,r.aliases,r.operator,...(r.programs||[])].join(' ')).includes(t)))));
+  const place=fold(community);
+  return rows.filter(r=>{
+    if((directory&&r.source_id!==directory)||(community&&fold(r.community)!==place)||
+      (province&&r.province!==province)||(region&&r.region!==region)||(kind&&r.kind!==kind)||
+      (tag&&!(r.programs||[]).includes(tag))||(saved&&!saved.has(r.id)))return false;
+    if(exact)return r.id===query;
+    if(!terms.length)return true;
+    if(postal)return String(r.postal||'').replace(/[\s-]+/g,'').toUpperCase().startsWith(code);
+    if(numeric)return r.id.replace(/\D/g,'').includes(numeric);
+    const text=r.searchText??searchable(r);
+    return terms.every(t=>text.includes(t));
+  });
 }
 export function csvCell(value) {
   let s=String(value??'');if (/^[\s]*[=+@-]/.test(s)||/^[\t\r\n]/.test(s))s="'"+s;

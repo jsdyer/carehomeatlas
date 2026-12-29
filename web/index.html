@@ -6,42 +6,41 @@
 <title>Find Canadian care homes and provincial inspection reports · CoolCode</title>
 <meta name="description" content="{{DESCRIPTION}}">
 <meta name="theme-color" content="#854532">
-<link rel="stylesheet" href="{{ASSET_PREFIX}}style.css?v=neighbourhood">
+<link rel="stylesheet" href="{{ASSET_PREFIX}}style.css?v=home">
 <link rel="icon" href="{{ASSET_PREFIX}}favicon.svg">{{VISIT_COUNTER}}</head>
 <body data-tool-id="{{TOOL_ID}}">
 <a class="skip" href="#search">Skip to search</a>
 <header>
-  <a class="brand" href="https://coolcode.ca/">CoolCode / {{TITLE}}</a>
+  <a class="brand" href="https://coolcode.ca/" aria-label="CoolCode / {{TITLE}}"><span>CoolCode / </span>{{TITLE}}</a>
+  <details class="guides"><summary>Guides &amp; sources</summary>
   <nav aria-label="Directory guides">
     <a href="communities/">Community guides</a>
     <a href="care-types/">Care types</a>
     <a href="inspections/">Inspections</a>
     <a href="#sources">Sources &amp; dates</a>
-  </nav>
+  </nav></details>
 </header>
 <main>
   <div class="welcome">
     <div class="title">
-      <p class="eyebrow">A guide for families</p>
+      <p class="eyebrow">All ten provinces</p>
       <h1>Find a care home</h1>
     </div>
     <img class="neighbourhood" src="{{ASSET_PREFIX}}neighbourhood.svg" alt="" width="540" height="288">
-    <p class="intro">Compare care types and services across all ten provinces. Check directory dates and follow links to inspection reports.</p>
+    <p class="intro">Your search stays in this browser.</p>
   </div>
   <section class="search-panel" id="search" aria-labelledby="search-heading">
+    <label class="place" for="query" id="search-heading">Home, community or postal code</label>
+    <input id="query" type="search" placeholder="Name, address or record number" autocomplete="off" enterkeyhint="search">
     <div class="search-top">
-      <h2 id="search-heading">Search the directory</h2>
-      <span>Your search stays in this browser.</span>
-      <button id="reset">Clear filters</button>
-    </div>
-    <div class="filters">
-      <label class="place">Name, community, address, postal code or record number
-        <input id="query" type="search" placeholder="Try Halifax" autocomplete="off" enterkeyhint="search">
-      </label>
-      <label>Province<select id="province"><option>Loading coverage…</option></select></label>
+      <button id="toggle-filters" aria-controls="all-filters" aria-expanded="false">Filters</button>
+      <button id="reset" aria-label="Clear filters">Clear</button>
       <button id="view-results" class="primary" disabled>View results</button>
     </div>
+    <p id="selection" hidden></p>
+    <div id="all-filters" hidden>
     <div class="filters refinements">
+      <label>Province<select id="province"><option>Loading coverage…</option></select></label>
       <label id="directory-field" hidden>BC directory<select id="directory"><option value="">Both directories</option><option value="bc-advocate">Seniors Advocate</option><option value="bc-care">Historical registry (2022)</option></select></label>
       <label>Care type<select id="kind"><option>All types</option></select></label>
       <label>Published service<select id="tag"><option>All services</option></select></label>
@@ -54,14 +53,21 @@
       <button id="previous-place" aria-label="Previous examples" aria-controls="presets" disabled>←</button>
       <button id="next-place" aria-label="More examples" aria-controls="presets">→</button>
     </div>
+    </div>
     <p id="loading" role="status">Loading searchable directory…</p>
   </section>
   <section class="directory">
-    <div class="trust">{{COMMITMENTS}}</div>
     <div class="results-top">
       <h2 id="result-count" aria-live="polite" tabindex="-1">Example records</h2>
       <button id="edit-search">Edit search</button>
     </div>
+    <details class="tools" id="tools">
+      <summary>Shortlist <span id="saved-count"></span> · Compare · Share · Export</summary>
+      <div class="actions"><button id="shortlist" aria-pressed="false">Shortlist (0)</button><button id="compare" disabled>Compare shortlist</button><button id="export">Export results CSV</button><button id="share">Copy search link</button><button id="print">Print</button></div>
+    </details>
+    <p id="message" role="status"></p>
+    <div id="results" class="results"><!-- initial-results --></div><div class="actions"><button id="more" hidden>Show more results</button></div>
+    <section id="comparison" hidden></section>
     <div id="care-scope"></div>
     <details class="coverage">
       <summary>What’s included in each province?</summary>
@@ -71,14 +77,12 @@
       <p><a href="inspections/">Browse care home inspection reports in Nova Scotia and Ontario</a></p>
     </details>
     <p class="disclaimer">Some homes appear in more than one directory. Confirm services and availability with the home.</p>
-    <div class="actions"><button id="shortlist" aria-pressed="false">Shortlist (0)</button><button id="compare" disabled>Compare shortlist</button><button id="export">Export results CSV</button><button id="share">Copy search link</button><button id="print">Print</button></div>
-    <p id="message" role="status"></p>
-    <div id="results" class="results"><!-- initial-results --></div><div class="actions"><button id="more" hidden>Show more results</button></div></section>
-<section id="comparison" hidden></section>
+    <div class="trust">{{COMMITMENTS}}</div>
+  </section>
 <section><h2>Questions to take to the source</h2><ul><!-- questions --></ul><h3>Official directories</h3><ul><!-- official-links --></ul><p>External links open the named publisher. They receive the usual web request when followed; map links contain only the source’s published coordinates.</p></section>
 <section><h2>Browse published community results</h2><!-- guide-links --></section>
 <section id="sources"><h2>Sources, coverage and dates</h2><p>These are saved source downloads, not live availability checks. Retrieval dates describe when files were fetched; editions describe the publisher’s data. Unknown fields remain unknown.</p><!-- sources --><p><a href="data/records.csv" download>Download the complete normalized CSV</a> · <a href="data/latest.json" download>Download records and provenance JSON</a></p></section>
 <section><h2>Privacy and interpretation</h2><p>Searches run locally against public snapshots. Shortlist IDs are saved on this device only when you add a record; remove them with the same button. Sharing a search link includes the search terms. CoolCode counts aggregate tool opens, excluding your search terms. Directory presence is not a recommendation, quality rating or guarantee.</p><!-- related --></section>
 </main>
 <footer><a href="{{SOURCE_URL}}">Code</a> · {{ISSUE_LINK}} · <a href="https://coolcode.ca/">All CoolCode tools</a></footer>
-<!-- app-config --><script type="module" src="{{ASSET_PREFIX}}app.mjs?v=neighbourhood"></script></body></html>
+<!-- app-config --><script type="module" src="{{ASSET_PREFIX}}app.mjs?v=home"></script></body></html>

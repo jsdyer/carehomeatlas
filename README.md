@@ -15,6 +15,10 @@ You can start typing while the directory loads. A search entered before the reco
 
 ## Use the tool
 
+The search box starts empty above a labelled Halifax example. Typing replaces the example and searches across provinces. **Filters** opens the regional and care options and the place examples. A home’s name links to its specific record. These links use `?query=<record ID>&exact=1#result-count` to keep similar identifiers separate. Editing the search switches back to normal matching. **Directory details** expands the full published fields. Open **Shortlist · Compare · Share · Export** for saved homes, comparisons, print, CSV and share links.
+
+Names, care types, addresses and health regions come directly from the loaded search index while the remaining details load. Inspection pages lead with the latest linked document and distinguish Nova Scotia’s report month from Ontario’s provincial listing date. The year links still open the corresponding sections.
+
 Search freely within the imported records by name, community, postal code or record number. Postal codes work with or without a space. Select a linked phone number to call a home. Filter care types and services; accents are optional. Examples are editable. Compare up to six entries, export the complete filtered selection, print, or copy a search URL. Shortlist identifiers remain in namespaced browser storage; the URL contains filters but not the shortlist. Source links open official websites. There are no accounts, paid rankings or ads.
 
 ## Sources and meanings

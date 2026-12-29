@@ -46,16 +46,16 @@ def publish(out, tool, homes, snapshot, directories, records):
     related = ('<p><a href="https://coolcode.ca/carecompass/">Care Compass</a> · '
                '<a href="https://coolcode.ca/field-notes/schools-care-homes-and-trade-licences/">Reading care home directories</a></p>')
     urls = []
-    def write(code,title,description,body):
+    def write(code,title,description,body,heading=None):
         prefix = '../../' if code else '../'
         route = base + (code + '/' if code else '')
         folder = out/'inspections'/code
         folder.mkdir(parents=True, exist_ok=True)
         html = (f'<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
                 f'<title>{h(title)} · CareHomeAtlas</title><meta name="description" content="{h(description,quote=True)}">'
-                f'<link rel="icon" type="image/svg+xml" href="{prefix}favicon.svg"><link rel="stylesheet" href="{prefix}style.css"><script defer src="/assets/tool-finder.js" referrerpolicy="no-referrer"></script></head><body data-tool-id="carehomeatlas"><header>'
+                f'<link rel="icon" type="image/svg+xml" href="{prefix}favicon.svg"><link rel="stylesheet" href="{prefix}style.css?v=home"><script defer src="/assets/tool-finder.js" referrerpolicy="no-referrer"></script></head><body data-tool-id="carehomeatlas"><header>'
                 f'<a href="{prefix}">CareHomeAtlas</a><a href="https://coolcode.ca/">CoolCode</a></header><main>'
-                f'<h1>{h(title)}</h1><p>{h(description)}</p>{body}{related}</main></body></html>')
+                f'{heading or f"<h1>{h(title)}</h1><p>{h(description)}</p>"}{body}{related}</main></body></html>')
         (folder/'index.html').write_text(add_search_metadata(html,dict(tool,title=title,description=description,url=route)))
         urls.append('https://coolcode.ca'+route)
     lists = defaultdict(list)
@@ -78,17 +78,26 @@ def publish(out, tool, homes, snapshot, directories, records):
         if HILLSIDE_PDFS.issubset({item['url'] for item in reports}):
             duplicate_note = ('<p>The province lists two October 2022 links. Both returned the same PDF '
                               'when CoolCode compared the files on December 6, 2026. Both links remain below.</p>')
-        jumps = ' · '.join(f'<a href="#reports-{h(year)}">{h(year)} ({len(items)})</a>' for year,items in years.items())
+        jumps = ''.join(f'<a href="#reports-{h(year)}">{h(year)} ({len(items)})</a>' for year,items in years.items())
         sections = ''.join(f'<section id="reports-{h(year)}"><h3>{h(year)}</h3><ul>{"".join(items)}</ul></section>' for year,items in years.items())
-        body = (f'<p>{h(r["address"])}, {h(community)} · {h(r["kind"])}</p><h2>Reports by date</h2><p>{date_note}</p>'
-                f'<p><a href="{h(reports[0]["url"],quote=True)}">Open the first report for {h(reports[0]["period"])}</a> · '
-                f'<a href="{h(home["source"],quote=True)}">Check the provincial directory</a></p>'
-                f'{duplicate_note}<nav class="report-years" aria-label="Reports by year">{jumps}</nav><div class="report-list">{sections}</div>'
-                f'<p>Links checked {h(snapshot["checked_at"][:10])}. For details about findings and any follow-up, read the original report. '
-                'The presence or number of reports does not establish a quality rating.</p>'
-                f'<p><a href="{h(home["source"],quote=True)}">Provincial reports directory</a> · '
-                f'<a href="../../?{h(query)}#search">View this care home in the directory</a> · <a href="../">Other homes with linked reports</a></p>')
-        write(code,title,f'Browse {len(reports)} inspection {"link" if len(reports)==1 else "links"} for {name} in {community}, {province}, by year. The latest linked report is dated {reports[0]["period"]}.',body)
+        latest = reports[0]
+        label = 'Report month' if province == 'NS' else 'Provincial listing date'
+        checked = h(snapshot["checked_at"][:10])
+        heading = (f'<p class="eyebrow">{h(community)} · {h(province)} · Inspections</p><h1>{h(name)}</h1>'
+                   f'<p>{h(r["address"])}, {h(community)} · {h(r["kind"])}</p>')
+        body = (f'<div class="latest"><h2>Latest linked report</h2>'
+                f'<p>{label} · <strong>{h(latest["period"])}</strong></p>'
+                f'<div class="links"><a class="button primary" href="{h(latest["url"],quote=True)}">Open report{" (PDF)" if province=="NS" else ""}</a>'
+                f'<a href="{h(home["source"],quote=True)}">Check the provincial directory</a></div>'
+                f'<p class="source-date">Links checked {checked}</p></div>'
+                f'<p><a href="../../?{h(query)}#search">View this care home in the directory</a> · <a href="../">Other homes with linked reports</a></p>'
+                f'<h2>Reports by year ({len(reports)} {"link" if len(reports)==1 else "links"})</h2>'
+                f'<nav class="report-years" aria-label="Reports by year">{jumps}</nav>'
+                f'<p>{date_note}</p>{duplicate_note}'
+                '<p>Read each report for findings and follow-up. Report counts do not measure care quality.</p>'
+                f'<div class="report-list">{sections}</div>'
+                f'<p><a href="{h(home["source"],quote=True)}">Provincial reports directory</a></p>')
+        write(code,title,f'Browse {len(reports)} inspection {"link" if len(reports)==1 else "links"} for {name} in {community}, {province}, by year. The latest linked report is dated {latest["period"]}.',body,heading)
         lists[province].append(f'<li><a href="./{code}/">{h(name)}</a> · {h(community)}</li>')
     sections = ''.join(f'<section><h2>{label} ({len(lists[code])})</h2><ul>{"".join(lists[code])}</ul></section>'
                        for code,label in [('NS','Nova Scotia'),('ON','Ontario')])

@@ -24,10 +24,43 @@ def main():
     assert page.locator('#query:focus').count()==1
     page.press('#query','Enter')
     assert page.locator('#result-count:focus').count()==1 and page.url==url
+    page.click('#toggle-filters')
     page.click('#next-place')
     page.wait_for_function("document.querySelector('#presets').scrollLeft>0")
     page.click('#previous-place')
     page.wait_for_function("document.querySelector('#presets').scrollLeft===0")
+    # A fresh mobile visit shows the answer without a jump or filter.
+    phone=browser.new_page(viewport={'width':320,'height':800})
+    phone.goto(f'http://127.0.0.1:{server.server_port}/{name}/')
+    phone.wait_for_selector('#results[aria-busy="false"] .record')
+    assert phone.input_value('#query')=='' and cfg['default_query'] in phone.inner_text('#selection')
+    assert not phone.is_visible('#province')
+    phone.fill('#query','Northwood Bedford')
+    phone.wait_for_selector('#results[aria-busy="false"] .record')
+    answer=phone.locator('#results .record .type').first
+    assert answer.inner_text()=='Nursing Home'
+    assert answer.bounding_box()['y']+answer.bounding_box()['height']<=800
+    assert phone.evaluate('scrollY===0 && document.documentElement.scrollWidth<=innerWidth')
+    phone.screenshot(path=str(shots/'bedford.png'))
+    # The name and type come from the directory before contact details arrive.
+    pending_chunks=[]
+    phone.route('**/data/chunks/*',lambda route:pending_chunks.append(route))
+    with phone.expect_request('**/data/chunks/*'):
+     phone.locator('#results h3 a').first.click()
+    assert phone.inner_text('#results .type')=='Nursing Home'
+    assert phone.get_attribute('#results','aria-busy')=='true'
+    for request in pending_chunks:request.continue_()
+    phone.unroute('**/data/chunks/*')
+    phone.wait_for_selector('#results[aria-busy="false"] .record')
+    assert 'exact=1' in phone.url and phone.locator('#results .record').count()==1
+    assert 'Northwood Bedford' in phone.inner_text('#results h3')
+    phone.click('.record .facts summary')
+    assert phone.is_visible('.record dl') and 'ns-care-NWBI' in phone.inner_text('.record dl')
+    phone.click('#edit-search')
+    phone.fill('#query','Halifax')
+    phone.wait_for_selector('#results[aria-busy="false"] .record')
+    assert 'exact=1' not in phone.url and phone.locator('#results .record').count()>1
+    phone.close()
     # Outreach links lead from the dated guides to the same provincial scope.
     for code,scope in [('PE','public nursing homes'),('NB','licensed homes')]:
      guide=browser.new_page(viewport={'width':360,'height':800})
@@ -73,12 +106,13 @@ def main():
     assert page.input_value('#province')=='NS'
     page.goto(f'http://127.0.0.1:{server.server_port}/{name}/')
     page.wait_for_selector('#results[aria-busy="false"] .record')
-    page.get_by_role('button',name='Add to shortlist').first.click();page.get_by_role('button',name='Compare shortlist').click();assert page.locator('#comparison table').count()==1
+    page.get_by_role('button',name='Add to shortlist').first.click();page.click('#tools summary');page.get_by_role('button',name='Compare shortlist').click();assert page.locator('#comparison table').count()==1
     page.click('#shortlist');page.reload();page.wait_for_selector('#results[aria-busy="false"]')
     assert page.get_attribute('#shortlist','aria-pressed')=='true'
     assert page.locator('#results .record').count()==1
     assert page.inner_text('#result-count')=='1 matching care record'
-    page.locator('#presets button').first.click();page.reload();page.wait_for_selector('#results[aria-busy="false"]');page.select_option('#province','ON')
+    page.click('#toggle-filters')
+    page.locator('#presets button').first.click();page.reload();page.wait_for_selector('#results[aria-busy="false"]');page.click('#toggle-filters');page.select_option('#province','ON')
     assert page.input_value('#query')==''
     assert 'Halifax' not in page.inner_text('#community')
     page.fill('#query','Manor');page.select_option('#province','MB')
@@ -98,6 +132,7 @@ def main():
      page.wait_for_selector('#results[aria-busy="false"]')
      assert page.locator('#result-count').inner_text()==expected
      assert page.locator('#query').input_value()==''
+     page.click('#toggle-filters')
      page.locator('#province').select_option('ON')
      assert page.locator('#region').is_disabled()
      assert page.locator('#region').input_value()==''
@@ -117,6 +152,7 @@ def main():
     assert page.input_value('#province')=='ON'
     assert page.input_value('#kind')=='Licensed Retirement Home'
     assert 'Licensed Retirement Home' in page.locator('#results .record').first.inner_text()
+    page.click('#toggle-filters')
     page.select_option('#province','NS')
     assert page.input_value('#kind')==''
     for province,example in [('AB','Edmonton care homes'),('SK','Regina special care homes'),('NL',"St. John's long-term care"),('QC','Montréal CHSLDs'),('NB','Moncton nursing homes'),('PE','Charlottetown public homes')]:
@@ -134,12 +170,17 @@ def main():
     page.wait_for_selector('#results[aria-busy="false"] .record')
     assert 'Historical 2022' in page.locator('#results .record').first.inner_text()
     page.set_viewport_size({'width':1280,'height':900})
+    page.click('#tools summary')
     with page.expect_download():page.locator('#export').click()
     page.locator('#query').fill('<img src=x onerror=alert(1)>');assert page.locator('#results img').count()==0
+    page.click('#toggle-filters')
     page.locator('#presets button').first.click();page.wait_for_selector('#results[aria-busy="false"]');page.screenshot(path=str(shots/'desktop.png'),full_page=True)
     page.set_viewport_size({'width':390,'height':844});page.locator('#comparison').evaluate('(e)=>e.hidden=true');assert page.evaluate('document.documentElement.scrollWidth<=innerWidth');page.screenshot(path=str(shots/'mobile.png'),full_page=True)
     page.set_viewport_size({'width':320,'height':800})
     page.goto(f'http://127.0.0.1:{server.server_port}/{name}/inspections/ns-care-hpsc/')
+    latest=page.locator('.latest .primary')
+    assert latest.get_attribute('href')==page.locator('.report-list a').first.get_attribute('href')
+    assert latest.bounding_box()['y']+latest.bounding_box()['height']<=800
     paired = all(page.locator(f'.report-list a[href$="hillside-pines-home-special-care-society-october-2022{end}.pdf"]').count() for end in ('','_0'))
     assert ('same PDF' in page.locator('main').inner_text()) == paired
     page.locator('.report-years a').last.click()

@@ -23,7 +23,19 @@ def record_html(r,s,prefix=''):
  reports=(f'<p><a href="{prefix}{h(r["inspection_path"])}">Inspection reports for this home</a></p>' if r.get('inspection_path') else '')
  if not reports and r.get('inspection_directory'):reports=f'<p><a href="{h(r["inspection_directory"],quote=True)}">Official inspection directory for this home</a></p>'
  facts=''.join('<dt>'+h(k)+'</dt><dd>'+h(v)+'</dd>' for k,v in r['details'].items())
- return '<article class="record"><p class="eyebrow">'+h(r['province']+' · '+r['community']+(' · Historical 2022' if r['source_id']=='bc-care' else ' · Seniors Advocate' if r['source_id']=='bc-advocate' else ''))+'</p><h3>'+h(r['name'])+'</h3><p>'+h(r['kind'])+'</p><p>'+h(' · '.join(filter(None,[r['address'],r['postal']])))+'</p><p>'+h(r['phone'])+'</p><p>'+h(r['operator'])+'</p><dl>'+facts+'</dl><p class="source-date">'+h(s['edition'])+' · Retrieved '+h(s['retrieved_at'][:10])+'</p><a href="'+h(r['record_url'] or s['page'],quote=True)+'">Official lookup</a>'+reports+'</article>'
+ place=r['province']+' · '+r['community']+(' · Historical 2022' if r['source_id']=='bc-care' else ' · Seniors Advocate' if r['source_id']=='bc-advocate' else '')
+ address=' · '.join(filter(None,[r['address'],r['postal']]))
+ home=prefix+'?'+urlencode({'query':r['id'],'exact':'1'})+'#result-count'
+ contact=''.join('<p>'+h(v)+'</p>' for v in [address,r['phone']] if v)
+ region=health_region(r)
+ if region and region!=r['community']:contact+=f'<p class="address">Health region · {h(region)}</p>'
+ operator=f'<p>{h(r["operator"])}</p>' if r['operator'] else ''
+ return (f'<article class="record"><p class="eyebrow">{h(place)}</p>'
+         f'<h3><a href="{h(home)}">{h(r["name"])}</a></h3><p class="type">{h(r["kind"])}</p>{contact}'
+         f'{reports}<a href="{h(r["record_url"] or s["page"],quote=True)}">Official lookup</a>'
+         f'<p class="source-date">{h(s["edition"])} · Retrieved {h(s["retrieved_at"][:10])}</p>'
+         f'<details class="facts"><summary>Directory details</summary>{operator}<dl>{facts}'
+         f'<dt>Record number</dt><dd>{h(r["id"])}</dd></dl></details></article>')
 def write_csv(path,rows,sources):
  out=io.StringIO();w=csv.writer(out);w.writerow(['name','province','community','type','address','operator','id','source_url','source_edition','retrieved_at','details','postal','telephone','official_lookup','source_title','licence'])
  for r in rows:
@@ -92,8 +104,20 @@ def build(root=ROOT):
    region_nav='<h2>Manitoba health regions</h2><ul>'+''.join(
     f'<li><a href="../mb-region-{slug(region)}/">{h(region)}</a> · {len(homes)} homes</li>'
     for region,homes in sorted(manitoba_regions.items()) if region!=params.get('region'))+'</ul>'
-  body='<h1>'+h(title)+'</h1><p>'+h(str(len(rows))+' '+config['noun']+' in the selected source snapshots. Browse published types and follow the original records before making a decision.')+'</p><p class="notice">'+h(note)+'</p>'+region_nav+'<ul>'+''.join('<li>'+h(k)+': '+str(v)+'</li>' for k,v in sorted(counts.items()))+'</ul><div class="actions"><a class="button primary" href="../../?'+h(urlencode(params))+'#search">Search these records</a><a class="button" href="records.csv">Download all '+str(len(rows))+' records as CSV</a></div><p>Showing '+str(min(40,len(rows)))+' of '+str(len(rows))+' records. Historical entries follow newer directories. Search or download for the complete selection.</p><div class="results">'+''.join(record_html(r,source_map[r['source_id']],'../../') for r in rows[:40])+'</div><h2>Questions to take to the source</h2><ul>'+''.join('<li>'+h(q)+'</li>' for q in config['questions'])+'</ul><h2>Sources and dates</h2>'+sources_html(used,config.get('source_credits',{}))+related
-  page='<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+h(title)+' · CoolCode</title><meta name="description" content="'+h(str(len(rows))+' '+config['noun']+' in '+label+'. Search official snapshots, compare records and export sources.',quote=True)+'"><link rel="stylesheet" href="../../style.css"><link rel="icon" href="../../favicon.svg"><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script></head><body data-tool-id="'+tool['id']+'"><header><a href="../../">'+h(tool['title'])+'</a><a href="../">All community guides</a><a href="https://coolcode.ca/">CoolCode</a></header><main><p data-coolcode-commitments>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></p>'+body+'</main><footer><a href="https://coolcode.ca/report/?tool='+tool['id']+'">Report an issue</a></footer></body></html>'
+  totals=''.join('<li>'+h(k)+': '+str(v)+'</li>' for k,v in sorted(counts.items()))
+  cards=''.join(record_html(r,source_map[r['source_id']],'../../') for r in rows[:40])
+  questions=''.join('<li>'+h(q)+'</li>' for q in config['questions'])
+  scope='Care types, regions and coverage' if region_nav else 'Care types and coverage'
+  body=(f'<h1>{h(title)}</h1>'
+        f'<div class="actions"><a class="button primary" href="../../?{h(urlencode(params))}#search">Search these records</a>'
+        f'<a class="button" href="records.csv">Download all {len(rows)} records as CSV</a></div>'
+        f'<details class="coverage"><summary>{scope}</summary><p class="notice">{h(note)}</p>'
+        f'{region_nav}<ul>{totals}</ul></details>'
+        f'<p>Showing {min(40,len(rows))} of {len(rows)} records. Confirm services and availability with the home.</p>'
+        f'<div class="results">{cards}</div>'
+        f'<h2>Questions to take to the source</h2><ul>{questions}</ul><h2>Sources and dates</h2>'
+        +sources_html(used,config.get('source_credits',{}))+related)
+  page='<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+h(title)+' · CoolCode</title><meta name="description" content="'+h(str(len(rows))+' '+config['noun']+' in '+label+'. Search official snapshots, compare records and export sources.',quote=True)+'"><link rel="stylesheet" href="../../style.css?v=home"><link rel="icon" href="../../favicon.svg"><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script></head><body data-tool-id="'+tool['id']+'"><header><a href="../../">'+h(tool['title'])+'</a><a href="../">All community guides</a><a href="https://coolcode.ca/">CoolCode</a></header><main><p data-coolcode-commitments>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></p>'+body+'</main><footer><a href="https://coolcode.ca/report/?tool='+tool['id']+'">Report an issue</a></footer></body></html>'
   page=page.replace('<p class="notice">','<p><a href="../../care-types/">Retirement home or nursing home? Compare provincial care types</a></p><p class="notice">',1)
   page=add_search_metadata(page,dict(tool,url=route,title=title,description=str(len(rows))+' source records in '+label));(folder/'index.html').write_text(page);write_csv(folder/'records.csv',rows,source_map);urls.append(url)
  nav='<ul class="guide-list">'+''.join('<li><a href="'+name+'/">'+h(label)+'</a> · '+str(count)+'</li>' for name,label,count in directory)+'</ul>'
